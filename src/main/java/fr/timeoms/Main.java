@@ -10,7 +10,7 @@ public class Main {
     static void main() {
         SimulationEventBus simulationEventBus = new SimulationEventBus();
 
-        ISimulationEvent event = new ISimulationEvent() {
+        simulationEventBus.subscribe(new ISimulationEvent() {
             @Override
             public void accept(SimulationEvent event) {
                 System.out.println(
@@ -18,9 +18,7 @@ public class Main {
                                 + event.type() + " : "
                                 + event.message());
             }
-        };
-
-        simulationEventBus.subscribe(event);
+        });
         simulationEventBus.publish(new SimulationEvent(EventType.SIMULATION_STARTED, "Starting...", Instant.now()));
     }
 }

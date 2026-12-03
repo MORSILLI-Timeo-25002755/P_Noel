@@ -1,5 +1,6 @@
 package fr.timeoms.Events;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -17,6 +18,12 @@ public class SimulationEventBus {
     public void publish(SimulationEvent event) {
         for (var listener : listeners) {
             listener.accept(event);
+        }
+    }
+
+    public void log(EventType type, String message) {
+        for (var listener : listeners) {
+            listener.accept(new SimulationEvent(type, message, Instant.now()));
         }
     }
 }

@@ -5,19 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ae0c187c-1e84-4071-8287-4e40945a2547" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/Events/EventType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/Events/ISimulationEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/Events/SimulationEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/Events/SimulationEventBus.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/SantaHouse.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/Building.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/Building.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/FelizNavidad.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/IMaintenable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/IMaintenable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/characters/Character.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/characters/Character.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/characters/ICharacter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/ClockTower.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/ClockTower.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,61 +29,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="5.2071197539059215E-247" />
-      <entry key="MS500" value="1.6970864203688105E-49" />
-      <entry key="S2" value="2.1270850581340995E-12" />
-      <entry key="S5" value="5.927245243906188E-5" />
-      <entry key="S10" value="0.02602390442810757" />
-      <entry key="S30" value="3.640883261883739" />
-      <entry key="S60" value="16.67833802398454" />
-      <entry key="M2" value="44.32490565511203" />
-      <entry key="M5" value="99.83508640150752" />
-      <entry key="M10" value="150.61994598431357" />
-      <entry key="M15" value="194.6645004843367" />
-      <entry key="M30" value="308.23970419663345" />
-      <entry key="H1" value="437.0384059458521" />
-      <entry key="H2" value="538.3661103730262" />
-      <entry key="H4" value="602.5391731319884" />
-      <entry key="D1" value="664.5537162849275" />
-      <entry key="W1" value="676.0565922903721" />
+      <entry key="MS100" value="2.400478454061786" />
+      <entry key="MS500" value="5.576411777974038" />
+      <entry key="S2" value="13.274459124195298" />
+      <entry key="S5" value="24.318834233301924" />
+      <entry key="S10" value="34.20889859306715" />
+      <entry key="S30" value="46.465353829055246" />
+      <entry key="S60" value="52.548867558446254" />
+      <entry key="M2" value="60.74101822418058" />
+      <entry key="M5" value="95.39897357095354" />
+      <entry key="M10" value="161.17628497346897" />
+      <entry key="M15" value="218.884994154531" />
+      <entry key="M30" value="357.18335195618437" />
+      <entry key="H1" value="517.0823908743272" />
+      <entry key="H2" value="648.5820021866062" />
+      <entry key="H4" value="734.4938146234216" />
+      <entry key="D1" value="819.365930491607" />
+      <entry key="W1" value="835.3017867540356" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000000000000104" />
-      <entry key="S2" value="1.0011053869323119" />
-      <entry key="S5" value="1.1377464885419861" />
-      <entry key="S10" value="1.7268555829669947" />
-      <entry key="S30" value="3.2538158242259865" />
-      <entry key="S60" value="4.009589642929781" />
-      <entry key="M2" value="4.643004467411293" />
-      <entry key="M5" value="8.049766867906445" />
-      <entry key="M10" value="16.413603812466057" />
-      <entry key="M15" value="23.034114681337734" />
-      <entry key="M30" value="33.88719176026336" />
-      <entry key="H1" value="41.77086269406999" />
-      <entry key="H2" value="46.54991369784855" />
-      <entry key="H4" value="49.18506724016185" />
-      <entry key="D1" value="51.51781200625437" />
-      <entry key="W1" value="51.930789422320615" />
+      <entry key="MS100" value="2.585005415060786E-109" />
+      <entry key="MS500" value="2.0759386831731802E-22" />
+      <entry key="S2" value="7.11683643369554E-6" />
+      <entry key="S5" value="0.020554268346615803" />
+      <entry key="S10" value="0.36862662620961667" />
+      <entry key="S30" value="3.806465052343102" />
+      <entry key="S60" value="8.386137864523072" />
+      <entry key="M2" value="15.357106688831966" />
+      <entry key="M5" value="29.147290406665803" />
+      <entry key="M10" value="42.965473231448584" />
+      <entry key="M15" value="52.701627819831934" />
+      <entry key="M30" value="69.78410993112843" />
+      <entry key="H1" value="83.48461728389725" />
+      <entry key="H2" value="92.35721885117522" />
+      <entry key="H4" value="97.43353959778482" />
+      <entry key="D1" value="102.03597724155487" />
+      <entry key="W1" value="102.86136312214624" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0039607792179298" />
-      <entry key="MS500" value="0.3307928599770881" />
-      <entry key="S2" value="0.7593322663305683" />
-      <entry key="S5" value="1.0233602547713367" />
-      <entry key="S10" value="1.6696295929624245" />
-      <entry key="S30" value="6.839778017308538" />
-      <entry key="S60" value="20.649872944388562" />
-      <entry key="M2" value="48.94157991675258" />
-      <entry key="M5" value="107.86161144553796" />
-      <entry key="M10" value="167.00739190715927" />
-      <entry key="M15" value="217.67267487704882" />
-      <entry key="M30" value="342.1059321756798" />
-      <entry key="H1" value="478.7954336796918" />
-      <entry key="H2" value="584.9079896228013" />
-      <entry key="H4" value="651.7198981057769" />
-      <entry key="D1" value="716.0707548813879" />
-      <entry key="W1" value="727.98726994392" />
+      <entry key="MS100" value="2.348507432399033" />
+      <entry key="MS500" value="5.54254127485071" />
+      <entry key="S2" value="13.25356099117738" />
+      <entry key="S5" value="24.321341175435343" />
+      <entry key="S10" value="34.55066150418001" />
+      <entry key="S30" value="50.20610939260641" />
+      <entry key="S60" value="60.850873481626905" />
+      <entry key="M2" value="76.00496683511349" />
+      <entry key="M5" value="124.46375785286575" />
+      <entry key="M10" value="204.07694286431015" />
+      <entry key="M15" value="271.5317912694055" />
+      <entry key="M30" value="426.92887971408203" />
+      <entry key="H1" value="600.5427117453332" />
+      <entry key="H2" value="740.9253193977319" />
+      <entry key="H4" value="831.9198779308125" />
+      <entry key="D1" value="921.4005797616379" />
+      <entry key="W1" value="938.1629580308145" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -119,7 +108,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "Rebasing feat/#2",
+    "git-widget-placeholder": "feat/#2",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/timeo/Code/P_Noel",
     "node.js.detected.package.eslint": "true",

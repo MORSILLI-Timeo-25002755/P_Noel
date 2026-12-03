@@ -1,11 +1,14 @@
 package fr.timeoms.characters.behavior;
 
+import fr.timeoms.Events.EventType;
+import fr.timeoms.Events.SimulationEventBus;
 import fr.timeoms.buildings.Building;
 
 public interface IWorker {
 
     // Import
     String getName();
+    SimulationEventBus getSimulationEventBus();
 
     // Méthode abstraite d'Interface
     abstract Building getWorkLocation();
@@ -13,5 +16,6 @@ public interface IWorker {
 
     // Méthode par défaut
     default void work() {
-        System.out.println(getName() + " part au travail");}
+        getSimulationEventBus().log(EventType.INFO, getName() + " part au travail");
+    }
 }

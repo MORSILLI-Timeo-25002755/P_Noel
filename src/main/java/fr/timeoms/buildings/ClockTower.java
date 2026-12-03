@@ -4,7 +4,7 @@ public class ClockTower extends Building implements IMaintenable{
     private static int total = 0;
 
     public ClockTower() {
-        super(12, 15, DegreeCleanliness.BAD);
+        super(12, 0, DegreeCleanliness.BAD);
     }
 
     public static void addTotal(int value) {
