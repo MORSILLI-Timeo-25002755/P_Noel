@@ -1,11 +1,11 @@
 package fr.timeoms.buildings;
 
 import java.util.HashSet;
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 
 public abstract class Building {
     private int area, capacity;
-    private HashSet<ICharacter> characters;
+    private HashSet<Character> characters;
     private DegreeCleanliness indicator;
 
     public Building(int area, int capacity, DegreeCleanliness indicator) {
@@ -15,11 +15,11 @@ public abstract class Building {
         this.indicator = indicator;
     }
 
-    public void addCharacter(ICharacter character) {
+    public void addCharacter(Character character) {
         characters.add(character);
     }
 
-    public void removeCharacter(ICharacter character) {
+    public void removeCharacter(Character character) {
         characters.remove(character);
     }
 
@@ -39,11 +39,11 @@ public abstract class Building {
         this.capacity = capacity;
     }
 
-    public HashSet<ICharacter> getCharacters() {
+    public HashSet<Character> getCharacters() {
         return characters;
     }
 
-    public void setCharacters(HashSet<ICharacter> characters) {
+    public void setCharacters(HashSet<Character> characters) {
         this.characters = characters;
     }
 
@@ -57,11 +57,6 @@ public abstract class Building {
 
     public int numberOfCharacters() {
         return characters.size();
-    }
-
-    public void show_characters_infos() {
-        for(ICharacter c : characters)
-            System.out.println(c);
     }
 
     @Override
