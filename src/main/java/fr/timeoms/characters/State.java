@@ -1,6 +1,6 @@
 package fr.timeoms.characters;
 
-public enum State {
+public enum CharacterState {
     REST,
     ACTIVITY
 }
