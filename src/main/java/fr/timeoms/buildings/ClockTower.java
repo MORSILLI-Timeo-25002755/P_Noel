@@ -4,7 +4,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collection;
 
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 
 public class ClockTower extends Building implements IMaintenable {
     private static final int DEFAULT_AREA = 15;
@@ -51,10 +51,10 @@ public class ClockTower extends Building implements IMaintenable {
         int sum = 0;
         for (Building b : buildings) {
             if (b == null) continue;
-            for (ICharacter c : b.getCharacters()) {
+            for (Character c : b.getCharacters()) {
                 // TODO remplacer par c.getEffectiveChristmasMagic() quand l'issue #6 (VisitorChild x2) sera faite
                 // sum += c.getEffectiveChristmasMagic();
-                sum += c.getChristmas_magic();
+                sum += c.getChristmasMagic();
             }
         }
         return sum;
@@ -108,7 +108,7 @@ public class ClockTower extends Building implements IMaintenable {
     }
 
     @Override
-    protected String getRestrictionReason(ICharacter c) {
+    protected String getRestrictionReason(Character c) {
         return "La tour de l'horloge n'accueille aucun personnage";
     }
 }

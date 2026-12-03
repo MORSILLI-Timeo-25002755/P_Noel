@@ -1,5 +1,7 @@
 package fr.timeoms.characters;
 
+import fr.timeoms.events.EventType;
+import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.buildings.Building;
 import fr.timeoms.buildings.ClockTower;
 import fr.timeoms.foods.Food;
@@ -11,8 +13,9 @@ public abstract class Character {
     private Building current;
     private final int DEFAULT_HUNGRINESS = 0;
     private final int DEFAULT_TIREDNESS = 0;
+    private SimulationEventBus eventBus;
 
-    public Character(String name, String sex, int age, int christmas_magic, Building current) {
+    public Character(String name, String sex, int age, int christmas_magic, Building current, SimulationEventBus eventBus) {
         this.name = name;
         this.sex = sex;
         this.age = age;
@@ -23,6 +26,7 @@ public abstract class Character {
         this.current = current;
         current.addCharacter(this);
         ClockTower.addTotal(christmas_magic);
+        this.eventBus = eventBus;
     }
 
     public int getChristmasMagic() {
@@ -38,14 +42,14 @@ public abstract class Character {
 
     public void setState(CharacterState state) {
         if(this.state.equals(state) && state.equals(CharacterState.REST))
-            System.out.println("Heuuuuu, tu dormais déjà");
+            eventBus.log(EventType.WARNING, "Tu dormais déjà");
         else if(this.state.equals(state) && state.equals(CharacterState.ACTIVITY))
-            System.out.println("Heuuuuu, tu activityais déjà");
+            eventBus.log(EventType.WARNING, "Heuuuuu, tu activityais déjà");
         else {
             if(state.equals(CharacterState.ACTIVITY))
-                System.out.println("Le personnage est en actiivté");
+                eventBus.log(EventType.WARNING, "Le personnage est en actiivté");
             else
-                System.out.println("Le personnage est entrain de dormir");
+                eventBus.log(EventType.WARNING, "Le personnage est en entrain de dormir");
 
             this.state = state;
         }
@@ -55,7 +59,7 @@ public abstract class Character {
         if(state.equals(CharacterState.ACTIVITY))
             hungriness = Math.max(0, hungriness - food.getValue());
         else
-            System.out.println("Heuuuu, nan tu dors enfaiteee");
+            eventBus.log(EventType.WARNING, "Le personnage dort");
     }
 
     public void addChristmasMagic(int value) {
