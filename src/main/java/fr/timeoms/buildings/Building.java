@@ -21,16 +21,26 @@ public abstract class Building {
         this.area = area;
         this.capacity = capacity;
         this.indicator = indicator;
-        this.open = false;
+        this.open = open;
     }
 
 
 
-    public Building(String name, int area, int capacity, DegreeCleanliness indicator)
+    public Building(String name, int area, int capacity, DegreeCleanliness indicator) {
+        this.name = name;
+        this.area = area;
+        this.capacity = capacity;
+        this.indicator = indicator;
+        this.open = false;
+    }
 
     // TODO 6 : retourner un boolean et refuser si !canAccept(character) (sinon la capacité n'est jamais vérifiée)
-    public void addCharacter(ICharacter character) {
+    public boolean addCharacter(ICharacter character) {
+        if (!canAccept(character)) {
+            return false;
+        }
         characters.add(character);
+        return true;
     }
 
     public void removeCharacter(ICharacter character) {
@@ -44,14 +54,27 @@ public abstract class Building {
 
     // TODO 8 : retourner Collections.unmodifiableSet(characters) et le type Set<ICharacter>
     //          (penser à adapter IMaintenable.getCharacters() aussi)
-    public HashSet<ICharacter> getCharacters() {
+    public Set<ICharacter> getCharacters() {
         return Collections.unmodifiableSet(characters);
     }
 
-    // TODO 9 : SUPPRIMER setCharacters (permet de dépasser la capacité / contourner les règles)
-    public void setCharacters(HashSet<ICharacter> characters) {
-        this.characters = characters;
+    public String getName() {
+        return name;
     }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public boolean isOpen() {
+        return open;
+    }
+
+    public void setOpen(boolean open) {
+        this.open = open;
+    }
+
+    // TODO 9 : SUPPRIMER setCharacters (permet de dépasser la capacité / contourner les règles)
 
     public DegreeCleanliness getIndicator() {
         return indicator;
@@ -66,28 +89,35 @@ public abstract class Building {
     }
 
     // TODO 10 : SUPPRIMER (System.out.println interdit ; le JavaFX lit getCharacters())
-    public void show_characters_infos() {
-        for(ICharacter c : characters)
-            System.out.println(c);
-    }
 
     // TODO 11 : ne compile pas (|| final vide) et les || sont faux : il faut des && (toutes les conditions)
     //   -> remplacer par : return getRejectionReason(character) == null;
     public boolean canAccept(ICharacter character) {
-        return numberOfCharacters() < capacity || !characters.contains(character)
-                ||
+        return getRejectionReason(character) == null;
     }
 
     // TODO 12 : AJOUTER public String getRejectionReason(ICharacter c) -> null si accepté, sinon message :
     //     1) déjà présent  2) capacité atteinte (size >= capacity)  3) restriction de type (voir TODO 13)
+    public String getRejectionReason(ICharacter c) {
+        if (characters.contains(c)) return "Déjà présent";
+        if (characters.size() >= capacity) return "Capacité atteinte";
+        return getRestrictionReason(c);
+    }
 
     // TODO 13 : AJOUTER protected String getRestrictionReason(ICharacter c) { return null; }
     //     (méthode polymorphe à corps de base ; à redéfinir dans DormitoryChalet, Enclosure, PostOffice...)
+    protected String getRestrictionReason(ICharacter c) {
+        return null;
+    }
 
     // TODO 14 : AJOUTER public boolean isMaintainable() { return this instanceof IMaintenable; }
     //     (pour que le JavaFX sache si c'est une Réserve ou non)
+    public boolean isMaintainable() {
+        return this instanceof IMaintenable;
+    }
 
     // TODO 15 : AJOUTER public void performAutomaticActivities(SantaVillage village) { } (corps vide de base, redéfini dans les sous-classes)
+    //public void performAutomaticActivities(//SantaVillage village) {}
 
     @Override
     public String toString() {
