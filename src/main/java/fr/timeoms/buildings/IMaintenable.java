@@ -2,28 +2,22 @@ package fr.timeoms.buildings;
 
 import fr.timeoms.characters.ICharacter;
 
-import java.util.HashSet;
+import java.util.Set;
 
 public interface IMaintenable {
 
     DegreeCleanliness getIndicator();
-    HashSet<ICharacter> getCharacters();
+    Set<ICharacter> getCharacters();
     void setIndicator(DegreeCleanliness indicator);
 
-    // TODO A : créer un enum MaintenanceResult { DONE, NOT_MAINTAINABLE, ALREADY_CLEAN, NOT_EMPTY }
-    // TODO B : maintain() retourne MaintenanceResult (plus de void)
-    // TODO C : supprimer les System.out.println (retourner le résultat à la place)
-    // TODO D : ordre des tests : déjà propre (== GOOD) -> pas vide -> setIndicator(GOOD) (et non next()) -> DONE
-    // TODO E : "sale" = != GOOD (pas seulement BAD)
-    // TODO F : getCharacters() doit retourner Set<ICharacter> (comme dans Building)
-    default void maintain() {
-        if(getIndicator().equals(DegreeCleanliness.BAD))  {
+    default MaintenanceResult maintain() {
+        if(!getIndicator().equals(DegreeCleanliness.GOOD))  {
             if(getCharacters().isEmpty()) {
-                setIndicator(getIndicator().next());
-                System.out.println("Entretient effectué !");
+                setIndicator(DegreeCleanliness.GOOD);
+                return MaintenanceResult.DONE;
             } else
-                System.out.println("Il y a encore des personnes !");
+                return MaintenanceResult.NOT_EMPTY;
         } else
-            System.out.println("La salle est relativement propre !");
+            return MaintenanceResult.ALREADY_CLEAN;
     }
 }
