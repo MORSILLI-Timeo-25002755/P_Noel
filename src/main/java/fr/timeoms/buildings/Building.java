@@ -1,22 +1,36 @@
 package fr.timeoms.buildings;
 
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.Set;
+
 import fr.timeoms.characters.ICharacter;
 
 public abstract class Building {
-    private int area, capacity;
-    private HashSet<ICharacter> characters;
+    private final int area, capacity;
+    private final Set<ICharacter> characters = new HashSet<>();
     private DegreeCleanliness indicator;
+    private String name;
+    private boolean open;
 
-    public Building(int area, int capacity, DegreeCleanliness indicator) {
+    public Building(String name, int area, int capacity, DegreeCleanliness indicator, boolean open) {
+        this.name = name;
         this.area = area;
         this.capacity = capacity;
-        this.characters = new HashSet<>();
         this.indicator = indicator;
+        this.open = open;
     }
 
-    public void addCharacter(ICharacter character) {
+    public Building(String name, int area, int capacity, DegreeCleanliness indicator) {
+        this(name, area, capacity, indicator, false);
+    }
+
+    public boolean addCharacter(ICharacter character) {
+        if (!canAccept(character)) {
+            return false;
+        }
         characters.add(character);
+        return true;
     }
 
     public void removeCharacter(ICharacter character) {
@@ -27,24 +41,28 @@ public abstract class Building {
         return area;
     }
 
-    public void setArea(int area) {
-        this.area = area;
-    }
-
     public int getCapacity() {
         return capacity;
     }
 
-    public void setCapacity(int capacity) {
-        this.capacity = capacity;
+    public Set<ICharacter> getCharacters() {
+        return Collections.unmodifiableSet(characters);
     }
 
-    public HashSet<ICharacter> getCharacters() {
-        return characters;
+    public String getName() {
+        return name;
     }
 
-    public void setCharacters(HashSet<ICharacter> characters) {
-        this.characters = characters;
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public boolean isOpen() {
+        return open;
+    }
+
+    public void setOpen(boolean open) {
+        this.open = open;
     }
 
     public DegreeCleanliness getIndicator() {
@@ -59,15 +77,34 @@ public abstract class Building {
         return characters.size();
     }
 
-    public void show_characters_infos() {
-        for(ICharacter c : characters)
-            System.out.println(c);
+    public boolean canAccept(ICharacter character) {
+        return getRejectionReason(character) == null;
     }
+
+    public String getRejectionReason(ICharacter c) {
+        if (c == null) return "Personnage invalide";
+        if (characters.contains(c)) return "Déjà présent";
+        if (characters.size() >= capacity) return "Capacité atteinte";
+        return getRestrictionReason(c);
+    }
+
+    protected String getRestrictionReason(ICharacter c) {
+        return null;
+    }
+
+    public boolean isMaintainable() {
+        return this instanceof IMaintenable;
+    }
+
+    // TODO : Methode abstraite à décommenter lorsque SantaVillage sera créé
+    //public void performAutomaticActivities(//SantaVillage village) {}
 
     @Override
     public String toString() {
         return "Building{" +
-                "indicator=" + indicator +
+                "name='" + name + '\'' +
+                ", open=" + open +
+                ", indicator=" + indicator +
                 ", capacity=" + capacity +
                 ", area=" + area +
                 '}';
