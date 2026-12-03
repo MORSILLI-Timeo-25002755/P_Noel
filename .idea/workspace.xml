@@ -5,76 +5,99 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ae0c187c-1e84-4071-8287-4e40945a2547" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/P_Noel.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/MaintenanceResult.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/Building.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/Building.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/ClockTower.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/ClockTower.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/DegreeCleanliness.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/DegreeCleanliness.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/FelizNavidad.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/IMaintenable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/timeoms/buildings/IMaintenable.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Matteo-Y07"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/MORSILLI-Timeo-25002755/P_Noel.git",
+    "accountId": "2644b175-c9d9-4d28-b46b-246a5879c4aa"
+  }
+}]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000017448" />
-      <entry key="MS500" value="1.004449935067274" />
-      <entry key="S2" value="1.2582936356872145" />
-      <entry key="S5" value="1.602813517248323" />
-      <entry key="S10" value="2.0322291085592203" />
-      <entry key="S30" value="3.5937819398798183" />
-      <entry key="S60" value="5.168649900592472" />
-      <entry key="M2" value="7.183806866205129" />
-      <entry key="M5" value="10.730857280223194" />
-      <entry key="M10" value="28.68212128923518" />
-      <entry key="M15" value="61.892971211174384" />
-      <entry key="M30" value="163.99738860430287" />
-      <entry key="H1" value="281.60996251939935" />
-      <entry key="H2" value="372.68944590337645" />
-      <entry key="H4" value="429.6620242522288" />
-      <entry key="D1" value="484.22880728411815" />
-      <entry key="W1" value="494.29998453808474" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="8.136476589062514E-154" />
+      <entry key="S2" value="1.0594445327249528E-38" />
+      <entry key="S5" value="1.3550666071945919E-15" />
+      <entry key="S10" value="7.212588503415433E-8" />
+      <entry key="S30" value="0.010646528851028843" />
+      <entry key="S60" value="0.23440128564599208" />
+      <entry key="M2" value="1.4749214943977775" />
+      <entry key="M5" value="7.781909639159268" />
+      <entry key="M10" value="22.64804821243169" />
+      <entry key="M15" value="47.50463380812374" />
+      <entry key="M30" value="138.25694434587277" />
+      <entry key="H1" value="261.2835571882205" />
+      <entry key="H2" value="366.0273111292198" />
+      <entry key="H4" value="434.92423893027313" />
+      <entry key="D1" value="503.0486186069917" />
+      <entry key="W1" value="515.8352839721056" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="9.328005048309841E-6" />
-      <entry key="MS500" value="0.09861835510655814" />
-      <entry key="S2" value="0.5604031452677296" />
-      <entry key="S5" value="0.8047799841782117" />
-      <entry key="S10" value="0.998130526419736" />
-      <entry key="S30" value="1.4376108323636854" />
-      <entry key="S60" value="1.6704342587149728" />
-      <entry key="M2" value="1.8217203784559748" />
-      <entry key="M5" value="2.102639647798353" />
-      <entry key="M10" value="3.118842515659546" />
-      <entry key="M15" value="4.164234123015104" />
-      <entry key="M30" value="6.159315698465861" />
-      <entry key="H1" value="7.7663718690363925" />
-      <entry key="H2" value="8.791240691510746" />
-      <entry key="H4" value="9.370668298733278" />
-      <entry key="D1" value="9.891465061421522" />
-      <entry key="W1" value="9.98440325395887" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000000198" />
+      <entry key="S30" value="1.000065856371744" />
+      <entry key="S60" value="1.0176866620337024" />
+      <entry key="M2" value="1.370789123472816" />
+      <entry key="M5" value="3.933360406045352" />
+      <entry key="M10" value="7.532062434477827" />
+      <entry key="M15" value="9.991293893163535" />
+      <entry key="M30" value="14.132027317110587" />
+      <entry key="H1" value="17.386197249647132" />
+      <entry key="H2" value="19.484227998441952" />
+      <entry key="H4" value="20.68396696706365" />
+      <entry key="D1" value="21.772022462646433" />
+      <entry key="W1" value="21.96721244301144" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.013602354632740192" />
-      <entry key="MS500" value="0.44436590618274696" />
-      <entry key="S2" value="1.4014432583779766" />
-      <entry key="S5" value="2.169601847809612" />
-      <entry key="S10" value="2.8780665855115206" />
-      <entry key="S30" value="4.947901300277957" />
-      <entry key="S60" value="6.783070522473604" />
-      <entry key="M2" value="8.96912901235124" />
-      <entry key="M5" value="12.813738131565811" />
-      <entry key="M10" value="31.785949083419062" />
-      <entry key="M15" value="66.04362749065896" />
-      <entry key="M30" value="170.14610434689982" />
-      <entry key="H1" value="289.36929227376856" />
-      <entry key="H2" value="381.4765615755232" />
-      <entry key="H4" value="439.03045099281206" />
-      <entry key="D1" value="494.1198710785422" />
-      <entry key="W1" value="504.2843297505833" />
+      <entry key="MS100" value="7.009351381152248E-10" />
+      <entry key="MS500" value="0.01476167251558135" />
+      <entry key="S2" value="0.3485650921960905" />
+      <entry key="S5" value="0.656014678047107" />
+      <entry key="S10" value="0.8099473999613056" />
+      <entry key="S30" value="0.9427183709841542" />
+      <entry key="S60" value="1.2150888749282582" />
+      <entry key="M2" value="2.815322236822619" />
+      <entry key="M5" value="11.676560669702315" />
+      <entry key="M10" value="30.143279981872748" />
+      <entry key="M15" value="57.463423004529915" />
+      <entry key="M30" value="152.36567014588329" />
+      <entry key="H1" value="278.6550859158728" />
+      <entry key="H2" value="385.5031646365609" />
+      <entry key="H4" value="455.60370885457826" />
+      <entry key="D1" value="524.8198434219343" />
+      <entry key="W1" value="537.8023812127475" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -85,33 +108,32 @@
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Maven.TP4 [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "feat/#10",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/timeo/Code/P_Noel",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "configurable.group.ai"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.TP4 [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feat/#10&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/timeo/Code/P_Noel&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.ai&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
         <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
-        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-IU-263.7307.353" />
       </set>
     </attachedChunks>
   </component>
