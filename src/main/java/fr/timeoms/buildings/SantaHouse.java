@@ -1,6 +1,6 @@
 package fr.timeoms.buildings;
 
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 
 public class SantaHouse extends Building implements IMaintenable {
     private static final int DEFAULT_AREA = 120;
@@ -30,7 +30,7 @@ public class SantaHouse extends Building implements IMaintenable {
     }
 
     @Override
-    protected String getRestrictionReason(ICharacter c) {
+    protected String getRestrictionReason(Character c) {
         return "La maison du Père Noël n'accueille aucun personnage";
     }
 }

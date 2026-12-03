@@ -1,13 +1,13 @@
 package fr.timeoms.buildings;
 
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 
 import java.util.Set;
 
 public interface IMaintenable {
 
     DegreeCleanliness getIndicator();
-    Set<ICharacter> getCharacters();
+    Set<Character> getCharacters();
     void setIndicator(DegreeCleanliness indicator);
 
     default MaintenanceResult maintain() {

@@ -4,11 +4,11 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 
 public abstract class Building {
     private final int area, capacity;
-    private final Set<ICharacter> characters = new HashSet<>();
+    private final Set<Character> characters = new HashSet<>();
     private DegreeCleanliness indicator;
     private String name;
     private boolean open;
@@ -25,7 +25,7 @@ public abstract class Building {
         this(name, area, capacity, indicator, false);
     }
 
-    public boolean addCharacter(ICharacter character) {
+    public boolean addCharacter(Character character) {
         if (!canAccept(character)) {
             return false;
         }
@@ -33,7 +33,7 @@ public abstract class Building {
         return true;
     }
 
-    public void removeCharacter(ICharacter character) {
+    public void removeCharacter(Character character) {
         characters.remove(character);
     }
 
@@ -45,7 +45,7 @@ public abstract class Building {
         return capacity;
     }
 
-    public Set<ICharacter> getCharacters() {
+    public Set<Character> getCharacters() {
         return Collections.unmodifiableSet(characters);
     }
 
@@ -77,18 +77,18 @@ public abstract class Building {
         return characters.size();
     }
 
-    public boolean canAccept(ICharacter character) {
+    public boolean canAccept(Character character) {
         return getRejectionReason(character) == null;
     }
 
-    public String getRejectionReason(ICharacter c) {
+    public String getRejectionReason(Character c) {
         if (c == null) return "Personnage invalide";
         if (characters.contains(c)) return "Déjà présent";
         if (characters.size() >= capacity) return "Capacité atteinte";
         return getRestrictionReason(c);
     }
 
-    protected String getRestrictionReason(ICharacter c) {
+    protected String getRestrictionReason(Character c) {
         return null;
     }
 
@@ -98,7 +98,6 @@ public abstract class Building {
 
     // TODO : Methode abstraite à décommenter lorsque SantaVillage sera créé
     //public void performAutomaticActivities(//SantaVillage village) {}
-
     @Override
     public String toString() {
         return "Building{" +
