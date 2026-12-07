@@ -1,6 +1,7 @@
 package fr.timeoms.buildings;
 
 import fr.timeoms.characters.Character;
+import fr.timeoms.characters.Creature;
 import fr.timeoms.characters.behavior.IWorker;
 
 public class Workshop extends Building implements IMaintenable {
@@ -28,13 +29,13 @@ public class Workshop extends Building implements IMaintenable {
 
     @Override
     protected String getRestrictionReason(Character c) {
-        // TODO a decommenter quand Creature (#4) et Lycanthrope (#7 / #26) seront implementes
-        // if (c instanceof Creature) {
-        //     if (c instanceof Lycanthrope lycan && lycan.canAccessHumanoidBuildings()) {
-        //         return null;
-        //     }
-        //     return "Atelier interdit aux créatures";
-        // }
+        if (c instanceof Creature) {
+            // TODO a decommenter quand Lycanthrope (#7 / #26) sera implemente
+            // if (c instanceof Lycanthrope lycan && lycan.canAccessHumanoidBuildings()) {
+            //     return null;
+            // }
+            return "Atelier interdit aux créatures";
+        }
         return null;
     }
 }
