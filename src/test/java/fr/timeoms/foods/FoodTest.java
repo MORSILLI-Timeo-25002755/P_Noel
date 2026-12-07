@@ -12,7 +12,8 @@ import java.util.Set;
 
 import fr.timeoms.buildings.Building;
 import fr.timeoms.buildings.Workshop;
-import fr.timeoms.characters.Character;
+import fr.timeoms.characters.Gender;
+import fr.timeoms.characters.Humanoid;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEvent;
 import fr.timeoms.events.SimulationEventBus;
@@ -20,14 +21,14 @@ import org.junit.jupiter.api.Test;
 
 class FoodTest {
 
-    private static class TestCharacter extends Character {
+    private static class TestCharacter extends Humanoid {
         TestCharacter(String name, Building current, SimulationEventBus eventBus) {
-            super(name, "F", 30, 50, current, eventBus);
+            super(name, Gender.FEMALE, 30, 50, current, eventBus);
         }
 
         @Override
-        public void sound() {
-            // no-op pour les tests
+        public String getSound() {
+            return "Tralala";
         }
     }
 
