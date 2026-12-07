@@ -6,16 +6,15 @@ import fr.timeoms.buildings.Building;
 
 public interface IWorker {
 
-    // Import
     String getName();
     SimulationEventBus getSimulationEventBus();
 
-    // Méthode abstraite d'Interface
-    abstract Building getWorkLocation();
-    abstract void setWorkLocation(Building workLocation);
+    Building getWorkLocation();
+    void setWorkLocation(Building workLocation);
 
-    // Méthode par défaut
     default void work() {
-        getSimulationEventBus().log(EventType.INFO, getName() + " part au travail");
+        if (getSimulationEventBus() != null) {
+            getSimulationEventBus().log(EventType.INFO, getName() + " part au travail.");
+        }
     }
 }

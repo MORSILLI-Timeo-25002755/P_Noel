@@ -8,22 +8,27 @@ public class SimulationEventBus {
     private final List<ISimulationEvent> listeners = new CopyOnWriteArrayList<>();
 
     public void subscribe(ISimulationEvent listener) {
-        listeners.add(listener);
+        if (listener != null) {
+            listeners.add(listener);
+        }
     }
 
     public void unsubscribe(ISimulationEvent listener) {
-        listeners.remove(listener);
+        if (listener != null) {
+            listeners.remove(listener);
+        }
     }
 
     public void publish(SimulationEvent event) {
+        if (event == null) {
+            return;
+        }
         for (var listener : listeners) {
             listener.accept(event);
         }
     }
 
     public void log(EventType type, String message) {
-        for (var listener : listeners) {
-            listener.accept(new SimulationEvent(type, message, Instant.now()));
-        }
+        publish(new SimulationEvent(type, message, Instant.now()));
     }
 }

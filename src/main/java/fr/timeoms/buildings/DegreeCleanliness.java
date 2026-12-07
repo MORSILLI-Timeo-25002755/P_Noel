@@ -5,21 +5,20 @@ public enum DegreeCleanliness {
     OK(1),
     GOOD(0);
 
-    private int id;
+    private final int id;
 
     DegreeCleanliness(int id) {
         this.id = id;
     }
 
-    public DegreeCleanliness next() {
-        return toDegree(Math.abs(id + 1) % 3);
+    public DegreeCleanliness degrade() {
+        return switch (this) {
+            case GOOD -> OK;
+            case OK, BAD -> BAD;
+        };
     }
 
-    private static DegreeCleanliness toDegree(int id) {
-        return switch (id) {
-            case 1 -> OK;
-            case 2 -> BAD;
-            default -> GOOD;
-        };
+    public DegreeCleanliness clean() {
+        return GOOD;
     }
 }
