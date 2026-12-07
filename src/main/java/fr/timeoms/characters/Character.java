@@ -120,7 +120,8 @@ public abstract class Character {
             return;
         }
         if (state == CharacterState.ACTIVITY) {
-            hungriness = Math.max(MIN_HUNGRINESS, hungriness - food.getValue());
+            hungriness = Math.max(MIN_HUNGRINESS, hungriness - food.getNutritionalValue());
+            logEvent(EventType.INFO, name + " mange : " + food.getDisplayName() + ".");
         } else {
             logEvent(EventType.WARNING, name + " dort et ne peut pas manger.");
         }
