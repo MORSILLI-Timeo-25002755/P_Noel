@@ -135,6 +135,11 @@ public abstract class Character {
         }
     }
 
+    public void removeFromSimulation() {
+        leaveCurrentBuilding();
+        decreaseMagic(getChristmasMagic());
+    }
+
     public Building getCurrentBuilding() {
         return current;
     }
