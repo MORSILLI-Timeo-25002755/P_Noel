@@ -7,14 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 import java.util.List;
 
-import fr.timeoms.buildings.Building;
 import fr.timeoms.buildings.ClockTower;
 import fr.timeoms.buildings.MagicSchool;
 import fr.timeoms.buildings.Playground;
 import fr.timeoms.buildings.ToyShop;
 import fr.timeoms.buildings.Workshop;
 import fr.timeoms.characters.Gender;
-import fr.timeoms.characters.Humanoid;
+import fr.timeoms.characters.humanoids.Elf;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEvent;
 import fr.timeoms.events.SimulationEventBus;
@@ -22,30 +21,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class CapabilitiesTest {
-
-    private static class TestElf extends Humanoid implements Workable, Entertainable, FantasticBeing {
-        private Building workLocation;
-
-        TestElf(String name, Building current, SimulationEventBus eventBus) {
-            super(name, Gender.MALE, 120, 100, current, eventBus);
-            this.workLocation = current;
-        }
-
-        @Override
-        public String getSound() {
-            return "Youpi !";
-        }
-
-        @Override
-        public Building getWorkLocation() {
-            return workLocation;
-        }
-
-        @Override
-        public void setWorkLocation(Building workLocation) {
-            this.workLocation = workLocation;
-        }
-    }
 
     @BeforeEach
     void resetClockTower() {
@@ -60,7 +35,7 @@ class CapabilitiesTest {
 
         Workshop workshop = new Workshop("Atelier", 50, 5);
         ToyShop toyShop = new ToyShop("Boutique", 40, 5);
-        TestElf elf = new TestElf("Lutin", workshop, bus);
+        Elf elf = new Elf("Lutin", Gender.MALE, 120, 100, workshop, bus);
 
         assertFalse(elf.isWorking());
         assertTrue(elf.work());
@@ -86,7 +61,7 @@ class CapabilitiesTest {
         bus.subscribe(events::add);
 
         Workshop workshop = new Workshop("Atelier", 50, 5);
-        TestElf elf = new TestElf("Lutin", workshop, bus);
+        Elf elf = new Elf("Lutin", Gender.MALE, 120, 100, workshop, bus);
 
         elf.rest();
         events.clear();
@@ -104,7 +79,7 @@ class CapabilitiesTest {
     void entertainAndBehaveAsFantasticBeingIncreaseMagicWhenActive() {
         SimulationEventBus bus = new SimulationEventBus();
         Playground playground = new Playground("Aire de jeux", 100, 10);
-        TestElf elf = new TestElf("Lutin", playground, bus);
+        Elf elf = new Elf("Lutin", Gender.MALE, 120, 100, playground, bus);
 
         assertTrue(elf.entertain());
         assertEquals(100 + Entertainable.ENTERTAIN_MAGIC_GAIN, elf.getChristmasMagic());
@@ -125,7 +100,7 @@ class CapabilitiesTest {
         MagicSchool magicSchool = new MagicSchool("École", 60, 5);
         Playground playground = new Playground("Aire", 80, 10);
 
-        TestElf elf = new TestElf("Lutin", workshop, bus);
+        Elf elf = new Elf("Lutin", Gender.MALE, 120, 100, workshop, bus);
         assertTrue(workshop.canWorkHere(elf));
 
         assertTrue(elf.moveTo(toyShop));
