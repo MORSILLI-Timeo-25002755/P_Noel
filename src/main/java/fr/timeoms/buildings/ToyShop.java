@@ -2,7 +2,7 @@ package fr.timeoms.buildings;
 
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Creature;
-import fr.timeoms.characters.behavior.IEntertainable;
+import fr.timeoms.characters.capabilities.Entertainable;
 
 public class ToyShop extends Building implements IMaintenable {
 
@@ -18,8 +18,7 @@ public class ToyShop extends Building implements IMaintenable {
     // verifie si le personnage present peut s'y divertir
     public boolean canEntertainHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
-        // TODO remplacer IEntertainable par Entertainable quand l'issue #5 sera faite
-        return c instanceof IEntertainable;
+        return c instanceof Entertainable;
     }
 
     @Override

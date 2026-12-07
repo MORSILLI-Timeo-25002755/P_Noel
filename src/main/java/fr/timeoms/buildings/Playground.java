@@ -1,8 +1,8 @@
 package fr.timeoms.buildings;
 
 import fr.timeoms.characters.Character;
-import fr.timeoms.characters.behavior.IAuraFarmer;
-import fr.timeoms.characters.behavior.IEntertainable;
+import fr.timeoms.characters.capabilities.Entertainable;
+import fr.timeoms.characters.capabilities.FantasticBeing;
 
 public class Playground extends Building implements IMaintenable {
     // coefficient x2 car l'aire de jeux necessite un entretien frequent
@@ -20,14 +20,12 @@ public class Playground extends Building implements IMaintenable {
     // double fonction : divertissement + comportement d'etre fantastique
     public boolean canEntertainHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
-        // TODO remplacer IEntertainable par Entertainable quand l'issue #5 sera faite
-        return c instanceof IEntertainable;
+        return c instanceof Entertainable;
     }
 
     public boolean canBehaveAsFantasticBeingHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
-        // TODO remplacer IAuraFarmer par FantasticBeing quand l'issue #5 sera faite
-        return c instanceof IAuraFarmer;
+        return c instanceof FantasticBeing;
     }
 
     public boolean requiresFrequentMaintenance() {
