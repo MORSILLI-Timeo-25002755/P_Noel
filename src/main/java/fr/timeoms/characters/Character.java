@@ -121,6 +121,20 @@ public abstract class Character {
         this.noisy = false;
     }
 
+    protected void markNoisy() {
+        this.noisy = true;
+    }
+
+    protected void leaveCurrentBuilding() {
+        if (current != null) {
+            current.removeCharacter(this);
+            current = null;
+        }
+        if (this instanceof Workable workable) {
+            workable.setWorking(false);
+        }
+    }
+
     public Building getCurrentBuilding() {
         return current;
     }
