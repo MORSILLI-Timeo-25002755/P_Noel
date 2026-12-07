@@ -3,6 +3,7 @@ package fr.timeoms.buildings;
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Creature;
 import fr.timeoms.characters.capabilities.Entertainable;
+import fr.timeoms.characters.creatures.Lycanthrope;
 
 public class ToyShop extends Building implements IMaintenable {
 
@@ -29,10 +30,9 @@ public class ToyShop extends Building implements IMaintenable {
     @Override
     protected String getRestrictionReason(Character c) {
         if (c instanceof Creature) {
-            // TODO a decommenter quand Lycanthrope (#7 / #26) sera implemente
-            // if (c instanceof Lycanthrope lycan && lycan.canAccessHumanoidBuildings()) {
-            //     return null;
-            // }
+            if (c instanceof Lycanthrope lycan && lycan.canAccessHumanoidBuildings()) {
+                return null;
+            }
             return "Boutique de jouets interdite aux créatures";
         }
         return null;
