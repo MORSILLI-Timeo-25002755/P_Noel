@@ -62,7 +62,7 @@ public abstract class Character {
         if (current != null && current.addCharacter(this)) {
             this.current = current;
         }
-        ClockTower.addTotal(this.christmasMagic);
+        ClockTower.addTotal(getEffectiveChristmasMagic());
     }
 
     public String getName() {
@@ -87,6 +87,14 @@ public abstract class Character {
 
     public int getChristmasMagic() {
         return christmasMagic;
+    }
+
+    public int getMagicMultiplier() {
+        return 1;
+    }
+
+    public int getEffectiveChristmasMagic() {
+        return christmasMagic * getMagicMultiplier();
     }
 
     public CharacterState getState() {
@@ -259,7 +267,7 @@ public abstract class Character {
             return;
         }
         christmasMagic = clamped;
-        ClockTower.addTotal(delta);
+        ClockTower.addTotal(delta * getMagicMultiplier());
     }
 
     protected void logEvent(EventType type, String message) {
