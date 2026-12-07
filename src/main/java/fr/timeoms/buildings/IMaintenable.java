@@ -20,4 +20,18 @@ public interface IMaintenable {
         } else
             return MaintenanceResult.ALREADY_CLEAN;
     }
+
+    // coefficient de vitesse/probabilite de salissure (1.0 par defaut, >1 pour entretien frequent)
+    default double getDirtinessMultiplier() {
+        return 1.0;
+    }
+
+    // degrade la proprete d'un cran sans boucler de BAD vers GOOD
+    default void degrade() {
+        if (getIndicator() == DegreeCleanliness.GOOD) {
+            setIndicator(DegreeCleanliness.OK);
+        } else if (getIndicator() == DegreeCleanliness.OK) {
+            setIndicator(DegreeCleanliness.BAD);
+        }
+    }
 }
