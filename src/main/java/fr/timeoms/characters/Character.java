@@ -2,6 +2,7 @@ package fr.timeoms.characters;
 
 import fr.timeoms.buildings.Building;
 import fr.timeoms.buildings.ClockTower;
+import fr.timeoms.characters.capabilities.Workable;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.foods.Food;
@@ -145,6 +146,9 @@ public abstract class Character {
         if (current != null) {
             current.removeCharacter(this);
         }
+        if (this instanceof Workable workable) {
+            workable.setWorking(false);
+        }
         target.addCharacter(this);
         this.current = target;
         logEvent(EventType.INFO, name + " s'est déplacé vers " + target.getName());
@@ -182,6 +186,9 @@ public abstract class Character {
         if (state == CharacterState.ACTIVITY) {
             logEvent(EventType.INFO, name + " est maintenant en activité.");
         } else {
+            if (this instanceof Workable workable) {
+                workable.setWorking(false);
+            }
             logEvent(EventType.INFO, name + " est en train de dormir.");
         }
     }
