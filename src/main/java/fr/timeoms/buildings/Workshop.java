@@ -2,6 +2,7 @@ package fr.timeoms.buildings;
 
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Creature;
+import fr.timeoms.characters.creatures.Lycanthrope;
 import fr.timeoms.characters.humanoids.ChristmasFairy;
 import fr.timeoms.characters.humanoids.Elf;
 
@@ -30,10 +31,9 @@ public class Workshop extends Building implements IMaintenable {
     @Override
     protected String getRestrictionReason(Character c) {
         if (c instanceof Creature) {
-            // TODO a decommenter quand Lycanthrope (#7 / #26) sera implemente
-            // if (c instanceof Lycanthrope lycan && lycan.canAccessHumanoidBuildings()) {
-            //     return null;
-            // }
+            if (c instanceof Lycanthrope lycan && lycan.canAccessHumanoidBuildings()) {
+                return null;
+            }
             return "Atelier interdit aux créatures";
         }
         return null;
