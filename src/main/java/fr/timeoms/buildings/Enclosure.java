@@ -1,7 +1,7 @@
 package fr.timeoms.buildings;
 
-import fr.timeoms.characters.CharacterState;
 import fr.timeoms.characters.Character;
+import fr.timeoms.characters.Creature;
 
 public class Enclosure extends Building implements IMaintenable {
 
@@ -29,8 +29,7 @@ public class Enclosure extends Building implements IMaintenable {
     // permet aux creatures presentes de se reposer
     public void restOccupants() {
         for (Character c : getCharacters()) {
-            // TODO remplacer par if (!c.isResting()) c.rest(); quand l'issue #4 sera faite
-            c.setState(CharacterState.REST);
+            c.rest();
         }
     }
 
@@ -70,10 +69,9 @@ public class Enclosure extends Building implements IMaintenable {
 
     @Override
     protected String getRestrictionReason(Character c) {
-        // TODO a decommenter quand Creature (#4) sera implemente
-        // if (!(c instanceof Creature)) {
-        //     return "Enclos réservé aux créatures";
-        // }
+        if (!(c instanceof Creature)) {
+            return "Enclos réservé aux créatures";
+        }
 
         // contrainte d'espece unique dans l'enclos
         Class<? extends Character> species = getCurrentSpecies();

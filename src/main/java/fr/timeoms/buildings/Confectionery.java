@@ -3,7 +3,6 @@ package fr.timeoms.buildings;
 import java.util.Collection;
 import java.util.Optional;
 
-import fr.timeoms.characters.CharacterState;
 import fr.timeoms.characters.Character;
 import fr.timeoms.foods.Food;
 
@@ -28,10 +27,10 @@ public class Confectionery extends Building implements IMaintenable {
             return false;
         }
         // un personnage doit etre actif pour pouvoir manger
-        // TODO remplacer par if (character.isResting()) character.activate(); quand #4 sera fait
-        character.setState(CharacterState.ACTIVITY);
-        character.eat(food.get());
-        return true;
+        if (character.isResting()) {
+            character.activate();
+        }
+        return character.eat(food.get());
     }
 
     // restaure tous les occupants via les reserves disponibles du village
@@ -39,7 +38,9 @@ public class Confectionery extends Building implements IMaintenable {
         if (storages == null || storages.isEmpty()) return 0;
         int fedCount = 0;
         for (Character c : getCharacters()) {
-            // TODO quand getHungriness() (#4) sera fait, verifier c.getHungriness() > 0 avant de consommer
+            if (c.getHungriness() <= 0) {
+                continue;
+            }
             for (Storage storage : storages) {
                 if (storage != null && !storage.isEmpty() && feedCharacter(c, storage)) {
                     fedCount++;
