@@ -2,7 +2,7 @@ package fr.timeoms.buildings;
 
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Creature;
-import fr.timeoms.characters.capabilities.Workable;
+import fr.timeoms.characters.humanoids.PostalElf;
 
 public class PostOffice extends Building implements IMaintenable {
 
@@ -18,8 +18,7 @@ public class PostOffice extends Building implements IMaintenable {
     // verifie si le personnage present peut travailler au bureau de poste (elfes postiers)
     public boolean canWorkHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
-        // TODO remplacer par (c instanceof PostalElf) quand l'issue #6 sera faite
-        return c instanceof Workable;
+        return c instanceof PostalElf;
     }
 
     @Override

@@ -52,9 +52,7 @@ public class ClockTower extends Building implements IMaintenable {
         for (Building b : buildings) {
             if (b == null) continue;
             for (Character c : b.getCharacters()) {
-                // TODO remplacer par c.getEffectiveChristmasMagic() quand l'issue #6 (VisitorChild x2) sera faite
-                // sum += c.getEffectiveChristmasMagic();
-                sum += c.getChristmasMagic();
+                sum += c.getEffectiveChristmasMagic();
             }
         }
         return sum;

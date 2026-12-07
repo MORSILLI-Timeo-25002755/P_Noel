@@ -2,7 +2,8 @@ package fr.timeoms.buildings;
 
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Creature;
-import fr.timeoms.characters.capabilities.Workable;
+import fr.timeoms.characters.humanoids.ChristmasFairy;
+import fr.timeoms.characters.humanoids.Elf;
 
 public class Workshop extends Building implements IMaintenable {
 
@@ -18,8 +19,7 @@ public class Workshop extends Building implements IMaintenable {
     // verifie si le personnage present fait partie des travailleurs de l'atelier (lutins et fees)
     public boolean canWorkHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
-        // TODO remplacer par (c instanceof Elf || c instanceof ChristmasFairy) quand l'issue #6 sera faite
-        return c instanceof Workable;
+        return c instanceof Elf || c instanceof ChristmasFairy;
     }
 
     @Override
