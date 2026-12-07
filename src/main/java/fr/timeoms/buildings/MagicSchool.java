@@ -1,6 +1,6 @@
 package fr.timeoms.buildings;
 
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 import fr.timeoms.characters.behavior.IAuraFarmer;
 
 public class MagicSchool extends Building implements IMaintenable {
@@ -15,7 +15,7 @@ public class MagicSchool extends Building implements IMaintenable {
     }
 
     // verifie si le personnage peut s'y comporter librement en etre fantastique
-    public boolean canBehaveAsFantasticBeingHere(ICharacter c) {
+    public boolean canBehaveAsFantasticBeingHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
         // TODO remplacer IAuraFarmer par FantasticBeing quand l'issue #5 sera faite
         return c instanceof IAuraFarmer;

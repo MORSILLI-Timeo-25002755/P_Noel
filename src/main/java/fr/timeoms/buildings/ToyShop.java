@@ -1,6 +1,6 @@
 package fr.timeoms.buildings;
 
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 import fr.timeoms.characters.behavior.IEntertainable;
 
 public class ToyShop extends Building implements IMaintenable {
@@ -15,7 +15,7 @@ public class ToyShop extends Building implements IMaintenable {
     }
 
     // verifie si le personnage present peut s'y divertir
-    public boolean canEntertainHere(ICharacter c) {
+    public boolean canEntertainHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
         // TODO remplacer IEntertainable par Entertainable quand l'issue #5 sera faite
         return c instanceof IEntertainable;
@@ -27,7 +27,7 @@ public class ToyShop extends Building implements IMaintenable {
     }
 
     @Override
-    protected String getRestrictionReason(ICharacter c) {
+    protected String getRestrictionReason(Character c) {
         // TODO a decommenter quand Creature (#4) et Lycanthrope (#7 / #26) seront implementes
         // if (c instanceof Creature) {
         //     if (c instanceof Lycanthrope lycan && lycan.canAccessHumanoidBuildings()) {

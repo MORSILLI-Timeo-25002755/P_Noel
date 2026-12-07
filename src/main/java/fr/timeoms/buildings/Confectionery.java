@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.Optional;
 
 import fr.timeoms.characters.CharacterState;
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 import fr.timeoms.foods.Food;
 
 public class Confectionery extends Building implements IMaintenable {
@@ -19,7 +19,7 @@ public class Confectionery extends Building implements IMaintenable {
     }
 
     // restaure un personnage present en piochant dans une reserve
-    public boolean feedCharacter(ICharacter character, Storage storage) {
+    public boolean feedCharacter(Character character, Storage storage) {
         if (character == null || storage == null || !getCharacters().contains(character)) {
             return false;
         }
@@ -38,7 +38,7 @@ public class Confectionery extends Building implements IMaintenable {
     public int feedOccupants(Collection<Storage> storages) {
         if (storages == null || storages.isEmpty()) return 0;
         int fedCount = 0;
-        for (ICharacter c : getCharacters()) {
+        for (Character c : getCharacters()) {
             // TODO quand getHungriness() (#4) sera fait, verifier c.getHungriness() > 0 avant de consommer
             for (Storage storage : storages) {
                 if (storage != null && !storage.isEmpty() && feedCharacter(c, storage)) {

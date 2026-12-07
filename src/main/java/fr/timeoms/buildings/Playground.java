@@ -1,6 +1,6 @@
 package fr.timeoms.buildings;
 
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 import fr.timeoms.characters.behavior.IAuraFarmer;
 import fr.timeoms.characters.behavior.IEntertainable;
 
@@ -18,13 +18,13 @@ public class Playground extends Building implements IMaintenable {
     }
 
     // double fonction : divertissement + comportement d'etre fantastique
-    public boolean canEntertainHere(ICharacter c) {
+    public boolean canEntertainHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
         // TODO remplacer IEntertainable par Entertainable quand l'issue #5 sera faite
         return c instanceof IEntertainable;
     }
 
-    public boolean canBehaveAsFantasticBeingHere(ICharacter c) {
+    public boolean canBehaveAsFantasticBeingHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
         // TODO remplacer IAuraFarmer par FantasticBeing quand l'issue #5 sera faite
         return c instanceof IAuraFarmer;

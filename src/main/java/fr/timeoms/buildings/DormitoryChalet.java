@@ -1,7 +1,7 @@
 package fr.timeoms.buildings;
 
 import fr.timeoms.characters.CharacterState;
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 
 public class DormitoryChalet extends Building implements IMaintenable {
 
@@ -16,7 +16,7 @@ public class DormitoryChalet extends Building implements IMaintenable {
 
     // permet aux humanoides presents de se reposer
     public void restOccupants() {
-        for (ICharacter c : getCharacters()) {
+        for (Character c : getCharacters()) {
             // TODO remplacer par if (!c.isResting()) c.rest(); quand l'issue #4 sera faite
             c.setState(CharacterState.REST);
         }
@@ -28,13 +28,13 @@ public class DormitoryChalet extends Building implements IMaintenable {
     }
 
     @Override
-    protected String getRestrictionReason(ICharacter c) {
+    protected String getRestrictionReason(Character c) {
         // TODO a decommenter quand Humanoid et Gender (#4) seront implementes
         // if (!(c instanceof Humanoid)) {
         //     return "Chalet dortoir réservé aux humanoïdes";
         // }
         // if (!getCharacters().isEmpty()) {
-        //     ICharacter first = getCharacters().iterator().next();
+        //     Character first = getCharacters().iterator().next();
         //     if (first.getGender() != c.getGender()) {
         //         return "Chalet dortoir non mixte (genre différent des occupants actuels)";
         //     }

@@ -1,7 +1,7 @@
 package fr.timeoms.buildings;
 
 import fr.timeoms.characters.CharacterState;
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 
 public class Enclosure extends Building implements IMaintenable {
 
@@ -19,7 +19,7 @@ public class Enclosure extends Building implements IMaintenable {
     }
 
     // retourne le type concret d'espece actuellement dans l'enclos (null si vide)
-    public Class<? extends ICharacter> getCurrentSpecies() {
+    public Class<? extends Character> getCurrentSpecies() {
         if (getCharacters().isEmpty()) {
             return null;
         }
@@ -28,7 +28,7 @@ public class Enclosure extends Building implements IMaintenable {
 
     // permet aux creatures presentes de se reposer
     public void restOccupants() {
-        for (ICharacter c : getCharacters()) {
+        for (Character c : getCharacters()) {
             // TODO remplacer par if (!c.isResting()) c.rest(); quand l'issue #4 sera faite
             c.setState(CharacterState.REST);
         }
@@ -59,7 +59,7 @@ public class Enclosure extends Building implements IMaintenable {
     //     if (hasPack()) return false;
     //     boolean hasMaleSolitary = false;
     //     boolean hasFemaleSolitary = false;
-    //     for (ICharacter c : getCharacters()) {
+    //     for (Character c : getCharacters()) {
     //         if (c instanceof Lycanthrope lycan && lycan.isSolitary() && lycan.isAdult()) {
     //             if (lycan.getGender() == Gender.MALE) hasMaleSolitary = true;
     //             if (lycan.getGender() == Gender.FEMALE) hasFemaleSolitary = true;
@@ -69,14 +69,14 @@ public class Enclosure extends Building implements IMaintenable {
     // }
 
     @Override
-    protected String getRestrictionReason(ICharacter c) {
+    protected String getRestrictionReason(Character c) {
         // TODO a decommenter quand Creature (#4) sera implemente
         // if (!(c instanceof Creature)) {
         //     return "Enclos réservé aux créatures";
         // }
 
         // contrainte d'espece unique dans l'enclos
-        Class<? extends ICharacter> species = getCurrentSpecies();
+        Class<? extends Character> species = getCurrentSpecies();
         if (species != null && !species.equals(c.getClass())) {
             return "Cet enclos accueille déjà une autre espèce";
         }

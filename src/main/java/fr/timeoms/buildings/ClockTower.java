@@ -13,7 +13,7 @@ public class ClockTower extends Building implements IMaintenable {
     // singleton batiment unique
     private static ClockTower instance;
 
-    // garde temporairement tant que ICharacter utilise encore ClockTower.addTotal
+    // garde temporairement tant que Character utilise encore ClockTower.addTotal
     private static int total = 0;
 
     private LocalTime currentTime;

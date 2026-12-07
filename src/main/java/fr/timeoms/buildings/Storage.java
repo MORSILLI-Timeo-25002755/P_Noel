@@ -5,7 +5,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Optional;
 
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 import fr.timeoms.foods.Food;
 
 // pas de IMaintenable car les reserves n'ont pas besoin d'entretien
@@ -103,7 +103,7 @@ public class Storage extends Building {
     }
 
     @Override
-    protected String getRestrictionReason(ICharacter c) {
+    protected String getRestrictionReason(Character c) {
         return "Une réserve n'accueille aucun personnage";
     }
 }

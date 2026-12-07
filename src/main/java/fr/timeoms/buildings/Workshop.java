@@ -1,6 +1,6 @@
 package fr.timeoms.buildings;
 
-import fr.timeoms.characters.ICharacter;
+import fr.timeoms.characters.Character;
 import fr.timeoms.characters.behavior.IWorker;
 
 public class Workshop extends Building implements IMaintenable {
@@ -15,7 +15,7 @@ public class Workshop extends Building implements IMaintenable {
     }
 
     // verifie si le personnage present fait partie des travailleurs de l'atelier (lutins et fees)
-    public boolean canWorkHere(ICharacter c) {
+    public boolean canWorkHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
         // TODO remplacer par (c instanceof Elf || c instanceof ChristmasFairy) quand l'issue #6 sera faite
         return c instanceof IWorker;
@@ -27,7 +27,7 @@ public class Workshop extends Building implements IMaintenable {
     }
 
     @Override
-    protected String getRestrictionReason(ICharacter c) {
+    protected String getRestrictionReason(Character c) {
         // TODO a decommenter quand Creature (#4) et Lycanthrope (#7 / #26) seront implementes
         // if (c instanceof Creature) {
         //     if (c instanceof Lycanthrope lycan && lycan.canAccessHumanoidBuildings()) {
