@@ -1,0 +1,19 @@
+.root-pane {
+    -fx-background-color: #1e2430;
+    -fx-font-family: "System";
+}
+
+.header-box {
+    -fx-background-color: #273042;
+}
+
+.title-label {
+    -fx-text-fill: #f4f7fb;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.subtitle-label {
+    -fx-text-fill: #b8c4d9;
+    -fx-font-size: 13px;
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.timeoms.controller.MainController"
+            styleClass="root-pane">
+    <top>
+        <VBox spacing="4" styleClass="header-box">
+            <padding>
+                <Insets top="16" right="16" bottom="12" left="16"/>
+            </padding>
+            <Label text="Village du Père Noël" styleClass="title-label"/>
+            <Label text="Journal des événements de simulation" styleClass="subtitle-label"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="8" right="16" bottom="16" left="16"/>
+            </padding>
+            <ListView fx:id="eventLogListView" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+</BorderPane>
