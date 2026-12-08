@@ -1,5 +1,7 @@
 package fr.timeoms.buildings;
 
+import java.util.Collection;
+
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Humanoid;
 
@@ -14,11 +16,17 @@ public class DormitoryChalet extends Building implements IMaintenable {
         this(name, area, capacity, DegreeCleanliness.GOOD);
     }
 
-    // permet aux humanoides presents de se reposer
+    // permet aux humanoides presents de se reposer (rest() reduit aussi la fatigue)
     public void restOccupants() {
-        for (Character c : getCharacters()) {
+        for (Character c : occupantsSnapshot()) {
             c.rest();
         }
+    }
+
+    // on peut dormir meme dans un dortoir sale, seules les activites sont penalisees
+    @Override
+    protected void executeBuildingActivities(Collection<Storage> storages) {
+        restOccupants();
     }
 
     @Override

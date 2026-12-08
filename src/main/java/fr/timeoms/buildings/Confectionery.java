@@ -35,9 +35,9 @@ public class Confectionery extends Building implements IMaintenable {
 
     // restaure tous les occupants via les reserves disponibles du village
     public int feedOccupants(Collection<Storage> storages) {
-        if (storages == null || storages.isEmpty()) return 0;
+        if (storages == null || storages.isEmpty() || isTooDirtyForActivity()) return 0;
         int fedCount = 0;
-        for (Character c : getCharacters()) {
+        for (Character c : occupantsSnapshot()) {
             if (c.getHungriness() <= 0) {
                 continue;
             }
@@ -49,6 +49,11 @@ public class Confectionery extends Building implements IMaintenable {
             }
         }
         return fedCount;
+    }
+
+    @Override
+    protected void executeBuildingActivities(Collection<Storage> storages) {
+        feedOccupants(storages);
     }
 
     @Override
