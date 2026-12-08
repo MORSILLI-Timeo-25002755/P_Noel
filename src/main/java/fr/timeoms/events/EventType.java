@@ -5,6 +5,7 @@ public enum EventType {
     WARNING,
     ERROR,
     GRIM_ENCOUNTER,
+    NEW_TURN,
     SIMULATION_STARTED,
     SIMULATION_STOPPED
 }

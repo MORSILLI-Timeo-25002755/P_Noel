@@ -10,6 +10,8 @@ import fr.timeoms.village.SantaVillage;
 public class ClockTower extends Building implements IMaintenable {
     private static final int DEFAULT_AREA = 15;
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
+    // saison des amours simplifiee : le dernier jour de chaque cycle (la reproduction arrive avec #21)
+    public static final int MATING_SEASON_CYCLE_DAYS = 3;
 
     // singleton batiment unique
     private static ClockTower instance;
@@ -94,6 +96,10 @@ public class ClockTower extends Building implements IMaintenable {
         if (currentDay >= 1) {
             this.currentDay = currentDay;
         }
+    }
+
+    public boolean isMatingSeason() {
+        return currentDay % MATING_SEASON_CYCLE_DAYS == 0;
     }
 
     public String getFormattedTime() {
