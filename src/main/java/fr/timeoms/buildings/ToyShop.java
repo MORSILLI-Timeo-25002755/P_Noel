@@ -1,5 +1,7 @@
 package fr.timeoms.buildings;
 
+import java.util.Collection;
+
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Creature;
 import fr.timeoms.characters.capabilities.Entertainable;
@@ -20,6 +22,24 @@ public class ToyShop extends Building implements IMaintenable {
     public boolean canEntertainHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
         return c instanceof Entertainable;
+    }
+
+    @Override
+    protected boolean alreadyEntertainsOccupants() {
+        return true;
+    }
+
+    @Override
+    protected void executeBuildingActivities(Collection<Storage> storages) {
+        if (isTooDirtyForActivity()) return;
+        for (Character c : occupantsSnapshot()) {
+            if (canEntertainHere(c) && canCharacterPerformActivity(c)) {
+                wakeUp(c);
+                if (((Entertainable) c).entertain()) {
+                    applyCleanlinessPenalty(c, Entertainable.ENTERTAIN_MAGIC_GAIN);
+                }
+            }
+        }
     }
 
     @Override

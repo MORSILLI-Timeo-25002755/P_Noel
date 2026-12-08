@@ -1,5 +1,7 @@
 package fr.timeoms.buildings;
 
+import java.util.Collection;
+
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.capabilities.Entertainable;
 import fr.timeoms.characters.capabilities.FantasticBeing;
@@ -26,6 +28,31 @@ public class Playground extends Building implements IMaintenable {
     public boolean canBehaveAsFantasticBeingHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
         return c instanceof FantasticBeing;
+    }
+
+    @Override
+    protected boolean alreadyEntertainsOccupants() {
+        return true;
+    }
+
+    // un personnage ayant les deux capacites (ex: Elf) effectue bien les deux activites !
+    @Override
+    protected void executeBuildingActivities(Collection<Storage> storages) {
+        if (isTooDirtyForActivity()) return;
+        for (Character c : occupantsSnapshot()) {
+            if (!canCharacterPerformActivity(c)) continue;
+            boolean canFun = canEntertainHere(c);
+            boolean canMagic = canBehaveAsFantasticBeingHere(c);
+            if (canFun || canMagic) {
+                wakeUp(c);
+            }
+            if (canFun && ((Entertainable) c).entertain()) {
+                applyCleanlinessPenalty(c, Entertainable.ENTERTAIN_MAGIC_GAIN);
+            }
+            if (canMagic && ((FantasticBeing) c).behaveAsFantasticBeing()) {
+                applyCleanlinessPenalty(c, FantasticBeing.FANTASTIC_MAGIC_GAIN);
+            }
+        }
     }
 
     public boolean requiresFrequentMaintenance() {
