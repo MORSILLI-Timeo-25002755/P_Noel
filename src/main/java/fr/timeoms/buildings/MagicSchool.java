@@ -1,5 +1,7 @@
 package fr.timeoms.buildings;
 
+import java.util.Collection;
+
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.capabilities.FantasticBeing;
 
@@ -18,6 +20,19 @@ public class MagicSchool extends Building implements IMaintenable {
     public boolean canBehaveAsFantasticBeingHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
         return c instanceof FantasticBeing;
+    }
+
+    @Override
+    protected void executeBuildingActivities(Collection<Storage> storages) {
+        if (isTooDirtyForActivity()) return;
+        for (Character c : occupantsSnapshot()) {
+            if (canBehaveAsFantasticBeingHere(c) && canCharacterPerformActivity(c)) {
+                wakeUp(c);
+                if (((FantasticBeing) c).behaveAsFantasticBeing()) {
+                    applyCleanlinessPenalty(c, FantasticBeing.FANTASTIC_MAGIC_GAIN);
+                }
+            }
+        }
     }
 
     @Override
