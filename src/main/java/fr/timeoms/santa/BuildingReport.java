@@ -6,7 +6,9 @@ import fr.timeoms.buildings.Building;
 import fr.timeoms.buildings.DegreeCleanliness;
 import fr.timeoms.characters.Character;
 
-// fiche d'inspection d'un batiment, lue par le panneau JavaFX (pas de println dans le modele)
+/**
+ * Fiche d'inspection d'un bâtiment, lue par le panneau JavaFX (pas de println dans le modèle).
+ */
 public record BuildingReport(
         String name,
         String type,

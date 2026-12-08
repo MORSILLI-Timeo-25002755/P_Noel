@@ -1,5 +1,8 @@
 package fr.timeoms.simulation;
 
+/**
+ * État de la partie, vérifié à la fin de chaque tour.
+ */
 public enum GameState {
     RUNNING("Partie en cours"),
     VICTORY_SANTA_TOUR("Victoire : la tournée du Père Noël est lancée !"),

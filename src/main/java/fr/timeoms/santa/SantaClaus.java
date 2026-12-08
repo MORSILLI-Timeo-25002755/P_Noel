@@ -8,7 +8,10 @@ import fr.timeoms.characters.creatures.Lycanthrope;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
 
-// le Pere Noel n'a aucune caracteristique : ce n'est pas un Character, juste celui que dirige le joueur
+/**
+ * Le Père Noël unique (Singleton). Il n'a aucune caractéristique : ce n'est pas un Character,
+ * juste celui que le joueur dirige, avec un nombre d'actions limité par tour.
+ */
 public final class SantaClaus {
     public static final int DEFAULT_MAX_ACTIONS_PER_TURN = 4;
     public static final String NO_ACTION_LEFT_MESSAGE = "Plus aucune action disponible pour ce tour";

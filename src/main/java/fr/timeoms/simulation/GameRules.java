@@ -1,6 +1,12 @@
 package fr.timeoms.simulation;
 
-// seuils de fin de partie et budget du Pere Noel, regroupes ici pour equilibrer sans toucher au moteur
+/**
+ * Seuils de fin de partie et budget du Père Noël, regroupés ici pour équilibrer sans toucher au moteur.
+ *
+ * @param victoryMagicThreshold magie totale à atteindre pour lancer la tournée
+ * @param defeatMagicThreshold magie totale sous laquelle la partie est perdue
+ * @param maxActionsPerTurn nombre d'actions du Père Noël par tour
+ */
 public record GameRules(int victoryMagicThreshold, int defeatMagicThreshold, int maxActionsPerTurn) {
 
     public GameRules {
