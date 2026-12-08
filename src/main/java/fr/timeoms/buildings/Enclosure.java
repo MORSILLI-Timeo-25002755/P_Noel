@@ -1,5 +1,7 @@
 package fr.timeoms.buildings;
 
+import java.util.Collection;
+
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Creature;
 
@@ -26,11 +28,17 @@ public class Enclosure extends Building implements IMaintenable {
         return getCharacters().iterator().next().getClass();
     }
 
-    // permet aux creatures presentes de se reposer
+    // permet aux creatures presentes de se reposer (rest() reduit aussi la fatigue)
     public void restOccupants() {
-        for (Character c : getCharacters()) {
+        for (Character c : occupantsSnapshot()) {
             c.rest();
         }
+    }
+
+    // on peut dormir meme dans un enclos sale, seules les activites sont penalisees
+    @Override
+    protected void executeBuildingActivities(Collection<Storage> storages) {
+        restOccupants();
     }
 
     // TODO passerelle meute de lycanthropes a decommenter quand Pack (#22) et Lycanthrope (#7 / #20) seront faits
