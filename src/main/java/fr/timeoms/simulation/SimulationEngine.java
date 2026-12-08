@@ -89,10 +89,14 @@ public class SimulationEngine {
     private void updateCharacters() {
         for (Character c : village.getAllCharacters()) {
             c.resetNoisy();
+            boolean wasStarving = c.getHungriness() >= Character.MAX_HUNGRINESS;
             c.increaseHungriness(HUNGER_PER_TURN);
             if (c.getHungriness() >= Character.MAX_HUNGRINESS) {
                 c.decreaseMagic(STARVING_MAGIC_LOSS);
-                logEvent(EventType.WARNING, c.getName() + " est affamé et perd de la magie de Noël.");
+                // on previent une seule fois, sinon le journal est noye tant qu'il reste affame
+                if (!wasStarving) {
+                    logEvent(EventType.WARNING, c.getName() + " est affamé et perd de la magie de Noël à chaque tour.");
+                }
             }
             if (c instanceof Elf elf) {
                 updateElf(elf);
