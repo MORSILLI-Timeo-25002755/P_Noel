@@ -1,10 +1,14 @@
 package fr.timeoms.buildings;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import fr.timeoms.characters.Character;
+import fr.timeoms.characters.humanoids.VisitorChild;
 
 public abstract class Building {
     private final int area, capacity;
@@ -96,8 +100,76 @@ public abstract class Building {
         return this instanceof IMaintenable;
     }
 
-    // TODO : Methode abstraite à décommenter lorsque SantaVillage sera créé
-    //public void performAutomaticActivities(//SantaVillage village) {}
+    // refuse les activites productives/divertissement si le batiment est en mauvais etat
+    public boolean isTooDirtyForActivity() {
+        return indicator == DegreeCleanliness.BAD;
+    }
+
+    // penalite d'efficacite si la proprete est seulement OK (50%), 0 si BAD
+    protected int applyCleanlinessEfficiency(int baseGain) {
+        if (indicator == DegreeCleanliness.BAD) return 0;
+        if (indicator == DegreeCleanliness.OK) return Math.max(1, baseGain / 2);
+        return baseGain;
+    }
+
+    // les capacites donnent toujours leur gain complet, on retire ce qui est perdu a cause de la proprete
+    protected void applyCleanlinessPenalty(Character c, int baseGain) {
+        c.decreaseMagic(baseGain - applyCleanlinessEfficiency(baseGain));
+    }
+
+    // un personnage affame ou epuise ne fait plus aucune activite
+    protected boolean canCharacterPerformActivity(Character c) {
+        if (c == null || !characters.contains(c)) return false;
+        return c.getHungriness() < Character.MAX_HUNGRINESS && !c.isExhausted();
+    }
+
+    // reveille le personnage avant une activite (evite le warning "deja en activite")
+    protected void wakeUp(Character c) {
+        if (c.isResting()) {
+            c.activate();
+        }
+    }
+
+    // copie des occupants car une activite peut modifier le set pendant le parcours
+    protected List<Character> occupantsSnapshot() {
+        return new ArrayList<>(characters);
+    }
+
+    // execute automatiquement les activites propres au batiment + regle transversale VisitorChild
+    public void performAutomaticActivities() {
+        performAutomaticActivities(Collections.emptyList());
+    }
+
+    public void performAutomaticActivities(Collection<Storage> storages) {
+        if (characters.isEmpty()) return;
+        executeBuildingActivities(storages == null ? Collections.emptyList() : storages);
+        applyVisitorChildRule();
+    }
+
+    // TODO a decommenter lorsque SantaVillage (#16) sera cree
+    // public void performAutomaticActivities(SantaVillage village) {
+    //     performAutomaticActivities(village == null ? Collections.emptyList() : village.getStorages());
+    // }
+
+    // redefini par chaque sous-classe de batiment ayant une activite automatique
+    protected void executeBuildingActivities(Collection<Storage> storages) {
+    }
+
+    // indique si le batiment divertit deja ses occupants (evite le doublon pour VisitorChild)
+    protected boolean alreadyEntertainsOccupants() {
+        return false;
+    }
+
+    // regle transversale : un enfant visiteur eveille se divertit dans n'importe quel batiment propre
+    private void applyVisitorChildRule() {
+        if (isTooDirtyForActivity() || alreadyEntertainsOccupants()) return;
+        for (Character c : occupantsSnapshot()) {
+            if (c instanceof VisitorChild child && !child.isResting() && canCharacterPerformActivity(c)) {
+                child.entertain();
+            }
+        }
+    }
+
     @Override
     public String toString() {
         return "Building{" +
