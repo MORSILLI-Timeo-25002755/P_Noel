@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Collection;
 
 import fr.timeoms.characters.Character;
+import fr.timeoms.village.SantaVillage;
 
 public class ClockTower extends Building implements IMaintenable {
     private static final int DEFAULT_AREA = 15;
@@ -58,11 +59,10 @@ public class ClockTower extends Building implements IMaintenable {
         return sum;
     }
 
-    // TODO decommenter quand SantaVillage (#16) et getEffectiveChristmasMagic (#6) seront implementes
-    // public int calculateTotalMagic(SantaVillage village) {
-    //     if (village == null) return 0;
-    //     return calculateTotalMagic(village.getBuildings());
-    // }
+    public int calculateTotalMagic(SantaVillage village) {
+        if (village == null) return 0;
+        return calculateTotalMagic(village.getBuildings());
+    }
 
     // avance l'heure du village a chaque tour
     public void advanceTime(int hours) {

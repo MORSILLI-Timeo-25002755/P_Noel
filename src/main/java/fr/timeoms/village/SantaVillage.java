@@ -2,11 +2,16 @@ package fr.timeoms.village;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 import fr.timeoms.buildings.Building;
 import fr.timeoms.buildings.ClockTower;
 import fr.timeoms.buildings.SantaHouse;
+import fr.timeoms.buildings.Storage;
+import fr.timeoms.characters.Character;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.santa.SantaClaus;
@@ -61,6 +66,76 @@ public class SantaVillage {
             if (type.isInstance(b)) return true;
         }
         return false;
+    }
+
+    // place un personnage dans un batiment du village en respectant la capacite d'accueil globale
+    public boolean welcomeCharacter(Character character, Building target) {
+        String reason = getWelcomeRejectionReason(character, target);
+        if (reason != null) {
+            logEvent(EventType.WARNING, "Accueil refusé : " + reason);
+            return false;
+        }
+        return character.moveTo(target);
+    }
+
+    public String getWelcomeRejectionReason(Character character, Building target) {
+        if (character == null || target == null) return "Personnage ou bâtiment invalide";
+        if (!buildings.contains(target)) return target.getName() + " ne fait pas partie du village";
+        if (character.getCurrentBuilding() == null && !hasRoomForNewCharacter()) {
+            return "Capacité d'accueil maximale du village atteinte (" + maxCapacity + ")";
+        }
+        return target.getRejectionReason(character);
+    }
+
+    public boolean hasRoomForNewCharacter() {
+        return getTotalCharacterCount() < maxCapacity;
+    }
+
+    public int getTotalCharacterCount() {
+        int count = 0;
+        for (Building b : buildings) {
+            count += b.numberOfCharacters();
+        }
+        return count;
+    }
+
+    public List<Character> getAllCharacters() {
+        List<Character> all = new ArrayList<>();
+        for (Building b : buildings) {
+            all.addAll(b.getCharacters());
+        }
+        return all;
+    }
+
+    // vue batiment -> personnages pour l'IHM, dans l'ordre de construction
+    public Map<Building, List<Character>> getCharactersByBuilding() {
+        Map<Building, List<Character>> view = new LinkedHashMap<>();
+        for (Building b : buildings) {
+            view.put(b, List.copyOf(b.getCharacters()));
+        }
+        return view;
+    }
+
+    public <T extends Building> List<T> getBuildingsOfType(Class<T> type) {
+        List<T> result = new ArrayList<>();
+        for (Building b : buildings) {
+            if (type.isInstance(b)) {
+                result.add(type.cast(b));
+            }
+        }
+        return result;
+    }
+
+    public List<Storage> getStorages() {
+        return getBuildingsOfType(Storage.class);
+    }
+
+    public Optional<ClockTower> getClockTower() {
+        return getBuildingsOfType(ClockTower.class).stream().findFirst();
+    }
+
+    public int getTotalChristmasMagic() {
+        return ClockTower.getInstance().calculateTotalMagic(this);
     }
 
     public int getUsedArea() {

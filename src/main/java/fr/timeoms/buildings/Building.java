@@ -9,6 +9,7 @@ import java.util.Set;
 
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.humanoids.VisitorChild;
+import fr.timeoms.village.SantaVillage;
 
 public abstract class Building {
     private final int area, capacity;
@@ -146,10 +147,9 @@ public abstract class Building {
         applyVisitorChildRule();
     }
 
-    // TODO a decommenter lorsque SantaVillage (#16) sera cree
-    // public void performAutomaticActivities(SantaVillage village) {
-    //     performAutomaticActivities(village == null ? Collections.emptyList() : village.getStorages());
-    // }
+    public void performAutomaticActivities(SantaVillage village) {
+        performAutomaticActivities(village == null ? Collections.<Storage>emptyList() : village.getStorages());
+    }
 
     // redefini par chaque sous-classe de batiment ayant une activite automatique
     protected void executeBuildingActivities(Collection<Storage> storages) {
