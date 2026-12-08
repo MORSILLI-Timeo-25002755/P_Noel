@@ -7,6 +7,9 @@ import java.util.Objects;
 import fr.timeoms.controller.MainController;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
+import fr.timeoms.simulation.SimulationEngine;
+import fr.timeoms.village.SantaVillage;
+import fr.timeoms.village.VillageInitializer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -15,10 +18,13 @@ import javafx.stage.Stage;
 
 public class SantaVillageApp extends Application {
     private static final String APP_TITLE = "Village du Père Noël";
-    private static final double DEFAULT_WIDTH = 900;
-    private static final double DEFAULT_HEIGHT = 600;
+    private static final double DEFAULT_WIDTH = 1000;
+    private static final double DEFAULT_HEIGHT = 650;
     private static final String FXML_PATH = "/fr/timeoms/ui/main.fxml";
     private static final String CSS_PATH = "/fr/timeoms/ui/style.css";
+
+    private SimulationEventBus eventBus;
+    private MainController controller;
 
     @Override
     public void start(Stage primaryStage) throws IOException {
@@ -29,8 +35,8 @@ public class SantaVillageApp extends Application {
         FXMLLoader loader = new FXMLLoader(fxmlUrl);
         Parent root = loader.load();
 
-        SimulationEventBus eventBus = new SimulationEventBus();
-        MainController controller = loader.getController();
+        eventBus = new SimulationEventBus();
+        controller = loader.getController();
         controller.bindEventBus(eventBus);
 
         Scene scene = new Scene(root, DEFAULT_WIDTH, DEFAULT_HEIGHT);
@@ -43,7 +49,16 @@ public class SantaVillageApp extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
 
-        eventBus.log(EventType.SIMULATION_STARTED, "Application JavaFX démarrée.");
+        startNewGame();
+    }
+
+    // aussi appele par le bouton "Nouvelle partie" du dialogue de fin
+    private void startNewGame() {
+        SantaVillage village = VillageInitializer.createDefaultVillage(eventBus);
+        SimulationEngine engine = new SimulationEngine(village, VillageInitializer.defaultRules());
+        controller.bindSimulation(engine, this::startNewGame);
+        eventBus.log(EventType.SIMULATION_STARTED, "Nouvelle partie : " + village.getTotalCharacterCount()
+                + " personnages, " + village.getTotalChristmasMagic() + " de magie de Noël.");
     }
 
     public static void launchApp(String[] args) {

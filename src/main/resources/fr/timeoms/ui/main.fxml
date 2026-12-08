@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/25"
@@ -17,6 +20,13 @@
             </padding>
             <Label text="Village du Père Noël" styleClass="title-label"/>
             <Label text="Journal des événements de simulation" styleClass="subtitle-label"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Button fx:id="nextTurnButton" text="Tour suivant" onAction="#onNextTurn"/>
+                <ToggleButton fx:id="autoPlayButton" text="Lecture auto" onAction="#onToggleAutoPlay"/>
+                <Label fx:id="clockLabel" styleClass="status-label"/>
+                <Label fx:id="magicLabel" styleClass="status-label"/>
+                <Label fx:id="actionsLabel" styleClass="status-label"/>
+            </HBox>
         </VBox>
     </top>
     <center>

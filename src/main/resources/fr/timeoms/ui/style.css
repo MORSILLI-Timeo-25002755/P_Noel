@@ -17,3 +17,8 @@
     -fx-text-fill: #b8c4d9;
     -fx-font-size: 13px;
 }
+
+.status-label {
+    -fx-text-fill: #f4f7fb;
+    -fx-font-size: 13px;
+}
