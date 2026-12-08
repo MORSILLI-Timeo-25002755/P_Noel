@@ -1,5 +1,10 @@
 package fr.timeoms.santa;
 
+import fr.timeoms.buildings.Building;
+import fr.timeoms.buildings.IMaintenable;
+import fr.timeoms.buildings.MaintenanceResult;
+import fr.timeoms.characters.Character;
+import fr.timeoms.characters.creatures.Lycanthrope;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
 
@@ -60,14 +65,77 @@ public final class SantaClaus {
         remainingActions = maxActionsPerTurn;
     }
 
+    // consulter un batiment est gratuit, ca ne consomme pas d'action
+    public BuildingReport examineBuilding(Building building) {
+        if (building == null) {
+            throw new IllegalArgumentException("Aucun bâtiment à examiner");
+        }
+        return BuildingReport.of(building);
+    }
+
+    public ActionResult requestMaintenance(Building building) {
+        if (building == null) {
+            return ActionResult.failure("Aucun bâtiment sélectionné");
+        }
+        if (!hasActionsLeft()) {
+            return ActionResult.failure("Plus aucune action disponible pour ce tour");
+        }
+        if (!(building instanceof IMaintenable maintenable)) {
+            return ActionResult.failure(building.getName() + " ne nécessite pas d'entretien");
+        }
+
+        MaintenanceResult result = maintenable.maintain();
+        return switch (result) {
+            case DONE -> {
+                consumeAction();
+                logEvent(EventType.INFO, "Le Père Noël a fait entretenir " + building.getName() + ".");
+                yield ActionResult.success(building.getName() + " est de nouveau propre");
+            }
+            case ALREADY_CLEAN -> ActionResult.failure(building.getName() + " est déjà propre");
+            case NOT_EMPTY -> ActionResult.failure(building.getName() + " doit être vide pour être entretenu");
+            case NOT_MAINTAINABLE -> ActionResult.failure(building.getName() + " ne nécessite pas d'entretien");
+        };
+    }
+
+    public ActionResult transferCharacter(Character character, Building source, Building target) {
+        if (character == null || source == null || target == null) {
+            return ActionResult.failure("Transfert incomplet : personnage ou bâtiment manquant");
+        }
+        if (!hasActionsLeft()) {
+            return ActionResult.failure("Plus aucune action disponible pour ce tour");
+        }
+        if (source.equals(target)) {
+            return ActionResult.failure(character.getName() + " est déjà dans " + target.getName());
+        }
+        if (!source.getCharacters().contains(character)) {
+            return ActionResult.failure(character.getName() + " n'est pas dans " + source.getName());
+        }
+        // passerelle TD4 : seul un lycanthrope solitaire peut etre deplace seul, une meute reste groupee
+        if (character instanceof Lycanthrope lycan && !lycan.isSolitary()) {
+            return ActionResult.failure(lycan.getName() + " fait partie d'une meute et ne peut pas être déplacé seul");
+        }
+        if (!target.canAccept(character)) {
+            return ActionResult.failure(character.getName() + " ne peut pas aller dans " + target.getName()
+                    + " : " + target.getRejectionReason(character));
+        }
+        if (!character.moveTo(target)) {
+            return ActionResult.failure("Le transfert de " + character.getName() + " a échoué");
+        }
+
+        consumeAction();
+        logEvent(EventType.INFO, "Le Père Noël a transféré " + character.getName()
+                + " de " + source.getName() + " vers " + target.getName() + ".");
+        return ActionResult.success(character.getName() + " est maintenant dans " + target.getName());
+    }
+
     // une action n'est consommee que si elle a reussi
-    protected void consumeAction() {
+    private void consumeAction() {
         if (remainingActions > 0) {
             remainingActions--;
         }
     }
 
-    protected void logEvent(EventType type, String message) {
+    private void logEvent(EventType type, String message) {
         if (eventBus != null) {
             eventBus.log(type, message);
         }
