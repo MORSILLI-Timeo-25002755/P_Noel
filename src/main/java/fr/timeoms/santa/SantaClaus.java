@@ -11,6 +11,7 @@ import fr.timeoms.events.SimulationEventBus;
 // le Pere Noel n'a aucune caracteristique : ce n'est pas un Character, juste celui que dirige le joueur
 public final class SantaClaus {
     public static final int DEFAULT_MAX_ACTIONS_PER_TURN = 4;
+    public static final String NO_ACTION_LEFT_MESSAGE = "Plus aucune action disponible pour ce tour";
 
     // singleton : un seul Pere Noel dans la simulation
     private static SantaClaus instance;
@@ -78,7 +79,7 @@ public final class SantaClaus {
             return ActionResult.failure("Aucun bâtiment sélectionné");
         }
         if (!hasActionsLeft()) {
-            return ActionResult.failure("Plus aucune action disponible pour ce tour");
+            return ActionResult.failure(NO_ACTION_LEFT_MESSAGE);
         }
         if (!(building instanceof IMaintenable maintenable)) {
             return ActionResult.failure(building.getName() + " ne nécessite pas d'entretien");
@@ -102,7 +103,7 @@ public final class SantaClaus {
             return ActionResult.failure("Transfert incomplet : personnage ou bâtiment manquant");
         }
         if (!hasActionsLeft()) {
-            return ActionResult.failure("Plus aucune action disponible pour ce tour");
+            return ActionResult.failure(NO_ACTION_LEFT_MESSAGE);
         }
         if (source.equals(target)) {
             return ActionResult.failure(character.getName() + " est déjà dans " + target.getName());
