@@ -22,6 +22,7 @@ public record BuildingReport(
         characters = characters == null ? List.of() : List.copyOf(characters);
     }
 
+    // TODO ajouter la meute et les solitaires de l'enclos quand Pack (#22) sera fait
     public static BuildingReport of(Building building) {
         return new BuildingReport(
                 building.getName(),
@@ -34,6 +35,5 @@ public record BuildingReport(
                 building.isMaintainable(),
                 List.copyOf(building.getCharacters())
         );
-        // TODO ajouter la meute et les solitaires de l'enclos quand Pack (#22) sera fait
     }
 }
