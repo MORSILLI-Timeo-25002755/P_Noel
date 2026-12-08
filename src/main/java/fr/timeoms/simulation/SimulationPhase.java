@@ -1,6 +1,9 @@
 package fr.timeoms.simulation;
 
-// SIMULATION : le moteur deroule les evenements, PLAYER_TURN : le joueur dirige le Pere Noel
+/**
+ * Phase du tour : SIMULATION (le moteur déroule les événements), PLAYER_TURN (le joueur dirige
+ * le Père Noël), GAME_OVER (plus aucun tour possible).
+ */
 public enum SimulationPhase {
     SIMULATION,
     PLAYER_TURN,

@@ -27,7 +27,10 @@ import fr.timeoms.foods.Food;
 import fr.timeoms.santa.SantaClaus;
 import fr.timeoms.simulation.GameRules;
 
-// factory du village de depart : les 11 types de batiments et les 8 types de personnages
+/**
+ * Factory du village de départ : les 11 types de bâtiments, les 8 types de personnages
+ * et les règles équilibrées de la partie.
+ */
 public final class VillageInitializer {
     public static final int MAX_AREA = 1200;
     public static final int MAX_CAPACITY = 40;

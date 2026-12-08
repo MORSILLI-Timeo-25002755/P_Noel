@@ -19,6 +19,10 @@ import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.foods.Food;
 import fr.timeoms.village.SantaVillage;
 
+/**
+ * Moteur temporel par tours, compatible avec le thread JavaFX : aucun appel bloquant,
+ * c'est l'IHM qui déclenche chaque tour avec {@link #nextTurn()}.
+ */
 public class SimulationEngine {
     public static final int HOURS_PER_TURN = 4;
     public static final int HUNGER_PER_TURN = 5;
@@ -67,8 +71,11 @@ public class SimulationEngine {
         this(village, GameRules.sandbox(), new Random());
     }
 
-    // un tour = une passe synchrone et rapide sur le modele, pas de while(true) ni de Thread.sleep :
-    // c'est le bouton "Tour suivant" ou la Timeline JavaFX qui decide quand l'appeler
+    /**
+     * Joue un intervalle de temps complet puis rend la main au Père Noël.
+     * Passe synchrone et rapide : pas de while(true) ni de Thread.sleep, c'est le bouton
+     * "Tour suivant" ou la Timeline JavaFX qui décide quand l'appeler.
+     */
     public void nextTurn() {
         if (phase != SimulationPhase.PLAYER_TURN) {
             return;

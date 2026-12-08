@@ -16,6 +16,9 @@ import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.santa.SantaClaus;
 
+/**
+ * Village du Père Noël : superficie et capacité d'accueil maximales, bâtiments et vues pour l'IHM.
+ */
 public class SantaVillage {
     private final SantaClaus santaClaus;
     private final int maxArea;

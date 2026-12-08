@@ -6,8 +6,10 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
 
-// mode automatique : la Timeline appelle nextTurn() sur le thread JavaFX a intervalle regulier,
-// la fenetre reste fluide car chaque tour est court et rien ne bloque le thread
+/**
+ * Mode automatique : la Timeline appelle nextTurn() sur le thread JavaFX à intervalle régulier,
+ * la fenêtre reste fluide car chaque tour est court et rien ne bloque le thread.
+ */
 public class SimulationTimeline {
     public static final Duration DEFAULT_TURN_DURATION = Duration.seconds(3);
 

@@ -1,6 +1,8 @@
 package fr.timeoms.simulation;
 
-// observer : les vues JavaFX se rafraichissent a la fin de chaque tour
+/**
+ * Observer : les vues JavaFX se rafraîchissent à la fin de chaque tour.
+ */
 public interface ITurnListener {
     void onTurnEnded(SimulationEngine engine);
 }
