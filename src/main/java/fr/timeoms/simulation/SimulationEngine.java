@@ -36,20 +36,35 @@ public class SimulationEngine {
     private final Random random;
     private final GrimEncounterResolver grimEncounterResolver;
     private final List<ITurnListener> listeners = new CopyOnWriteArrayList<>();
+    private final GameRules rules;
     private SimulationPhase phase;
+    private GameState gameState;
     private int turn;
+    private int grimEncounters;
 
-    public SimulationEngine(SantaVillage village, Random random) {
+    public SimulationEngine(SantaVillage village, GameRules rules, Random random) {
         this.village = Objects.requireNonNull(village, "Le moteur a besoin d'un village");
         this.random = Objects.requireNonNull(random, "Le générateur aléatoire ne peut pas être nul");
         this.eventBus = village.getEventBus();
         this.grimEncounterResolver = new GrimEncounterResolver(eventBus, random);
+        this.rules = Objects.requireNonNull(rules, "Les règles de la partie ne peuvent pas être nulles");
         this.phase = SimulationPhase.PLAYER_TURN;
+        this.gameState = GameState.RUNNING;
         this.turn = 0;
+        village.getSantaClaus().setMaxActionsPerTurn(rules.maxActionsPerTurn());
+        village.getSantaClaus().startNewTurn();
+    }
+
+    public SimulationEngine(SantaVillage village, GameRules rules) {
+        this(village, rules, new Random());
+    }
+
+    public SimulationEngine(SantaVillage village, Random random) {
+        this(village, GameRules.sandbox(), random);
     }
 
     public SimulationEngine(SantaVillage village) {
-        this(village, new Random());
+        this(village, GameRules.sandbox(), new Random());
     }
 
     // un tour = une passe synchrone et rapide sur le modele, pas de while(true) ni de Thread.sleep :
@@ -70,9 +85,39 @@ public class SimulationEngine {
         resolveGrimEncounters();
         // TODO evenements de la colonie quand LycanthropeColony (#27) sera faite
         // village.getLycanthropeColony().advanceColonyTurn(getClock());
-        // TODO verification victoire / defaite (#18)
 
+        if (checkGameState().isOver()) {
+            endGame();
+            return;
+        }
         startPlayerTurn();
+    }
+
+    // aussi appelable par le controleur apres une action du joueur
+    public GameState checkGameState() {
+        if (gameState.isOver()) {
+            return gameState;
+        }
+        int totalMagic = village.getTotalChristmasMagic();
+        if (totalMagic >= rules.victoryMagicThreshold()) {
+            gameState = GameState.VICTORY_SANTA_TOUR;
+        } else if (totalMagic <= rules.defeatMagicThreshold()) {
+            gameState = GameState.DEFEAT_LOW_MAGIC;
+        }
+        return gameState;
+    }
+
+    private void endGame() {
+        phase = SimulationPhase.GAME_OVER;
+        EventType type = gameState == GameState.VICTORY_SANTA_TOUR ? EventType.VICTORY : EventType.DEFEAT;
+        logEvent(type, gameState.getDisplayName() + " (tour " + turn + ", magie totale "
+                + village.getTotalChristmasMagic() + ")");
+        notifyListeners();
+    }
+
+    public GameSummary getSummary() {
+        return new GameSummary(gameState, turn, getClock().getFormattedTime(),
+                village.getTotalChristmasMagic(), village.getTotalCharacterCount(), grimEncounters);
     }
 
     private void advanceClock() {
@@ -161,7 +206,9 @@ public class SimulationEngine {
 
     private void resolveGrimEncounters() {
         for (Building b : village.getBuildings()) {
-            grimEncounterResolver.resolve(b);
+            if (grimEncounterResolver.resolve(b).isPresent()) {
+                grimEncounters++;
+            }
         }
     }
 
@@ -169,6 +216,10 @@ public class SimulationEngine {
     private void startPlayerTurn() {
         phase = SimulationPhase.PLAYER_TURN;
         village.getSantaClaus().startNewTurn();
+        notifyListeners();
+    }
+
+    private void notifyListeners() {
         for (ITurnListener listener : listeners) {
             listener.onTurnEnded(this);
         }
@@ -198,6 +249,18 @@ public class SimulationEngine {
 
     public int getTurn() {
         return turn;
+    }
+
+    public GameState getGameState() {
+        return gameState;
+    }
+
+    public boolean isGameOver() {
+        return gameState.isOver();
+    }
+
+    public GameRules getRules() {
+        return rules;
     }
 
     public ClockTower getClock() {
