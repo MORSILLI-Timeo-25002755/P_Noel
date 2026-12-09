@@ -3,34 +3,46 @@ package fr.timeoms.controller;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
+import fr.timeoms.characters.Character;
+import fr.timeoms.events.EventType;
 import fr.timeoms.events.ISimulationEvent;
 import fr.timeoms.events.SimulationEvent;
 import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.buildings.Building;
 import fr.timeoms.santa.BuildingReport;
+import fr.timeoms.santa.ActionResult;
 import fr.timeoms.santa.CharacterReport;
+import fr.timeoms.santa.SantaClaus;
 import fr.timeoms.simulation.GameSummary;
 import fr.timeoms.simulation.SimulationEngine;
 import fr.timeoms.simulation.VillageStatus;
 import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.TilePane;
+import javafx.util.StringConverter;
 
 public class MainController {
     private static final DateTimeFormatter TIME_FORMATTER =
             DateTimeFormatter.ofPattern("HH:mm:ss").withZone(ZoneId.systemDefault());
 
     @FXML
-    private ListView<String> eventLogListView;
+    private ListView<SimulationEvent> eventLogListView;
+    @FXML
+    private ComboBox<EventType> eventFilter;
     @FXML
     private Button nextTurnButton;
     @FXML
@@ -58,6 +70,8 @@ public class MainController {
     private final InspectionPanel inspectionPanel = new InspectionPanel();
     private final CharacterTable allCharactersTable = new CharacterTable(true);
     private Building selectedBuilding;
+    private final ObservableList<SimulationEvent> events = FXCollections.observableArrayList();
+    private final FilteredList<SimulationEvent> filteredEvents = new FilteredList<>(events);
 
     private SimulationEventBus eventBus;
     private ISimulationEvent listener;
@@ -74,6 +88,44 @@ public class MainController {
         villagePane.setCenter(scroll);
         villagePane.setRight(inspectionPanel);
         charactersPane.setCenter(allCharactersTable);
+        inspectionPanel.setOnMaintain(this::onMaintain);
+        inspectionPanel.setOnTransfer(this::onTransfer);
+        setUpJournal();
+    }
+
+    // journal : une couleur par type d'evenement et un filtre (null = tout afficher)
+    private void setUpJournal() {
+        eventLogListView.setItems(filteredEvents);
+        eventLogListView.setCellFactory(list -> new ListCell<>() {
+            @Override
+            protected void updateItem(SimulationEvent event, boolean empty) {
+                super.updateItem(event, empty);
+                getStyleClass().removeIf(style -> style.startsWith("event-"));
+                if (empty || event == null) {
+                    setText(null);
+                    return;
+                }
+                setText("[" + TIME_FORMATTER.format(event.timestamp()) + "] "
+                        + event.type().getDisplayName() + " : " + event.message());
+                getStyleClass().add("event-" + event.type().name().toLowerCase());
+            }
+        });
+        eventFilter.getItems().add(null);
+        eventFilter.getItems().addAll(EventType.values());
+        eventFilter.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(EventType type) {
+                return type == null ? "Tous les événements" : type.getDisplayName();
+            }
+
+            @Override
+            public EventType fromString(String text) {
+                return null;
+            }
+        });
+        eventFilter.getSelectionModel().selectFirst();
+        eventFilter.valueProperty().addListener((obs, old, type) ->
+                filteredEvents.setPredicate(event -> type == null || event.type() == type));
     }
 
     public void bindEventBus(SimulationEventBus eventBus) {
@@ -98,7 +150,7 @@ public class MainController {
         this.timeline = new SimulationTimeline(engine);
         engine.addTurnListener(e -> onTurnEnded());
 
-        eventLogListView.getItems().clear();
+        events.clear();
         selectedBuilding = null;
         nextTurnButton.setDisable(false);
         autoPlayButton.setDisable(false);
@@ -160,9 +212,48 @@ public class MainController {
             buildingGrid.getChildren().add(card);
         }
         if (selectedBuilding != null) {
-            inspectionPanel.show(engine.getVillage().getSantaClaus().examineBuilding(selectedBuilding));
+            inspectionPanel.show(santa().examineBuilding(selectedBuilding));
+            inspectionPanel.setMaintenanceRefusal(engine.isGameOver()
+                    ? "La partie est terminée" : santa().getMaintenanceRefusal(selectedBuilding));
         }
         allCharactersTable.show(engine.getVillage().getAllCharacters().stream().map(CharacterReport::of).toList());
+    }
+
+    private SantaClaus santa() {
+        return engine.getVillage().getSantaClaus();
+    }
+
+    private void onMaintain() {
+        if (selectedBuilding == null || engine.isGameOver()) {
+            return;
+        }
+        ActionResult result = santa().requestMaintenance(selectedBuilding);
+        inspectionPanel.setFeedback(result.message(), result.success());
+        afterSantaAction();
+    }
+
+    private void onTransfer() {
+        CharacterReport selected = inspectionPanel.getSelectedCharacter();
+        if (selected == null || engine.isGameOver()) {
+            return;
+        }
+        Character character = selected.character();
+        Building source = character.getCurrentBuilding();
+        new TransferDialog(santa(), character, engine.getVillage().getBuildings()).showAndWait()
+                .ifPresent(target -> {
+                    ActionResult result = santa().transferCharacter(character, source, target);
+                    inspectionPanel.setFeedback(result.message(), result.success());
+                    afterSantaAction();
+                });
+    }
+
+    // l'action peut faire basculer la partie : le moteur verifie, la vue se met a jour
+    private void afterSantaAction() {
+        engine.afterPlayerAction();
+        refreshStatus();
+        if (engine.isGameOver()) {
+            showGameOver();
+        }
     }
 
     private void selectBuilding(Building building) {
@@ -206,17 +297,15 @@ public class MainController {
     }
 
     private void onSimulationEvent(SimulationEvent event) {
-        String formatted = "[" + TIME_FORMATTER.format(event.timestamp()) + "] "
-                + event.type() + " : " + event.message();
         if (Platform.isFxApplicationThread()) {
-            addToLog(formatted);
+            addToLog(event);
         } else {
-            Platform.runLater(() -> addToLog(formatted));
+            Platform.runLater(() -> addToLog(event));
         }
     }
 
-    private void addToLog(String line) {
-        eventLogListView.getItems().add(line);
-        eventLogListView.scrollTo(eventLogListView.getItems().size() - 1);
+    private void addToLog(SimulationEvent event) {
+        events.add(event);
+        eventLogListView.scrollTo(filteredEvents.size() - 1);
     }
 }

@@ -5,6 +5,7 @@ import java.util.function.Function;
 
 import fr.timeoms.santa.CharacterReport;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -58,7 +59,8 @@ public class CharacterTable extends TableView<CharacterReport> {
                     return;
                 }
                 bar.setProgress((double) item / max);
-                bar.setPrefWidth(60);
+                bar.setPrefWidth(40);
+                setContentDisplay(ContentDisplay.LEFT);
                 setGraphic(bar);
                 setText(String.valueOf(item));
             }
