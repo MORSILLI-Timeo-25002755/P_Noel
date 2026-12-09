@@ -348,10 +348,14 @@ public class Pack {
 
     // seul le couple alpha a le droit de se reproduire
     public List<Lycanthrope> reproduce(boolean matingSeason, Random random) {
+        return reproduce(matingSeason, random, Integer.MAX_VALUE);
+    }
+
+    public List<Lycanthrope> reproduce(boolean matingSeason, Random random, int maxCubs) {
         if (!hasAlphaCouple()) {
             return List.of();
         }
-        return alphaCouple.reproduce(this, matingSeason, random);
+        return alphaCouple.reproduce(this, matingSeason, random, maxCubs);
     }
 
     public SimulationEventBus getEventBus() {

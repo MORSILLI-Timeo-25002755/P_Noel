@@ -77,7 +77,8 @@ public class LycanthropeColony {
     // une seule portee par saison des amours, au moment ou elle commence
     private void reproduce(Random random) {
         for (Pack pack : getPacks()) {
-            for (Lycanthrope cub : pack.reproduce(true, random)) {
+            int room = village.getMaxCapacity() - village.getTotalCharacterCount();
+            for (Lycanthrope cub : pack.reproduce(true, random, room)) {
                 howlMediator.register(cub);
             }
         }
