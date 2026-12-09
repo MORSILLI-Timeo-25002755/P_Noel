@@ -23,6 +23,24 @@
 - Patrons de conception (Observer, Singleton, Template Method, Factory, Mediator, State) :
   E. Gamma et al., *Design Patterns*, Addison-Wesley
 
+## Utilisation de l'IA
+
+On a utilisé l'IA générative comme outil d'aide, à trois endroits :
+
+- **Code répétitif** : on lui a fait écrire les parties génériques et sans difficulté (constructeurs,
+  accesseurs, sous-classes de bâtiments et de personnages qui se ressemblent, squelettes de tests).
+  Ça nous a fait gagner du temps pour nous concentrer sur la logique de la simulation.
+- **Issues GitHub** : on s'en est servi pour rédiger les issues à partir du sujet (titre, description,
+  critères de validation), ce qui nous a permis de découper le travail et de nous le répartir plus vite.
+- **Points techniques** : quand on ne savait pas comment implémenter quelque chose, on lui a demandé
+  de nous l'expliquer. Par exemple, l'export du journal bloquait la fenêtre parce que l'écriture du
+  fichier se faisait sur le thread JavaFX. L'IA nous a expliqué le principe des `Task` JavaFX : faire
+  le travail long dans un thread de fond, puis revenir sur le thread JavaFX pour mettre à jour
+  l'interface (`setOnSucceeded`, `Platform.runLater`). C'est ce qu'on a fait dans `JournalExportTask`.
+
+Dans tous les cas, on a relu, testé et adapté le code proposé avant de l'intégrer. La conception
+(hiérarchie des classes, patrons utilisés, règles du village) vient de nous.
+
 ## Historique des prompts (SAAD / « IA »)
 
 Le sujet demande l'historique intégral des prompts de toute utilisation d'un système algorithmique
