@@ -121,6 +121,15 @@ public class SimulationEngine {
         notifyListeners();
     }
 
+    public VillageStatus getStatus() {
+        ClockTower clock = getClock();
+        return new VillageStatus(turn, clock.getFormattedTime(), clock.isMatingSeason(),
+                village.getTotalChristmasMagic(), rules.defeatMagicThreshold(), rules.victoryMagicThreshold(),
+                village.getTotalCharacterCount(), village.getMaxCapacity(),
+                village.getUsedArea(), village.getMaxArea(),
+                village.getSantaClaus().getRemainingActions(), village.getSantaClaus().getMaxActionsPerTurn());
+    }
+
     public GameSummary getSummary() {
         return new GameSummary(gameState, turn, getClock().getFormattedTime(),
                 village.getTotalChristmasMagic(), village.getTotalCharacterCount(), grimEncounters);
