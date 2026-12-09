@@ -188,4 +188,15 @@ class SimulationEngineTest {
         clock.setCurrentDay(ClockTower.MATING_SEASON_CYCLE_DAYS);
         assertTrue(clock.isMatingSeason());
     }
+
+    @Test
+    void magicHistoryKeepsOneValuePerTurn() {
+        SimulationEngine engine = new SimulationEngine(village, new FixedRandom(0.99));
+        assertEquals(1, engine.getMagicHistory().size());
+        for (int i = 0; i < SimulationEngine.HISTORY_SIZE + 5; i++) {
+            engine.nextTurn();
+        }
+        assertEquals(SimulationEngine.HISTORY_SIZE, engine.getMagicHistory().size());
+        assertEquals(village.getTotalChristmasMagic(), engine.getMagicHistory().latest());
+    }
 }

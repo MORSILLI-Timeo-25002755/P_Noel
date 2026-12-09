@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.Random;
 
 import fr.timeoms.buildings.Enclosure;
@@ -148,5 +149,18 @@ class LycanthropeColonyTest {
         assertTrue(defaultColony.getPacks().size() >= 1);
         assertFalse(defaultColony.getHowlMediator().getRecentHowls().isEmpty());
         assertFalse(defaultColony.describe().isBlank());
+    }
+
+    @Test
+    void packsAreRankedFromStrongestToWeakest() {
+        Enclosure den = new Enclosure("Tanière du nord", 80, 6, true);
+        village.addBuilding(den);
+        new Lycanthrope("Fenrir", Gender.MALE, 30, 100, 90, 1.0, den, null);
+        new Lycanthrope("Hati", Gender.FEMALE, 26, 100, 80, 1.0, den, null);
+        colony.advanceColonyTurn(false, new FixedRandom(0.99));
+
+        List<Pack> ranking = colony.getPacksByStrength();
+        assertEquals(2, ranking.size());
+        assertTrue(ranking.get(0).getTotalStrength() >= ranking.get(1).getTotalStrength());
     }
 }

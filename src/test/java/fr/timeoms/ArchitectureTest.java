@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 class ArchitectureTest {
     private static final Path SOURCES = Path.of("src", "main", "java", "fr", "timeoms");
     private static final List<String> MODEL_PACKAGES =
-            List.of("buildings", "characters", "colony", "events", "foods", "santa", "simulation", "village");
+            List.of("buildings", "characters", "colony", "events", "foods", "santa", "simulation", "util", "village");
 
     private List<String> filesContaining(String forbidden) throws IOException {
         List<String> offenders = new ArrayList<>();
