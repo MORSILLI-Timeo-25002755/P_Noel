@@ -39,7 +39,7 @@ public final class VillageInitializer {
     public static final int MAX_CAPACITY = 40;
 
     // seuils calibres sur ce village (~3000 de magie au depart) en simulant 300 parties :
-    // sans rien faire on perd ~80% du temps, en gerant repos/faim on gagne en ~15 tours
+    // sans rien faire on perd ~70% du temps (colonie comprise), en gerant repos/faim on gagne en ~15 tours
     public static final int VICTORY_MAGIC_THRESHOLD = 3850;
     public static final int DEFEAT_MAGIC_THRESHOLD = 2000;
     public static final int ACTIONS_PER_TURN = 4;
