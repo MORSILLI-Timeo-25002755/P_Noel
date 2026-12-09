@@ -14,6 +14,7 @@ import java.util.Set;
 import fr.timeoms.characters.Gender;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
+import fr.timeoms.util.Sorting;
 
 public class Pack {
     // un adulte plus faible que 60% de la force moyenne devient omega
@@ -121,7 +122,8 @@ public class Pack {
                 others.add(lycan);
             }
         }
-        others.sort(Comparator.comparingInt(Lycanthrope::getLevel).reversed());
+        // tri fusion stable : deux loups de meme niveau gardent leur ordre d'arrivee
+        others = Sorting.mergeSort(others, Comparator.comparingInt(Lycanthrope::getLevel).reversed());
         DominationRank rank = DominationRank.BETA;
         for (Lycanthrope lycan : others) {
             lycan.setRank(rank);

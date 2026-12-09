@@ -17,6 +17,7 @@ import fr.timeoms.characters.humanoids.Prank;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.foods.Food;
+import fr.timeoms.util.TurnHistory;
 import fr.timeoms.village.SantaVillage;
 
 /**
@@ -34,6 +35,7 @@ public class SimulationEngine {
     public static final double RESTOCK_PROBABILITY = 0.30;
     public static final int MAX_RESTOCK_QUANTITY = 5;
     public static final double SOUND_PROBABILITY = 0.15;
+    public static final int HISTORY_SIZE = 20;
 
     private final SantaVillage village;
     private final SimulationEventBus eventBus;
@@ -41,6 +43,7 @@ public class SimulationEngine {
     private final GrimEncounterResolver grimEncounterResolver;
     private final List<ITurnListener> listeners = new CopyOnWriteArrayList<>();
     private final GameRules rules;
+    private final TurnHistory<Integer> magicHistory = new TurnHistory<>(HISTORY_SIZE);
     private SimulationPhase phase;
     private GameState gameState;
     private int turn;
@@ -57,6 +60,7 @@ public class SimulationEngine {
         this.turn = 0;
         village.getSantaClaus().setMaxActionsPerTurn(rules.maxActionsPerTurn());
         village.getSantaClaus().startNewTurn();
+        magicHistory.record(village.getTotalChristmasMagic());
     }
 
     public SimulationEngine(SantaVillage village, GameRules rules) {
@@ -91,6 +95,7 @@ public class SimulationEngine {
         emitRandomSounds();
         resolveGrimEncounters();
         village.getLycanthropeColony().advanceColonyTurn(getClock().isMatingSeason(), random);
+        magicHistory.record(village.getTotalChristmasMagic());
 
         if (checkGameState().isOver()) {
             endGame();
@@ -255,6 +260,11 @@ public class SimulationEngine {
 
     public void removeTurnListener(ITurnListener listener) {
         listeners.remove(listener);
+    }
+
+    // magie totale des derniers tours, pour afficher la tendance dans l'IHM
+    public TurnHistory<Integer> getMagicHistory() {
+        return magicHistory;
     }
 
     public SantaVillage getVillage() {

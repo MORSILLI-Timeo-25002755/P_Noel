@@ -1,6 +1,7 @@
 package fr.timeoms.colony;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
@@ -14,6 +15,7 @@ import fr.timeoms.characters.creatures.Lycanthrope;
 import fr.timeoms.characters.creatures.Pack;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
+import fr.timeoms.util.Sorting;
 import fr.timeoms.village.SantaVillage;
 
 // toutes les meutes du village : les meutes sont lues dans les enclos, donc jamais de liste a resynchroniser
@@ -134,6 +136,11 @@ public class LycanthropeColony {
             enclosure.getPack().ifPresent(packs::add);
         }
         return packs;
+    }
+
+    // classement pour l'onglet colonie : la meute la plus forte en premier
+    public List<Pack> getPacksByStrength() {
+        return Sorting.mergeSort(getPacks(), Comparator.comparingInt(Pack::getTotalStrength).reversed());
     }
 
     public List<Lycanthrope> getAllLycanthropes() {
