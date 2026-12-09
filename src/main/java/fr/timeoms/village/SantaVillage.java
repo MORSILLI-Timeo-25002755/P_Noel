@@ -12,6 +12,7 @@ import fr.timeoms.buildings.ClockTower;
 import fr.timeoms.buildings.SantaHouse;
 import fr.timeoms.buildings.Storage;
 import fr.timeoms.characters.Character;
+import fr.timeoms.colony.LycanthropeColony;
 import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.santa.SantaClaus;
@@ -26,8 +27,7 @@ public class SantaVillage {
     private final List<Building> buildings = new ArrayList<>();
     private final SimulationEventBus eventBus;
 
-    // TODO a decommenter quand LycanthropeColony (#27) sera faite
-    // private final LycanthropeColony lycanthropeColony;
+    private final LycanthropeColony lycanthropeColony;
 
     public SantaVillage(int maxArea, int maxCapacity, SimulationEventBus eventBus) {
         if (maxArea <= 0 || maxCapacity <= 0) {
@@ -37,6 +37,7 @@ public class SantaVillage {
         this.maxArea = maxArea;
         this.maxCapacity = maxCapacity;
         this.eventBus = eventBus;
+        this.lycanthropeColony = new LycanthropeColony(this, eventBus);
         santaClaus.setEventBus(eventBus);
     }
 
@@ -151,6 +152,10 @@ public class SantaVillage {
 
     public int getRemainingArea() {
         return maxArea - getUsedArea();
+    }
+
+    public LycanthropeColony getLycanthropeColony() {
+        return lycanthropeColony;
     }
 
     public SantaClaus getSantaClaus() {
