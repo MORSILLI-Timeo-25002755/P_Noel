@@ -1,15 +1,18 @@
+/* theme hiver : nuit bleue, neige, touches de rouge et d'or */
 .root-pane {
-    -fx-background-color: #1e2430;
+    -fx-background-color: #1b2333;
     -fx-font-family: "System";
 }
 
 .header-box {
-    -fx-background-color: #273042;
+    -fx-background-color: linear-gradient(to bottom, #24314a, #1f2a3f);
+    -fx-border-color: transparent transparent #c0392b transparent;
+    -fx-border-width: 0 0 3 0;
 }
 
 .title-label {
     -fx-text-fill: #f4f7fb;
-    -fx-font-size: 20px;
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
 }
 
@@ -19,6 +22,75 @@
 }
 
 .status-label {
-    -fx-text-fill: #f4f7fb;
+    -fx-text-fill: #e6ecf5;
     -fx-font-size: 13px;
+}
+
+.clock-label {
+    -fx-text-fill: #ffd166;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.season-badge {
+    -fx-background-color: #8e44ad;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-padding: 2 10 2 10;
+    -fx-font-size: 12px;
+}
+
+.actions-label {
+    -fx-text-fill: #ffd166;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.magic-bar .bar {
+    -fx-background-color: linear-gradient(to right, #5dade2, #f4d03f);
+    -fx-background-radius: 6;
+}
+
+.magic-bar .track {
+    -fx-background-color: #34405a;
+    -fx-background-radius: 6;
+}
+
+.magic-bar.critical .bar {
+    -fx-background-color: #e74c3c;
+}
+
+.primary-button {
+    -fx-background-color: #c0392b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.primary-button:hover {
+    -fx-background-color: #e74c3c;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #2c3a55;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #3d5078;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #e6ecf5;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: #1b2333;
+}
+
+.list-view {
+    -fx-background-color: #222c40;
+    -fx-control-inner-background: #222c40;
+}
+
+.list-cell {
+    -fx-text-fill: #e6ecf5;
 }

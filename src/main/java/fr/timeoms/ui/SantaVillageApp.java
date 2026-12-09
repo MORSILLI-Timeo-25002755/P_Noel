@@ -49,6 +49,7 @@ public class SantaVillageApp extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
 
+        controller.showWelcome();
         startNewGame();
     }
 
