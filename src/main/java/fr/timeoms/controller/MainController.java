@@ -1,5 +1,6 @@
 package fr.timeoms.controller;
 
+import java.io.File;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
@@ -33,6 +34,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.TilePane;
+import javafx.stage.FileChooser;
 import javafx.util.StringConverter;
 
 public class MainController {
@@ -43,6 +45,8 @@ public class MainController {
     private ListView<SimulationEvent> eventLogListView;
     @FXML
     private ComboBox<EventType> eventFilter;
+    @FXML
+    private Button exportButton;
     @FXML
     private Button nextTurnButton;
     @FXML
@@ -189,7 +193,7 @@ public class MainController {
         VillageStatus status = engine.getStatus();
         clockLabel.setText("Tour " + status.turn() + " · " + status.clock());
         seasonBadge.setVisible(status.matingSeason());
-        magicLabel.setText("Magie de Noël : " + status.totalMagic()
+        magicLabel.setText("Magie de Noël : " + status.totalMagic() + magicTrend()
                 + "   (défaite " + status.defeatThreshold() + " · tournée " + status.victoryThreshold() + ")");
         magicBar.setProgress(status.magicProgress());
         magicBar.getStyleClass().remove("critical");
@@ -217,6 +221,48 @@ public class MainController {
                     ? "La partie est terminée" : santa().getMaintenanceRefusal(selectedBuilding));
         }
         allCharactersTable.show(engine.getVillage().getAllCharacters().stream().map(CharacterReport::of).toList());
+    }
+
+    // ecart avec le tour d'avant, lu dans l'historique du moteur
+    private String magicTrend() {
+        Integer previous = engine.getMagicHistory().previous();
+        if (previous == null) {
+            return "";
+        }
+        int delta = engine.getMagicHistory().latest() - previous;
+        return delta >= 0 ? " (+" + delta + ")" : " (" + delta + ")";
+    }
+
+    @FXML
+    private void onExportJournal() {
+        FileChooser chooser = new FileChooser();
+        chooser.setTitle("Exporter le journal");
+        chooser.setInitialFileName("journal-village.txt");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Texte", "*.txt"));
+        File file = chooser.showSaveDialog(eventLogListView.getScene().getWindow());
+        if (file == null) {
+            return;
+        }
+        // la copie du journal se fait ici, sur le thread JavaFX, avant de passer la main au thread d'export
+        JournalExportTask task = new JournalExportTask(events, file.toPath());
+        exportButton.disableProperty().bind(task.runningProperty());
+        task.setOnSucceeded(e -> showInfo("Journal exporté", "Journal enregistré dans " + task.getValue()));
+        task.setOnFailed(e -> showError("Export impossible", task.getException().getMessage()));
+        task.startInBackground();
+    }
+
+    private void showInfo(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, message);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.show();
+    }
+
+    private void showError(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR, message);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.show();
     }
 
     private SantaClaus santa() {

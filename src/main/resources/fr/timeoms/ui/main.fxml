@@ -65,6 +65,8 @@
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Afficher :" styleClass="status-label"/>
                         <ComboBox fx:id="eventFilter"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="exportButton" text="Exporter le journal" onAction="#onExportJournal"/>
                     </HBox>
                     <ListView fx:id="eventLogListView" VBox.vgrow="ALWAYS"/>
                 </VBox>
