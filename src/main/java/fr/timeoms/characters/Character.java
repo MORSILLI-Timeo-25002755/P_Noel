@@ -77,6 +77,10 @@ public abstract class Character {
         return age;
     }
 
+    public void ageUp() {
+        age++;
+    }
+
     public int getHungriness() {
         return hungriness;
     }
