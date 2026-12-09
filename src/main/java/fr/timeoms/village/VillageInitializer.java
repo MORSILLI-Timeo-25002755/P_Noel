@@ -14,6 +14,7 @@ import fr.timeoms.buildings.ToyShop;
 import fr.timeoms.buildings.Workshop;
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Gender;
+import fr.timeoms.characters.creatures.DominationRank;
 import fr.timeoms.characters.creatures.LivingSnowman;
 import fr.timeoms.characters.creatures.Lycanthrope;
 import fr.timeoms.characters.creatures.NorthernSpirit;
@@ -109,14 +110,18 @@ public final class VillageInitializer {
         place(village, new LivingSnowman("Glaçon", Gender.MALE, 1, null, eventBus), snowEnclosure);
 
         // meute : ses membres ne se deplacent pas seuls (Pack arrive avec #22)
-        Lycanthrope fenrir = place(village, new Lycanthrope("Fenrir", Gender.MALE, 40, null, eventBus), packEnclosure);
-        Lycanthrope luna = place(village, new Lycanthrope("Luna", Gender.FEMALE, 35, null, eventBus), packEnclosure);
-        Lycanthrope akela = place(village, new Lycanthrope("Akela", Gender.MALE, 19, null, eventBus), packEnclosure);
-        fenrir.setSolitary(false);
-        luna.setSolitary(false);
-        akela.setSolitary(false);
-        place(village, new Lycanthrope("Loki", Gender.MALE, 28, null, eventBus), solitaryEnclosure);
-        place(village, new Lycanthrope("Selene", Gender.FEMALE, 24, null, eventBus), solitaryEnclosure);
+        int magic = Lycanthrope.DEFAULT_INITIAL_MAGIC;
+        Lycanthrope fenrir = place(village,
+                new Lycanthrope("Fenrir", Gender.MALE, 40, magic, 80, 1.2, null, eventBus), packEnclosure);
+        Lycanthrope luna = place(village,
+                new Lycanthrope("Luna", Gender.FEMALE, 35, magic, 70, 1.0, null, eventBus), packEnclosure);
+        Lycanthrope akela = place(village,
+                new Lycanthrope("Akela", Gender.MALE, 19, magic, 55, 1.6, null, eventBus), packEnclosure);
+        fenrir.joinPack(DominationRank.ALPHA);
+        luna.joinPack(DominationRank.ALPHA);
+        akela.joinPack(DominationRank.BETA);
+        place(village, new Lycanthrope("Loki", Gender.MALE, 28, magic, 60, 1.8, null, eventBus), solitaryEnclosure);
+        place(village, new Lycanthrope("Selene", Gender.FEMALE, 24, magic, 50, 0.7, null, eventBus), solitaryEnclosure);
 
         return village;
     }
