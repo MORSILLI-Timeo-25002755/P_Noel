@@ -1,5 +1,7 @@
 package fr.timeoms.characters.creatures;
 
+import java.util.Random;
+
 import fr.timeoms.buildings.Building;
 import fr.timeoms.characters.Creature;
 import fr.timeoms.characters.Gender;
@@ -17,6 +19,8 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     public static final double MIN_IMPETUOSITY = 0.5;
     public static final double MAX_IMPETUOSITY = 2.0;
     public static final int DOMINATION_LEVEL_WEIGHT = 5;
+    public static final double MAX_DEPARTURE_PROBABILITY = 0.5;
+    public static final int DEPARTURE_REFERENCE_LEVEL = 200;
 
     private boolean alive;
     private boolean humanForm;
@@ -183,6 +187,30 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         }
         this.humanForm = true;
         logEvent(EventType.INFO, getName() + " se transforme en humain.");
+    }
+
+    // plus son niveau est haut, mieux il maitrise sa forme humaine et plus il a de chances de partir pour de bon
+    public double getDepartureProbability() {
+        double mastery = Math.min(1.0, (double) getLevel() / DEPARTURE_REFERENCE_LEVEL);
+        return mastery * MAX_DEPARTURE_PROBABILITY;
+    }
+
+    // renvoie vrai s'il quitte la meute et l'enclos (equivalent a sa mort), sinon il reste en forme humaine
+    public boolean transformIntoHuman(Random random) {
+        if (!alive || random == null) {
+            return false;
+        }
+        transformToHuman();
+        if (random.nextDouble() >= getDepartureProbability()) {
+            return false;
+        }
+        if (pack != null) {
+            pack.handleDeparture(this);
+        }
+        removeFromSimulation();
+        alive = false;
+        logEvent(EventType.WARNING, getName() + " a choisi de vivre parmi les humains et quitte le village.");
+        return true;
     }
 
     public void transformToLycanthrope() {
