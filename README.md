@@ -1,5 +1,7 @@
 # Village du Père Noël
 
+[![CI](https://github.com/MORSILLI-Timeo-25002755/P_Noel/actions/workflows/ci.yml/badge.svg)](https://github.com/MORSILLI-Timeo-25002755/P_Noel/actions/workflows/ci.yml)
+
 Simulation en Java 25 + JavaFX 27 : gérer le village du Père Noël (bâtiments, personnages, magie de Noël)
 et lancer la tournée avant que la magie ne s'éteigne.
 
@@ -8,16 +10,28 @@ et lancer la tournée avant que la magie ne s'éteigne.
 ```bash
 mvn javafx:run                      # application
 mvn clean test                      # tests JUnit 5 (headless, sans fenêtre)
+mvn verify                          # tests + couverture JaCoCo (target/site/jacoco/index.html, seuil 85 %)
 mvn javadoc:javadoc                 # Javadoc dans target/reports/apidocs
 ```
+
+Sous Eclipse : *File > Import > Existing Maven Projects* (`.project` et `.classpath` fournis).
+L'intégration continue (GitHub Actions) relance `mvn verify` et la Javadoc à chaque push et PR.
+
+## Documentation
+
+- [Étude de conception](docs/conception.md) : besoin, MVC, diagramme de classes, patterns, concepts Java, complexité
+- [Manuel d'utilisation](docs/manuel-utilisation.md) : installation et 6 scénarios pas à pas
+- [Clôture du projet](docs/cloture.md) : synthèse, bilan technique, problèmes, écarts, améliorations
+- [Sources](docs/sources.md) : sujets, documentations, historique des prompts
+- Sujets : [`docs/sujet/`](docs/sujet)
 
 ## Architecture (MVC)
 
 | Couche | Packages | Dépend de JavaFX ? |
 |---|---|---|
-| Modèle | `buildings`, `characters`, `colony`, `foods`, `events`, `santa`, `village`, `simulation` | non (vérifié par `ArchitectureTest`) |
+| Modèle | `buildings`, `characters`, `colony`, `foods`, `events`, `santa`, `village`, `simulation`, `util` | non (vérifié par `ArchitectureTest`) |
 | Vue | `resources/fr/timeoms/ui/main.fxml`, `style.css` | oui |
-| Contrôleur | `controller` (`MainController`, `SimulationTimeline`, `BuildingCard`, `InspectionPanel`, `CharacterTable`, `TransferDialog`), `ui` (`SantaVillageApp`) | oui |
+| Contrôleur | `controller` (`MainController`, `SimulationTimeline`, `BuildingCard`, `InspectionPanel`, `CharacterTable`, `TransferDialog`, `ColonyView`, `JournalExportTask`), `ui` (`SantaVillageApp`) | oui |
 
 Le modèle ne fait jamais de `System.out` ni de `Scanner` : tout passe par le `SimulationEventBus`,
 que le contrôleur écoute pour remplir le journal.
@@ -59,6 +73,9 @@ thread JavaFX sans figer la fenêtre (`SimulationEngineTest` vérifie 100 tours 
 - L'équilibrage (victoire 3850 / défaite 2000, départ ≈ 3000) a été calibré en simulant 300 parties headless,
   puis revérifié avec la colonie (environ 28 % de victoires sans aucune action du joueur).
 
-## Reste à faire
+## Concepts Java du barème
 
-- Onglet dédié à la colonie de lycanthropes (#31) : meutes, couples α, hiérarchie grecque et solitaires.
+Héritage et classes abstraites (`Character`, `Building`), interfaces, type scellé (`Character permits Humanoid, Creature`),
+généricité (`TurnHistory<T>`, `Sorting.mergeSort`), collections et itérateur maison (`TurnHistory`), exception métier
+(`VillageRuleException`), thread (`JournalExportTask`, export du journal hors du thread JavaFX) et tri fusion
+(hiérarchie des meutes, classement de la colonie). Le détail est dans l'[étude de conception](docs/conception.md#4-concepts-java-utilisés).
