@@ -122,6 +122,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     void detachFromPack() {
         this.pack = null;
         this.rank = null;
+        this.dispersalCandidate = false;
     }
 
     public void setRank(DominationRank rank) {

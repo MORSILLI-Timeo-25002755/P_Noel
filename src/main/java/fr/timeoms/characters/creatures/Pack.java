@@ -19,6 +19,7 @@ public class Pack {
     // un adulte plus faible que 60% de la force moyenne devient omega
     public static final double OMEGA_STRENGTH_RATIO = 0.6;
     public static final int DECAY_THRESHOLD = -3;
+    public static final double DISPERSAL_PROBABILITY = 0.25;
 
     private final String name;
     private final Set<Lycanthrope> members = new LinkedHashSet<>();
@@ -216,6 +217,21 @@ public class Pack {
             }
         }
         return demoted;
+    }
+
+    // de temps en temps les omegas et les males battus par l'alpha partent en solitaires
+    public List<Lycanthrope> disperseOutcasts(Random random) {
+        List<Lycanthrope> dispersed = new ArrayList<>();
+        if (random == null) {
+            return dispersed;
+        }
+        for (Lycanthrope lycan : List.copyOf(members)) {
+            boolean outcast = lycan.getRank() == DominationRank.OMEGA || lycan.isDispersalCandidate();
+            if (outcast && random.nextDouble() < DISPERSAL_PROBABILITY && lycan.leavePack()) {
+                dispersed.add(lycan);
+            }
+        }
+        return dispersed;
     }
 
     public boolean isAlpha(Lycanthrope lycan) {
