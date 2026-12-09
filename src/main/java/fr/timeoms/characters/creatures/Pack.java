@@ -234,6 +234,41 @@ public class Pack {
         return dispersed;
     }
 
+    // un membre part pour de bon : on reconstruit le couple alpha pour ne jamais laisser de couple fantome
+    public void handleDeparture(Lycanthrope lycan) {
+        boolean wasAlphaMale = lycan == alphaMale;
+        boolean wasAlphaFemale = lycan == alphaFemale;
+        if (!removeLycanthrope(lycan)) {
+            return;
+        }
+        if (wasAlphaMale || wasAlphaFemale) {
+            Lycanthrope male = wasAlphaMale ? strongestAdult(Gender.MALE) : alphaMale;
+            Lycanthrope female = wasAlphaFemale ? bestLevelAdult(Gender.FEMALE) : alphaFemale;
+            if (male == null || female == null) {
+                logEvent(EventType.WARNING, "La meute " + name + " n'a plus de couple possible et se disperse.");
+                dissolve();
+                return;
+            }
+            if (wasAlphaMale) {
+                constituteAlphaCouple(male);
+            } else {
+                female.setRank(DominationRank.ALPHA);
+                alphaFemale = female;
+                alphaCouple = new AlphaCouple(alphaMale, alphaFemale);
+                logEvent(EventType.INFO, female.getName() + " devient la femelle α de la meute " + name + ".");
+            }
+        }
+        declareOmegas();
+    }
+
+    public List<Lycanthrope> dissolve() {
+        List<Lycanthrope> solitaries = new ArrayList<>(members);
+        for (Lycanthrope lycan : solitaries) {
+            removeLycanthrope(lycan);
+        }
+        return solitaries;
+    }
+
     public boolean isAlpha(Lycanthrope lycan) {
         return lycan != null && (lycan == alphaMale || lycan == alphaFemale);
     }
