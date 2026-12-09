@@ -19,6 +19,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 // onglet Colonie (#31) : meutes classees par force, couple alpha, hierarchie et solitaires
+/** Vue JavaFX de la colonie de lycanthropes. */
 public class ColonyView extends BorderPane {
     private final Label summaryLabel = new Label();
     private final Label seasonLabel = new Label("Saison des amours");
@@ -29,6 +30,7 @@ public class ColonyView extends BorderPane {
     private final TableView<Lycanthrope> membersTable = lycanthropeTable("Aucune meute sélectionnée");
     private final TableView<Lycanthrope> solitariesTable = lycanthropeTable("Aucun solitaire");
 
+    /** Construit l'onglet vide. */
     public ColonyView() {
         setPadding(new Insets(12));
         summaryLabel.getStyleClass().add("panel-title");
@@ -41,6 +43,7 @@ public class ColonyView extends BorderPane {
         packList.getStyleClass().add("colony-packs");
         packList.setPlaceholder(new Label("Aucune meute"));
         packList.setCellFactory(list -> new ListCell<>() {
+            /** Affiche le nom, la taille et la force de la meute. */
             @Override
             protected void updateItem(PackReport report, boolean empty) {
                 super.updateItem(report, empty);
@@ -66,6 +69,12 @@ public class ColonyView extends BorderPane {
     }
 
     // appele a chaque tour : on garde la meute selectionnee si elle existe encore
+    /**
+     * Met à jour l'onglet avec l'état actuel de la colonie.
+     *
+     * @param colony la colonie de lycanthropes
+     * @param matingSeason vrai pendant la saison des amours
+     */
     public void refresh(LycanthropeColony colony, boolean matingSeason) {
         String selected = packList.getSelectionModel().getSelectedItem() == null
                 ? null : packList.getSelectionModel().getSelectedItem().name();

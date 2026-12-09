@@ -29,6 +29,14 @@ public class SantaVillage {
 
     private final LycanthropeColony lycanthropeColony;
 
+    /**
+     * Crée un village vide.
+     *
+     * @param maxArea superficie maximale en m²
+     * @param maxCapacity nombre maximum de personnages
+     * @param eventBus bus d'événements du journal
+     * @throws IllegalArgumentException si la superficie ou la capacité n'est pas positive
+     */
     public SantaVillage(int maxArea, int maxCapacity, SimulationEventBus eventBus) {
         if (maxArea <= 0 || maxCapacity <= 0) {
             throw new IllegalArgumentException("La superficie et la capacité du village doivent être positives");
@@ -42,6 +50,12 @@ public class SantaVillage {
     }
 
     // version qui ne leve rien, pour l'IHM et l'initialisation : le refus part dans le journal
+    /**
+     * Construit un bâtiment, le refus est écrit dans le journal.
+     *
+     * @param building bâtiment à construire
+     * @return {@code true} si le bâtiment a été construit
+     */
     public boolean addBuilding(Building building) {
         try {
             placeBuilding(building);
@@ -52,6 +66,12 @@ public class SantaVillage {
         }
     }
 
+    /**
+     * Construit un bâtiment.
+     *
+     * @param building bâtiment à construire
+     * @throws VillageRuleException si une règle du village l'interdit
+     */
     public void placeBuilding(Building building) throws VillageRuleException {
         String reason = getBuildingRejectionReason(building);
         if (reason != null) {
@@ -61,6 +81,10 @@ public class SantaVillage {
     }
 
     // null si le batiment peut etre construit, sinon la raison du refus (affichable dans l'IHM)
+    /**
+     * @param building bâtiment à construire
+     * @return la raison du refus, ou {@code null} s'il peut être construit
+     */
     public String getBuildingRejectionReason(Building building) {
         if (building == null) return "Bâtiment invalide";
         if (buildings.contains(building)) return building.getName() + " fait déjà partie du village";
@@ -82,6 +106,13 @@ public class SantaVillage {
     }
 
     // place un personnage dans un batiment du village en respectant la capacite d'accueil globale
+    /**
+     * Place un personnage dans un bâtiment, le refus est écrit dans le journal.
+     *
+     * @param character personnage à accueillir
+     * @param target bâtiment de destination
+     * @return {@code true} si le personnage est entré
+     */
     public boolean welcomeCharacter(Character character, Building target) {
         try {
             placeCharacter(character, target);
@@ -92,6 +123,13 @@ public class SantaVillage {
         }
     }
 
+    /**
+     * Place un personnage dans un bâtiment du village.
+     *
+     * @param character personnage à accueillir
+     * @param target bâtiment de destination
+     * @throws VillageRuleException si l'accueil est refusé
+     */
     public void placeCharacter(Character character, Building target) throws VillageRuleException {
         String reason = getWelcomeRejectionReason(character, target);
         if (reason != null) {
@@ -102,6 +140,11 @@ public class SantaVillage {
         }
     }
 
+    /**
+     * @param character personnage à accueillir
+     * @param target bâtiment de destination
+     * @return la raison du refus, ou {@code null} si l'accueil est possible
+     */
     public String getWelcomeRejectionReason(Character character, Building target) {
         if (character == null || target == null) return "Personnage ou bâtiment invalide";
         if (!buildings.contains(target)) return target.getName() + " ne fait pas partie du village";
@@ -111,10 +154,12 @@ public class SantaVillage {
         return target.getRejectionReason(character);
     }
 
+    /** @return {@code true} s'il reste de la place pour un nouveau personnage dans le village */
     public boolean hasRoomForNewCharacter() {
         return getTotalCharacterCount() < maxCapacity;
     }
 
+    /** @return le nombre de personnages présents dans le village */
     public int getTotalCharacterCount() {
         int count = 0;
         for (Building b : buildings) {
@@ -123,6 +168,7 @@ public class SantaVillage {
         return count;
     }
 
+    /** @return tous les personnages du village */
     public List<Character> getAllCharacters() {
         List<Character> all = new ArrayList<>();
         for (Building b : buildings) {
@@ -132,6 +178,7 @@ public class SantaVillage {
     }
 
     // vue batiment -> personnages pour l'IHM, dans l'ordre de construction
+    /** @return les personnages de chaque bâtiment, dans l'ordre de construction */
     public Map<Building, List<Character>> getCharactersByBuilding() {
         Map<Building, List<Character>> view = new LinkedHashMap<>();
         for (Building b : buildings) {
@@ -140,6 +187,11 @@ public class SantaVillage {
         return view;
     }
 
+    /**
+     * @param type type de bâtiment recherché
+     * @param <T> type de bâtiment
+     * @return les bâtiments de ce type
+     */
     public <T extends Building> List<T> getBuildingsOfType(Class<T> type) {
         List<T> result = new ArrayList<>();
         for (Building b : buildings) {
@@ -150,18 +202,22 @@ public class SantaVillage {
         return result;
     }
 
+    /** @return les réserves du village */
     public List<Storage> getStorages() {
         return getBuildingsOfType(Storage.class);
     }
 
+    /** @return la tour de l'horloge, si elle est construite */
     public Optional<ClockTower> getClockTower() {
         return getBuildingsOfType(ClockTower.class).stream().findFirst();
     }
 
+    /** @return la magie de Noël totale du village */
     public int getTotalChristmasMagic() {
         return ClockTower.getInstance().calculateTotalMagic(this);
     }
 
+    /** @return la superficie déjà occupée en m² */
     public int getUsedArea() {
         int sum = 0;
         for (Building b : buildings) {
@@ -170,30 +226,37 @@ public class SantaVillage {
         return sum;
     }
 
+    /** @return la superficie encore disponible en m² */
     public int getRemainingArea() {
         return maxArea - getUsedArea();
     }
 
+    /** @return la colonie de loups-garous */
     public LycanthropeColony getLycanthropeColony() {
         return lycanthropeColony;
     }
 
+    /** @return le Père Noël */
     public SantaClaus getSantaClaus() {
         return santaClaus;
     }
 
+    /** @return la superficie maximale du village en m² */
     public int getMaxArea() {
         return maxArea;
     }
 
+    /** @return le nombre maximum de personnages */
     public int getMaxCapacity() {
         return maxCapacity;
     }
 
+    /** @return les bâtiments du village (lecture seule) */
     public List<Building> getBuildings() {
         return Collections.unmodifiableList(buildings);
     }
 
+    /** @return le bus d'événements du journal */
     public SimulationEventBus getEventBus() {
         return eventBus;
     }

@@ -17,6 +17,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 // panneau "Examiner un batiment" : occupants ou stocks de la reserve selectionnee
+/** Panneau JavaFX d'inspection d'un bâtiment. */
 public class InspectionPanel extends VBox {
     private final Label title = new Label("Cliquez sur un bâtiment pour l'examiner");
     private final Label summary = new Label();
@@ -31,6 +32,7 @@ public class InspectionPanel extends VBox {
     private final HBox actions = new HBox(8, maintainHolder, transferButton);
     private BuildingReport current;
 
+    /** Construit le panneau vide. */
     public InspectionPanel() {
         getStyleClass().add("inspection-panel");
         setSpacing(8);
@@ -48,15 +50,22 @@ public class InspectionPanel extends VBox {
         getChildren().addAll(title, summary);
     }
 
+    /** @param action lancée au clic sur le bouton d'entretien */
     public void setOnMaintain(Runnable action) {
         maintainButton.setOnAction(event -> action.run());
     }
 
+    /** @param action lancée au clic sur le bouton de transfert */
     public void setOnTransfer(Runnable action) {
         transferButton.setOnAction(event -> action.run());
     }
 
     // refusal null = entretien possible, sinon le bouton est grise et l'infobulle explique pourquoi
+    /**
+     * Active ou grise le bouton d'entretien.
+     *
+     * @param refusal raison du refus, ou {@code null} si l'entretien est possible
+     */
     public void setMaintenanceRefusal(String refusal) {
         maintainButton.setDisable(refusal != null);
         if (refusal == null) {
@@ -67,12 +76,23 @@ public class InspectionPanel extends VBox {
         }
     }
 
+    /**
+     * Affiche le résultat de la dernière action du Père Noël.
+     *
+     * @param message texte à afficher
+     * @param success vrai pour un succès, faux pour un échec
+     */
     public void setFeedback(String message, boolean success) {
         feedback.setText(message);
         feedback.getStyleClass().removeAll("feedback-ok", "feedback-ko");
         feedback.getStyleClass().add(success ? "feedback-ok" : "feedback-ko");
     }
 
+    /**
+     * Affiche la fiche d'un bâtiment.
+     *
+     * @param report fiche du bâtiment à examiner
+     */
     public void show(BuildingReport report) {
         title.setText(report.name() + " · " + report.typeLabel());
         summary.setText((report.open() ? "Ouvert" : "Fermé") + "  ·  " + report.area() + " m²  ·  propreté : "
@@ -109,14 +129,17 @@ public class InspectionPanel extends VBox {
         }
     }
 
+    /** @return la fiche du bâtiment affiché, ou {@code null} s'il n'y en a pas */
     public BuildingReport getCurrent() {
         return current;
     }
 
+    /** @return le tableau des occupants */
     public CharacterTable getOccupantsTable() {
         return occupants;
     }
 
+    /** @return l'occupant sélectionné, ou {@code null} s'il n'y en a pas */
     public CharacterReport getSelectedCharacter() {
         return occupants.getSelectionModel().getSelectedItem();
     }

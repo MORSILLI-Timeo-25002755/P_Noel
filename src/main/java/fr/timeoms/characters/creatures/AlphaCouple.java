@@ -8,13 +8,23 @@ import fr.timeoms.buildings.Building;
 import fr.timeoms.characters.Gender;
 import fr.timeoms.events.EventType;
 
+/** Couple α d'une meute : un mâle et une femelle adultes, les seuls à avoir le droit de se reproduire. */
 public class AlphaCouple {
+    /** Nombre minimal de louveteaux dans une portée. */
     public static final int MIN_LITTER_SIZE = 1;
+    /** Nombre maximal de louveteaux dans une portée. */
     public static final int MAX_LITTER_SIZE = 7;
 
     private final Lycanthrope male;
     private final Lycanthrope female;
 
+    /**
+     * Forme le couple α.
+     *
+     * @param male le mâle α
+     * @param female la femelle α
+     * @throws IllegalArgumentException si l'un des deux est nul, si les genres ou l'âge adulte ne conviennent pas, ou si l'un n'est pas de rang α
+     */
     public AlphaCouple(Lycanthrope male, Lycanthrope female) {
         if (male == null || female == null) {
             throw new IllegalArgumentException("Un couple α a besoin d'un mâle et d'une femelle");
@@ -32,20 +42,39 @@ public class AlphaCouple {
         this.female = female;
     }
 
+    /** @return le mâle α */
     public Lycanthrope getMale() {
         return male;
     }
 
+    /** @return la femelle α */
     public Lycanthrope getFemale() {
         return female;
     }
 
     // portee de 1 a 7 jeunes, uniquement pendant la saison des amours
+    /**
+     * Fait naître une portée de 1 à 7 louveteaux, uniquement pendant la saison des amours.
+     *
+     * @param pack meute qui accueille les louveteaux
+     * @param matingSeason {@code true} en saison des amours
+     * @param random source de hasard
+     * @return les louveteaux nés, liste vide hors saison
+     */
     public List<Lycanthrope> reproduce(Pack pack, boolean matingSeason, Random random) {
         return reproduce(pack, matingSeason, random, Integer.MAX_VALUE);
     }
 
     // maxCubs : place restante dans le village, les petits ne passent pas par welcomeCharacter
+    /**
+     * Comme {@link #reproduce(Pack, boolean, Random)}, mais la portée s'arrête si la tanière est pleine ou si {@code maxCubs} est atteint.
+     *
+     * @param pack meute qui accueille les louveteaux
+     * @param matingSeason {@code true} en saison des amours
+     * @param random source de hasard
+     * @param maxCubs nombre maximal de louveteaux (place restante dans le village)
+     * @return les louveteaux nés, liste vide hors saison
+     */
     public List<Lycanthrope> reproduce(Pack pack, boolean matingSeason, Random random, int maxCubs) {
         List<Lycanthrope> litter = new ArrayList<>();
         if (pack == null || random == null || !matingSeason) {
@@ -78,6 +107,7 @@ public class AlphaCouple {
         }
     }
 
+    /** @return un texte décrivant le couple */
     @Override
     public String toString() {
         return "AlphaCouple{" +

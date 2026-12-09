@@ -35,29 +35,42 @@ import fr.timeoms.simulation.GameRules;
  * et les règles équilibrées de la partie.
  */
 public final class VillageInitializer {
+    /** Superficie maximale du village en m². */
     public static final int MAX_AREA = 1200;
+    /** Nombre maximum de personnages dans le village. */
     public static final int MAX_CAPACITY = 40;
 
     // seuils calibres sur ce village (~3000 de magie au depart) en simulant 300 parties :
     // sans rien faire on perd ~70% du temps (colonie comprise), en gerant repos/faim on gagne en ~15 tours
+    /** Magie de Noël à atteindre pour gagner. */
     public static final int VICTORY_MAGIC_THRESHOLD = 3850;
+    /** Magie de Noël en dessous de laquelle on perd. */
     public static final int DEFEAT_MAGIC_THRESHOLD = 2000;
+    /** Nombre d'actions du joueur par tour. */
     public static final int ACTIONS_PER_TURN = 4;
 
     private VillageInitializer() {
     }
 
+    /** @return les règles de partie par défaut */
     public static GameRules defaultRules() {
         return new GameRules(VICTORY_MAGIC_THRESHOLD, DEFEAT_MAGIC_THRESHOLD, ACTIONS_PER_TURN);
     }
 
     // remet a zero les singletons pour pouvoir relancer une nouvelle partie
+    /** Remet à zéro le Père Noël, sa maison et la tour de l'horloge. */
     public static void resetSingletons() {
         SantaClaus.resetInstance();
         SantaHouse.resetInstance();
         ClockTower.resetInstance();
     }
 
+    /**
+     * Construit le village de départ avec ses bâtiments, ses réserves et ses personnages.
+     *
+     * @param eventBus bus d'événements du journal
+     * @return le village prêt à jouer
+     */
     public static SantaVillage createDefaultVillage(SimulationEventBus eventBus) {
         resetSingletons();
         SantaVillage village = new SantaVillage(MAX_AREA, MAX_CAPACITY, eventBus);

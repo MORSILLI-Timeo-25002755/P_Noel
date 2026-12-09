@@ -64,19 +64,23 @@ public class TurnHistory<T> implements Iterable<T> {
         return fromNewest.next();
     }
 
+    /** @return le nombre de tours enregistrés */
     public int size() {
         return values.size();
     }
 
+    /** @return le nombre maximum de tours gardés */
     public int getCapacity() {
         return capacity;
     }
 
+    /** @return {@code true} si rien n'est enregistré */
     public boolean isEmpty() {
         return values.isEmpty();
     }
 
     // iterateur a nous : lecture seule, l'historique ne se modifie que par record()
+    /** @return un itérateur en lecture seule, du plus ancien au plus récent */
     @Override
     public Iterator<T> iterator() {
         Iterator<T> source = values.iterator();

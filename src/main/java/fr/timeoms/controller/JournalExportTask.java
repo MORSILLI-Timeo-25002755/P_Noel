@@ -24,6 +24,12 @@ public class JournalExportTask extends Task<Path> {
         this.target = target;
     }
 
+    /**
+     * Écrit le journal dans le fichier.
+     *
+     * @return le chemin du fichier écrit
+     * @throws Exception si l'écriture échoue
+     */
     @Override
     protected Path call() throws Exception {
         updateMessage("Export de " + events.size() + " événements...");
@@ -31,6 +37,11 @@ public class JournalExportTask extends Task<Path> {
     }
 
     // thread daemon : il ne bloque pas la fermeture de l'appli si l'export traine
+    /**
+     * Lance l'export dans un thread séparé.
+     *
+     * @return le thread lancé
+     */
     public Thread startInBackground() {
         Thread thread = new Thread(this, "export-journal");
         thread.setDaemon(true);

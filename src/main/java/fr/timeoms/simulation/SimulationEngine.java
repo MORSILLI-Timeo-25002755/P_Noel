@@ -25,16 +25,26 @@ import fr.timeoms.village.SantaVillage;
  * c'est l'IHM qui déclenche chaque tour avec {@link #nextTurn()}.
  */
 public class SimulationEngine {
+    /** Heures de jeu écoulées à chaque tour. */
     public static final int HOURS_PER_TURN = 4;
+    /** Faim gagnée par chaque personnage à chaque tour. */
     public static final int HUNGER_PER_TURN = 5;
+    /** Magie de Noël perdue par tour par un personnage affamé. */
     public static final int STARVING_MAGIC_LOSS = 10;
 
+    /** Probabilité qu'un lutin devienne farceur à un tour. */
     public static final double PRANKSTER_PROBABILITY = 0.10;
+    /** Probabilité qu'un lutin farceur fasse une farce à un tour. */
     public static final double PRANK_PROBABILITY = 0.50;
+    /** Probabilité de base qu'un bâtiment occupé se salisse à un tour. */
     public static final double DIRTINESS_PROBABILITY = 0.20;
+    /** Probabilité qu'une réserve reçoive de la nourriture à un tour. */
     public static final double RESTOCK_PROBABILITY = 0.30;
+    /** Quantité maximale de nourriture reçue en une fois. */
     public static final int MAX_RESTOCK_QUANTITY = 5;
+    /** Probabilité qu'un personnage éveillé fasse son cri à un tour. */
     public static final double SOUND_PROBABILITY = 0.15;
+    /** Nombre de tours gardés dans l'historique de la magie. */
     public static final int HISTORY_SIZE = 20;
 
     private final SantaVillage village;
@@ -49,6 +59,14 @@ public class SimulationEngine {
     private int turn;
     private int grimEncounters;
 
+    /**
+     * Crée le moteur avec des règles et un générateur aléatoire imposés.
+     *
+     * @param village le village à simuler
+     * @param rules les règles de la partie
+     * @param random le générateur aléatoire
+     * @throws NullPointerException si un paramètre est nul
+     */
     public SimulationEngine(SantaVillage village, GameRules rules, Random random) {
         this.village = Objects.requireNonNull(village, "Le moteur a besoin d'un village");
         this.random = Objects.requireNonNull(random, "Le générateur aléatoire ne peut pas être nul");
@@ -63,14 +81,31 @@ public class SimulationEngine {
         magicHistory.record(village.getTotalChristmasMagic());
     }
 
+    /**
+     * Crée le moteur avec un générateur aléatoire normal.
+     *
+     * @param village le village à simuler
+     * @param rules les règles de la partie
+     */
     public SimulationEngine(SantaVillage village, GameRules rules) {
         this(village, rules, new Random());
     }
 
+    /**
+     * Crée le moteur en mode bac à sable (ni victoire ni défaite).
+     *
+     * @param village le village à simuler
+     * @param random le générateur aléatoire
+     */
     public SimulationEngine(SantaVillage village, Random random) {
         this(village, GameRules.sandbox(), random);
     }
 
+    /**
+     * Crée le moteur en mode bac à sable avec un générateur aléatoire normal.
+     *
+     * @param village le village à simuler
+     */
     public SimulationEngine(SantaVillage village) {
         this(village, GameRules.sandbox(), new Random());
     }
@@ -105,6 +140,11 @@ public class SimulationEngine {
     }
 
     // aussi appelable par le controleur apres une action du joueur
+    /**
+     * Vérifie si la magie totale a atteint un seuil de victoire ou de défaite.
+     *
+     * @return l'état de la partie
+     */
     public GameState checkGameState() {
         if (gameState.isOver()) {
             return gameState;
@@ -119,6 +159,7 @@ public class SimulationEngine {
     }
 
     // une action du Pere Noel peut suffire a lancer la tournee (ou a tout perdre)
+    /** Termine la partie si l'action du Père Noël a décidé de la victoire ou de la défaite. */
     public void afterPlayerAction() {
         if (phase == SimulationPhase.PLAYER_TURN && checkGameState().isOver()) {
             endGame();
@@ -133,6 +174,7 @@ public class SimulationEngine {
         notifyListeners();
     }
 
+    /** @return l'état actuel du village pour la barre de statut */
     public VillageStatus getStatus() {
         ClockTower clock = getClock();
         return new VillageStatus(turn, clock.getFormattedTime(), clock.isMatingSeason(),
@@ -142,6 +184,7 @@ public class SimulationEngine {
                 village.getSantaClaus().getRemainingActions(), village.getSantaClaus().getMaxActionsPerTurn());
     }
 
+    /** @return le récapitulatif de la partie pour le dialogue de fin */
     public GameSummary getSummary() {
         return new GameSummary(gameState, turn, getClock().getFormattedTime(),
                 village.getTotalChristmasMagic(), village.getTotalCharacterCount(), grimEncounters);
@@ -252,49 +295,60 @@ public class SimulationEngine {
         }
     }
 
+    /** @param listener écouteur à prévenir à la fin de chaque tour (ignoré si nul) */
     public void addTurnListener(ITurnListener listener) {
         if (listener != null) {
             listeners.add(listener);
         }
     }
 
+    /** @param listener écouteur à ne plus prévenir */
     public void removeTurnListener(ITurnListener listener) {
         listeners.remove(listener);
     }
 
     // magie totale des derniers tours, pour afficher la tendance dans l'IHM
+    /** @return l'historique de la magie totale des derniers tours */
     public TurnHistory<Integer> getMagicHistory() {
         return magicHistory;
     }
 
+    /** @return le village simulé */
     public SantaVillage getVillage() {
         return village;
     }
 
+    /** @return la phase actuelle */
     public SimulationPhase getPhase() {
         return phase;
     }
 
+    /** @return vrai si c'est au joueur de jouer */
     public boolean isPlayerTurn() {
         return phase == SimulationPhase.PLAYER_TURN;
     }
 
+    /** @return le numéro du tour en cours */
     public int getTurn() {
         return turn;
     }
 
+    /** @return l'état de la partie */
     public GameState getGameState() {
         return gameState;
     }
 
+    /** @return vrai si la partie est terminée */
     public boolean isGameOver() {
         return gameState.isOver();
     }
 
+    /** @return les règles de la partie */
     public GameRules getRules() {
         return rules;
     }
 
+    /** @return l'horloge du village */
     public ClockTower getClock() {
         return ClockTower.getInstance();
     }

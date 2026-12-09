@@ -1,5 +1,6 @@
 package fr.timeoms.characters.creatures;
 
+/** Type de hurlement : appartenance, domination, soumission ou agression. */
 public enum HowlType {
     PACK_AFFILIATION("appartenance", "Aouuuuh ! Ici, c'est chez nous !"),
     DOMINATION("domination", "Grrraouh !"),
@@ -14,10 +15,12 @@ public enum HowlType {
         this.sound = sound;
     }
 
+    /** @return le libellé français du type de hurlement */
     public String getDisplayName() {
         return displayName;
     }
 
+    /** @return le texte du hurlement */
     public String getSound() {
         return sound;
     }

@@ -12,8 +12,14 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
 // tableau des personnages, reutilise par le panneau d'inspection et l'onglet "Personnages"
+/** Tableau JavaFX qui liste des personnages. */
 public class CharacterTable extends TableView<CharacterReport> {
 
+    /**
+     * Crée le tableau.
+     *
+     * @param showLocation vrai pour ajouter la colonne du bâtiment
+     */
     public CharacterTable(boolean showLocation) {
         setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         setPlaceholder(new javafx.scene.control.Label("Aucun personnage"));
@@ -31,6 +37,11 @@ public class CharacterTable extends TableView<CharacterReport> {
         getColumns().add(textColumn("Particularités", r -> String.join(", ", r.badges())));
     }
 
+    /**
+     * Remplace le contenu du tableau.
+     *
+     * @param reports fiches des personnages à afficher
+     */
     public void show(List<CharacterReport> reports) {
         getItems().setAll(reports);
     }
@@ -50,6 +61,7 @@ public class CharacterTable extends TableView<CharacterReport> {
         column.setCellFactory(col -> new TableCell<>() {
             private final ProgressBar bar = new ProgressBar();
 
+            /** Affiche la valeur avec une jauge. */
             @Override
             protected void updateItem(Integer item, boolean empty) {
                 super.updateItem(item, empty);

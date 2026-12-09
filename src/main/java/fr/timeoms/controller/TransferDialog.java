@@ -13,11 +13,19 @@ import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 
 // choix du batiment d'arrivee : les refus sont affiches avec leur raison et ne sont pas selectionnables
+/** Fenêtre de choix du bâtiment d'arrivée d'un transfert. */
 public class TransferDialog extends Dialog<Building> {
 
     private record Target(Building building, String refusal) {
     }
 
+    /**
+     * Construit la fenêtre.
+     *
+     * @param santa le Père Noël, qui dit quels bâtiments sont refusés
+     * @param character le personnage à transférer
+     * @param buildings les bâtiments du village
+     */
     public TransferDialog(SantaClaus santa, Character character, List<Building> buildings) {
         setTitle("Transférer un personnage");
         setHeaderText("Où envoyer " + character.getName() + " ? (1 action)");
@@ -30,6 +38,7 @@ public class TransferDialog extends Dialog<Building> {
             }
         }
         targets.setCellFactory(list -> new ListCell<>() {
+            /** Affiche le bâtiment, grisé avec la raison s'il est refusé. */
             @Override
             protected void updateItem(Target item, boolean empty) {
                 super.updateItem(item, empty);

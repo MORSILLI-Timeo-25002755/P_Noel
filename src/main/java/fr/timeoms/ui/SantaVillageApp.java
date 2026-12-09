@@ -16,6 +16,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/** Application JavaFX : charge la fenêtre principale et lance une partie. */
 public class SantaVillageApp extends Application {
     private static final String APP_TITLE = "Village du Père Noël";
     private static final double DEFAULT_WIDTH = 1000;
@@ -26,6 +27,12 @@ public class SantaVillageApp extends Application {
     private SimulationEventBus eventBus;
     private MainController controller;
 
+    /**
+     * Affiche la fenêtre principale et démarre la première partie.
+     *
+     * @param primaryStage fenêtre principale
+     * @throws IOException si le fichier FXML ne peut pas être chargé
+     */
     @Override
     public void start(Stage primaryStage) throws IOException {
         URL fxmlUrl = Objects.requireNonNull(
@@ -62,10 +69,20 @@ public class SantaVillageApp extends Application {
                 + " personnages, " + village.getTotalChristmasMagic() + " de magie de Noël.");
     }
 
+    /**
+     * Lance l'application JavaFX.
+     *
+     * @param args arguments de la ligne de commande
+     */
     public static void launchApp(String[] args) {
         launch(args);
     }
 
+    /**
+     * Lance l'application JavaFX.
+     *
+     * @param args arguments de la ligne de commande
+     */
     public static void main(String[] args) {
         launch(args);
     }

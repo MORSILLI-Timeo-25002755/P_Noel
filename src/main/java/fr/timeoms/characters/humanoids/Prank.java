@@ -1,5 +1,6 @@
 package fr.timeoms.characters.humanoids;
 
+/** Les farces que peut faire un lutin farceur, avec leurs effets sur la magie. */
 public enum Prank {
     MAGIC_MILK("Lait magique", "verse du lait coloré magique dans les bols", 4, 4),
     SOCK_SOUP("Soupe au bas", "remplace le bouillon par une soupe aux chaussettes", 5, 5),
@@ -19,22 +20,27 @@ public enum Prank {
         this.creatureMagicPenalty = creatureMagicPenalty;
     }
 
+    /** @return le nom de la farce affiché dans le journal */
     public String getDisplayName() {
         return displayName;
     }
 
+    /** @return ce que fait la farce, en une phrase */
     public String getDescription() {
         return description;
     }
 
+    /** @return la magie de Noël gagnée par les humanoïdes touchés */
     public int getHumanoidMagicBonus() {
         return humanoidMagicBonus;
     }
 
+    /** @return la magie de Noël perdue par les créatures touchées */
     public int getCreatureMagicPenalty() {
         return creatureMagicPenalty;
     }
 
+    /** @return le nom affiché de la farce */
     @Override
     public String toString() {
         return displayName;

@@ -8,23 +8,44 @@ import fr.timeoms.characters.capabilities.Workable;
 import fr.timeoms.characters.creatures.Lycanthrope;
 import fr.timeoms.characters.humanoids.PostalElf;
 
+/** Bureau de poste : les lutins postiers y travaillent. */
 public class PostOffice extends Building implements IMaintenable {
 
+    /**
+     * Crée un bureau de poste fermé.
+     *
+     * @param name nom du bâtiment
+     * @param area superficie en m²
+     * @param capacity nombre maximum d'occupants
+     * @param indicator état de propreté de départ
+     */
     public PostOffice(String name, int area, int capacity, DegreeCleanliness indicator) {
         // bureau de poste ferme
         super(name, area, capacity, indicator, false);
     }
 
+    /**
+     * Crée un bureau de poste propre.
+     *
+     * @param name nom du bâtiment
+     * @param area superficie en m²
+     * @param capacity nombre maximum d'occupants
+     */
     public PostOffice(String name, int area, int capacity) {
         this(name, area, capacity, DegreeCleanliness.GOOD);
     }
 
     // verifie si le personnage present peut travailler au bureau de poste (elfes postiers)
+    /**
+     * @param c personnage à tester
+     * @return {@code true} si le personnage est présent et est un lutin postier
+     */
     public boolean canWorkHere(Character c) {
         if (c == null || !getCharacters().contains(c)) return false;
         return c instanceof PostalElf;
     }
 
+    /** Les lutins postiers travaillent, sauf si le bureau est trop sale. */
     @Override
     protected void executeBuildingActivities(Collection<Storage> storages) {
         if (isTooDirtyForActivity()) return;
@@ -38,11 +59,13 @@ public class PostOffice extends Building implements IMaintenable {
         }
     }
 
+    /** Un bâtiment de ce type reste toujours fermé. */
     @Override
     public void setOpen(boolean open) {
         super.setOpen(false);
     }
 
+    /** Refuse les créatures, sauf les loups-garous qui peuvent entrer dans les bâtiments des humanoïdes. */
     @Override
     protected String getRestrictionReason(Character c) {
         if (c instanceof Creature) {

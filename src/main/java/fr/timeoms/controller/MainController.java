@@ -37,6 +37,7 @@ import javafx.scene.layout.TilePane;
 import javafx.stage.FileChooser;
 import javafx.util.StringConverter;
 
+/** Contrôleur de la fenêtre principale : barre de statut, village, personnages, colonie et journal. */
 public class MainController {
     private static final DateTimeFormatter TIME_FORMATTER =
             DateTimeFormatter.ofPattern("HH:mm:ss").withZone(ZoneId.systemDefault());
@@ -105,6 +106,7 @@ public class MainController {
     private void setUpJournal() {
         eventLogListView.setItems(filteredEvents);
         eventLogListView.setCellFactory(list -> new ListCell<>() {
+            /** Affiche l'événement du journal avec son heure et sa couleur. */
             @Override
             protected void updateItem(SimulationEvent event, boolean empty) {
                 super.updateItem(event, empty);
@@ -121,11 +123,19 @@ public class MainController {
         eventFilter.getItems().add(null);
         eventFilter.getItems().addAll(EventType.values());
         eventFilter.setConverter(new StringConverter<>() {
+            /**
+             * @param type type d'événement, ou {@code null} pour tout afficher
+             * @return le texte du filtre
+             */
             @Override
             public String toString(EventType type) {
                 return type == null ? "Tous les événements" : type.getDisplayName();
             }
 
+            /**
+             * @param text texte saisi (non utilisé)
+             * @return toujours {@code null}
+             */
             @Override
             public EventType fromString(String text) {
                 return null;
@@ -136,6 +146,11 @@ public class MainController {
                 filteredEvents.setPredicate(event -> type == null || event.type() == type));
     }
 
+    /**
+     * Branche le journal sur un bus d'événements et débranche l'ancien.
+     *
+     * @param eventBus nouveau bus d'événements
+     */
     public void bindEventBus(SimulationEventBus eventBus) {
         if (this.eventBus != null && this.listener != null) {
             this.eventBus.unsubscribe(this.listener);
@@ -149,6 +164,12 @@ public class MainController {
     }
 
     // branche une nouvelle partie, onNewGame est rappele par le bouton "Nouvelle partie"
+    /**
+     * Branche une nouvelle partie sur la fenêtre.
+     *
+     * @param engine moteur de la nouvelle partie
+     * @param onNewGame action lancée par le bouton « Nouvelle partie »
+     */
     public void bindSimulation(SimulationEngine engine, Runnable onNewGame) {
         if (timeline != null) {
             timeline.stop();
@@ -193,6 +214,7 @@ public class MainController {
     }
 
     // aussi appele apres chaque action du Pere Noel pour garder la barre a jour
+    /** Met à jour la barre de statut et la carte du village. */
     public void refreshStatus() {
         VillageStatus status = engine.getStatus();
         clockLabel.setText("Tour " + status.turn() + " · " + status.clock());
@@ -312,6 +334,7 @@ public class MainController {
         refreshVillage();
     }
 
+    /** Affiche la fenêtre de bienvenue et attend qu'elle soit fermée. */
     public void showWelcome() {
         Alert welcome = new Alert(Alert.AlertType.INFORMATION);
         welcome.setTitle("Village du Père Noël");
