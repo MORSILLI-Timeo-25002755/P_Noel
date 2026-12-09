@@ -191,4 +191,11 @@ class CharacterTest {
         assertEquals(Character.MIN_CHRISTMAS_MAGIC, character.getChristmasMagic());
         assertEquals(Character.MIN_CHRISTMAS_MAGIC, ClockTower.getTotal());
     }
+
+    @Test
+    void characterHierarchyIsSealed() {
+        assertTrue(Character.class.isSealed());
+        assertEquals(List.of(Humanoid.class, Creature.class), List.of(Character.class.getPermittedSubclasses()));
+        assertFalse(Humanoid.class.isSealed());
+    }
 }
