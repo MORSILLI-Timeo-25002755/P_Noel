@@ -26,6 +26,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     private final double impetuosityFactor;
     private DominationRank rank;
     private Pack pack;
+    private boolean dispersalCandidate;
 
     public Lycanthrope(String name, Gender gender, int age, int christmasMagic, int strength,
                        double impetuosityFactor, Building current, SimulationEventBus eventBus) {
@@ -133,6 +134,15 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         DominationRank oldRank = this.rank;
         this.rank = rank;
         pack.onRankChanged(this, oldRank, rank);
+    }
+
+    // un male qui a echoue contre le male alpha pourra partir en solitaire (#24)
+    public boolean isDispersalCandidate() {
+        return dispersalCandidate;
+    }
+
+    public void setDispersalCandidate(boolean dispersalCandidate) {
+        this.dispersalCandidate = dispersalCandidate;
     }
 
     public boolean leavePack() {
