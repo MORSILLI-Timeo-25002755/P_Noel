@@ -8,6 +8,7 @@ import java.util.EnumMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 
 import fr.timeoms.characters.Gender;
@@ -27,6 +28,7 @@ public class Pack {
     private int totalStrength;
     private Lycanthrope alphaMale;
     private Lycanthrope alphaFemale;
+    private AlphaCouple alphaCouple;
 
     public Pack(String name, SimulationEventBus eventBus) {
         if (name == null || name.isBlank()) {
@@ -62,9 +64,11 @@ public class Pack {
         totalStrength -= lycan.getStrength();
         if (lycan == alphaMale) {
             alphaMale = null;
+            alphaCouple = null;
         }
         if (lycan == alphaFemale) {
             alphaFemale = null;
+            alphaCouple = null;
         }
         lycan.detachFromPack();
         return true;
@@ -95,6 +99,7 @@ public class Pack {
         }
         alphaMale = null;
         alphaFemale = null;
+        alphaCouple = null;
 
         Lycanthrope strongestMale = strongestAdult(Gender.MALE);
         if (strongestMale != null) {
@@ -153,6 +158,7 @@ public class Pack {
             female.setRank(DominationRank.ALPHA);
             alphaFemale = female;
         }
+        alphaCouple = alphaFemale == null ? null : new AlphaCouple(alphaMale, alphaFemale);
         logEvent(EventType.INFO, "Couple α de la meute " + name + " : " + alphaMale.getName()
                 + (alphaFemale == null ? " (sans femelle)" : " et " + alphaFemale.getName()) + ".");
         return true;
@@ -281,8 +287,20 @@ public class Pack {
         return alphaFemale;
     }
 
+    public AlphaCouple getAlphaCouple() {
+        return alphaCouple;
+    }
+
     public boolean hasAlphaCouple() {
-        return alphaMale != null && alphaFemale != null;
+        return alphaCouple != null;
+    }
+
+    // seul le couple alpha a le droit de se reproduire
+    public List<Lycanthrope> reproduce(boolean matingSeason, Random random) {
+        if (!hasAlphaCouple()) {
+            return List.of();
+        }
+        return alphaCouple.reproduce(this, matingSeason, random);
     }
 
     public SimulationEventBus getEventBus() {
