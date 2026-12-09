@@ -41,14 +41,23 @@ public class SantaVillage {
         santaClaus.setEventBus(eventBus);
     }
 
+    // version qui ne leve rien, pour l'IHM et l'initialisation : le refus part dans le journal
     public boolean addBuilding(Building building) {
-        String reason = getBuildingRejectionReason(building);
-        if (reason != null) {
-            logEvent(EventType.WARNING, "Construction refusée : " + reason);
+        try {
+            placeBuilding(building);
+            return true;
+        } catch (VillageRuleException e) {
+            logEvent(EventType.WARNING, "Construction refusée : " + e.getMessage());
             return false;
         }
+    }
+
+    public void placeBuilding(Building building) throws VillageRuleException {
+        String reason = getBuildingRejectionReason(building);
+        if (reason != null) {
+            throw new VillageRuleException(reason);
+        }
         buildings.add(building);
-        return true;
     }
 
     // null si le batiment peut etre construit, sinon la raison du refus (affichable dans l'IHM)
@@ -74,12 +83,23 @@ public class SantaVillage {
 
     // place un personnage dans un batiment du village en respectant la capacite d'accueil globale
     public boolean welcomeCharacter(Character character, Building target) {
-        String reason = getWelcomeRejectionReason(character, target);
-        if (reason != null) {
-            logEvent(EventType.WARNING, "Accueil refusé : " + reason);
+        try {
+            placeCharacter(character, target);
+            return true;
+        } catch (VillageRuleException e) {
+            logEvent(EventType.WARNING, "Accueil refusé : " + e.getMessage());
             return false;
         }
-        return character.moveTo(target);
+    }
+
+    public void placeCharacter(Character character, Building target) throws VillageRuleException {
+        String reason = getWelcomeRejectionReason(character, target);
+        if (reason != null) {
+            throw new VillageRuleException(reason);
+        }
+        if (!character.moveTo(target)) {
+            throw new VillageRuleException(character.getName() + " n'a pas pu entrer dans " + target.getName());
+        }
     }
 
     public String getWelcomeRejectionReason(Character character, Building target) {
