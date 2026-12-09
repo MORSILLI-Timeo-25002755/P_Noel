@@ -7,7 +7,8 @@ import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.foods.Food;
 
-public abstract class Character {
+// scellee : un personnage est soit un humanoide, soit une creature, rien d'autre
+public abstract sealed class Character permits Humanoid, Creature {
     public static final int MIN_HUNGRINESS = 0;
     public static final int MAX_HUNGRINESS = 100;
     public static final int DEFAULT_HUNGRINESS = 0;

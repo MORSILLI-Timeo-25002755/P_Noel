@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import fr.timeoms.characters.Character;
+import fr.timeoms.characters.Creature;
 import fr.timeoms.characters.Humanoid;
 import fr.timeoms.characters.creatures.LivingSnowman;
 import fr.timeoms.characters.creatures.Lycanthrope;
@@ -41,7 +42,7 @@ public record CharacterReport(
                 c,
                 c.getName(),
                 speciesOf(c),
-                c instanceof Humanoid ? "Humanoïde" : "Créature",
+                kindOf(c),
                 c.getGender().getDisplayName(),
                 c.getAge(),
                 c.isResting() ? "Repos" : "Activité",
@@ -51,6 +52,14 @@ public record CharacterReport(
                 c.getCurrentBuilding() == null ? "-" : c.getCurrentBuilding().getName(),
                 badgesOf(c)
         );
+    }
+
+    // Character est scelle : le switch est exhaustif sans default
+    public static String kindOf(Character c) {
+        return switch (c) {
+            case Humanoid h -> "Humanoïde";
+            case Creature cr -> "Créature";
+        };
     }
 
     public static String speciesOf(Character c) {
