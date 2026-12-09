@@ -14,6 +14,7 @@ import fr.timeoms.buildings.SantaHouse;
 import fr.timeoms.buildings.Storage;
 import fr.timeoms.buildings.Workshop;
 import fr.timeoms.characters.Gender;
+import fr.timeoms.characters.creatures.DominationRank;
 import fr.timeoms.characters.creatures.Lycanthrope;
 import fr.timeoms.characters.creatures.Reindeer;
 import fr.timeoms.characters.humanoids.Elf;
@@ -114,10 +115,10 @@ class SantaClausTest {
         Enclosure second = new Enclosure("Enclos sud", 80, 4, true);
         Lycanthrope lycan = new Lycanthrope("Fenrir", Gender.MALE, 30, first, null);
 
-        lycan.setSolitary(false);
+        lycan.joinPack(DominationRank.BETA);
         assertFalse(santa.transferCharacter(lycan, first, second).success());
 
-        lycan.setSolitary(true);
+        lycan.leavePack();
         assertTrue(santa.transferCharacter(lycan, first, second).success());
         assertSame(second, lycan.getCurrentBuilding());
     }
