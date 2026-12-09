@@ -15,9 +15,9 @@ mvn javadoc:javadoc                 # Javadoc dans target/reports/apidocs
 
 | Couche | Packages | Dépend de JavaFX ? |
 |---|---|---|
-| Modèle | `buildings`, `characters`, `foods`, `events`, `santa`, `village`, `simulation` | non (vérifié par `ArchitectureTest`) |
+| Modèle | `buildings`, `characters`, `colony`, `foods`, `events`, `santa`, `village`, `simulation` | non (vérifié par `ArchitectureTest`) |
 | Vue | `resources/fr/timeoms/ui/main.fxml`, `style.css` | oui |
-| Contrôleur | `controller` (`MainController`, `SimulationTimeline`), `ui` (`SantaVillageApp`) | oui |
+| Contrôleur | `controller` (`MainController`, `SimulationTimeline`, `BuildingCard`, `InspectionPanel`, `CharacterTable`, `TransferDialog`), `ui` (`SantaVillageApp`) | oui |
 
 Le modèle ne fait jamais de `System.out` ni de `Scanner` : tout passe par le `SimulationEventBus`,
 que le contrôleur écoute pour remplir le journal.
@@ -28,14 +28,20 @@ que le contrôleur écoute pour remplir le journal.
 - **Observer** : `SimulationEventBus` (journal d'événements) et `ITurnListener` (rafraîchissement des vues à chaque tour).
 - **Singleton** : `SantaClaus`, `SantaHouse`, `ClockTower` (un seul exemplaire dans le village).
 - **Template Method** : `Building.performAutomaticActivities` fixe le déroulé, chaque bâtiment redéfinit `executeBuildingActivities`.
-- **Factory** : `VillageInitializer.createDefaultVillage` construit le village de départ (11 types de bâtiments, 8 types de personnages).
+- **Factory** : `VillageInitializer.createDefaultVillage` construit le village de départ (11 types de bâtiments, 8 types de personnages), `CubFactory` crée les louveteaux.
+- **Mediator** : `HowlMediator`, les lycanthropes ne se connaissent pas et hurlent tous par lui (réponses de meute en O(N), sans boucle).
 - **State** : `SimulationPhase` (SIMULATION / PLAYER_TURN / GAME_OVER) et `GameState` (RUNNING / VICTORY / DEFEAT).
 
 ## Déroulé d'un tour
 
 `SimulationEngine.nextTurn()` : horloge (+4 h, saison des amours) → faim, lutins farceurs, fonte des bonshommes de neige
 → activités automatiques des bâtiments → salissure → réapprovisionnement des réserves → sons → rencontres funèbres
-→ vérification victoire / défaite → tour du Père Noël (4 actions).
+→ colonie de lycanthropes → vérification victoire / défaite → tour du Père Noël (4 actions).
+
+La colonie (`LycanthropeColony.advanceColonyTurn`) enchaîne les 6 étapes du sujet : nouvelles meutes, reproduction
+au début de la saison des amours, évolution de la hiérarchie (dominations, perte de rang, ω, dispersion),
+vieillissement, hurlements et transformations en humain. Les index de `Pack` (rang × sexe, force totale)
+répondent en O(1), une passe sur la meute reste en O(n).
 
 Complexité d'un tour : O(P + B) avec P personnages et B bâtiments, chaque personnage et chaque bâtiment
 n'est parcouru qu'un nombre constant de fois. Le tour est synchrone et rapide, il peut donc tourner sur le
@@ -46,10 +52,13 @@ thread JavaFX sans figer la fenêtre (`SimulationEngineTest` vérifie 100 tours 
 - Le moteur ne connaît pas JavaFX : les tests appellent directement `nextTurn()` avec un `Random` injecté
   (`FixedRandom` à 0.0 pour forcer tous les événements, 0.99 pour n'en déclencher aucun).
 - La `Timeline` JavaFX (`SimulationTimeline`) ne fait qu'appeler `nextTurn()` : elle se vérifie à la main avec
-  `mvn javafx:run` (bouton *Tour suivant*, *Lecture auto*, dialogue de fin de partie).
-- L'équilibrage (victoire 3850 / défaite 2000, départ ≈ 3000) a été calibré en simulant 300 parties headless.
+  `mvn javafx:run` (bouton *Intervalle suivant*, *Lecture auto*, dialogue de fin de partie).
+- Tout ce que l'IHM affiche est calculé dans le modèle et testé en JUnit : `VillageStatus` (barre de statut),
+  `BuildingReport` / `CharacterReport` (carte et inspection), `getMaintenanceRefusal` / `getTransferRefusal`
+  (boutons grisés et raisons). Les contrôleurs ne font que recopier ces valeurs dans les composants.
+- L'équilibrage (victoire 3850 / défaite 2000, départ ≈ 3000) a été calibré en simulant 300 parties headless,
+  puis revérifié avec la colonie (environ 28 % de victoires sans aucune action du joueur).
 
 ## Reste à faire
 
-- Colonie de lycanthropes : #20 à #27 (meutes, rangs, hurlements…), points d'accroche laissés en `TODO`.
-- Interface complète : #28 à #31 (carte des bâtiments, panneau d'inspection, actions du Père Noël).
+- Onglet dédié à la colonie de lycanthropes (#31) : meutes, couples α, hiérarchie grecque et solitaires.
