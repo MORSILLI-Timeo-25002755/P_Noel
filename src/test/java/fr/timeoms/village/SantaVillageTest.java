@@ -109,4 +109,25 @@ class SantaVillageTest {
         assertEquals(List.of(storage), village.getStorages());
         assertEquals(elf.getChristmasMagic() + child.getEffectiveChristmasMagic(), village.getTotalChristmasMagic());
     }
+
+    @Test
+    void placeBuildingThrowsTheRefusalReason() throws VillageRuleException {
+        SantaVillage village = new SantaVillage(100, 10, null);
+        village.placeBuilding(new Workshop("Atelier", 80, 5));
+        VillageRuleException refused = assertThrows(VillageRuleException.class,
+                () -> village.placeBuilding(new Workshop("Atelier 2", 30, 5)));
+        assertTrue(refused.getMessage().contains("Superficie"));
+        assertFalse(village.addBuilding(new Workshop("Atelier 3", 30, 5)));
+    }
+
+    @Test
+    void placeCharacterThrowsWhenVillageIsFull() throws VillageRuleException {
+        SantaVillage village = new SantaVillage(500, 1, null);
+        Workshop workshop = new Workshop("Atelier", 50, 5);
+        village.placeBuilding(workshop);
+        village.placeCharacter(new Elf("Pip", Gender.MALE, 120, null, null), workshop);
+        assertThrows(VillageRuleException.class,
+                () -> village.placeCharacter(new Elf("Pop", Gender.FEMALE, 90, null, null), workshop));
+        assertEquals(1, village.getTotalCharacterCount());
+    }
 }
