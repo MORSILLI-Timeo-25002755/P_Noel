@@ -1,5 +1,6 @@
 package fr.timeoms.controller;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -28,10 +29,10 @@ public class JournalExportTask extends Task<Path> {
      * Écrit le journal dans le fichier.
      *
      * @return le chemin du fichier écrit
-     * @throws Exception si l'écriture échoue
+     * @throws IOException si l'écriture échoue
      */
     @Override
-    protected Path call() throws Exception {
+    protected Path call() throws IOException {
         updateMessage("Export de " + events.size() + " événements...");
         return JournalExporter.export(events, target);
     }

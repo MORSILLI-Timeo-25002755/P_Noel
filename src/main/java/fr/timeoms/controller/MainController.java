@@ -272,6 +272,7 @@ public class MainController {
         }
         // la copie du journal se fait ici, sur le thread JavaFX, avant de passer la main au thread d'export
         JournalExportTask task = new JournalExportTask(events, file.toPath());
+        // grise le bouton pendant l'export, le bind est refait a chaque nouvel export
         exportButton.disableProperty().bind(task.runningProperty());
         task.setOnSucceeded(e -> showInfo("Journal exporté", "Journal enregistré dans " + task.getValue()));
         task.setOnFailed(e -> showError("Export impossible", task.getException().getMessage()));
