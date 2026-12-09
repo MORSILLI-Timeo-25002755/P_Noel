@@ -163,4 +163,18 @@ class LycanthropeColonyTest {
         assertEquals(2, ranking.size());
         assertTrue(ranking.get(0).getTotalStrength() >= ranking.get(1).getTotalStrength());
     }
+
+    @Test
+    void packReportDescribesTheAlphaCoupleAndItsEnclosure() {
+        colony.advanceColonyTurn(false, new FixedRandom(0.99));
+
+        List<PackReport> reports = colony.getPackReports();
+        assertEquals(1, reports.size());
+        PackReport report = reports.get(0);
+        assertEquals("Bois des solitaires", report.enclosure());
+        assertEquals(2, report.size());
+        assertTrue(report.alphaMale().startsWith("Loki"));
+        assertTrue(report.alphaFemale().startsWith("Selene"));
+        assertEquals("-", PackReport.describeAlpha(null));
+    }
 }

@@ -203,3 +203,9 @@
 .combo-box .list-cell {
     -fx-text-fill: #1b2333;
 }
+
+/* onglet Colonie : meute selectionnee lisible sur fond sombre */
+.colony-packs .list-cell:filled:selected {
+    -fx-background-color: #34456a;
+    -fx-text-fill: #ffd166;
+}
