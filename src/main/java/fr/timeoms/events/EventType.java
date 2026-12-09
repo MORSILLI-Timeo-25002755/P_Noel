@@ -1,5 +1,6 @@
 package fr.timeoms.events;
 
+/** Type d'événement du journal de la simulation. */
 public enum EventType {
     INFO("Info"),
     WARNING("Alerte"),
@@ -18,6 +19,7 @@ public enum EventType {
         this.displayName = displayName;
     }
 
+    /** @return le nom affiché dans l'interface */
     public String getDisplayName() {
         return displayName;
     }

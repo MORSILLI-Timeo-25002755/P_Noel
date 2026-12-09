@@ -6,9 +6,16 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 // carte d'un batiment sur la carte du village, cliquable pour l'inspecter
+/** Carte d'un bâtiment sur la carte du village. */
 public class BuildingCard extends VBox {
     private final BuildingReport report;
 
+    /**
+     * Crée la carte d'un bâtiment.
+     *
+     * @param report fiche du bâtiment à afficher
+     * @param onSelect action lancée au clic sur la carte
+     */
     public BuildingCard(BuildingReport report, Runnable onSelect) {
         this.report = report;
         getStyleClass().add("building-card");
@@ -42,10 +49,16 @@ public class BuildingCard extends VBox {
         setOnMouseClicked(event -> onSelect.run());
     }
 
+    /** @return la fiche du bâtiment affiché */
     public BuildingReport getReport() {
         return report;
     }
 
+    /**
+     * Met la carte en surbrillance ou non.
+     *
+     * @param selected vrai si le bâtiment est sélectionné
+     */
     public void setSelected(boolean selected) {
         getStyleClass().remove("selected");
         if (selected) {

@@ -8,18 +8,31 @@ import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.foods.Food;
 
 // scellee : un personnage est soit un humanoide, soit une creature, rien d'autre
+/**
+ * Personnage de la simulation : il a un nom, un genre, un âge, de la faim, de la fatigue, de la magie de Noël et un état (repos ou activité).
+ */
 public abstract sealed class Character permits Humanoid, Creature {
+    /** Faim minimale (personnage rassasié). */
     public static final int MIN_HUNGRINESS = 0;
+    /** Faim maximale. */
     public static final int MAX_HUNGRINESS = 100;
+    /** Faim d'un personnage à sa création. */
     public static final int DEFAULT_HUNGRINESS = 0;
 
+    /** Fatigue minimale (personnage reposé). */
     public static final int MIN_TIREDNESS = 0;
+    /** Fatigue maximale : le personnage est épuisé. */
     public static final int MAX_TIREDNESS = 100;
+    /** Fatigue d'un personnage à sa création. */
     public static final int DEFAULT_TIREDNESS = 0;
+    /** Fatigue récupérée à chaque tour de repos. */
     public static final int DEFAULT_REST_RECOVERY = 20;
+    /** Fatigue gagnée par défaut lors d'une activité. */
     public static final int DEFAULT_ACTIVITY_FATIGUE = 10;
 
+    /** Magie de Noël minimale d'un personnage. */
     public static final int MIN_CHRISTMAS_MAGIC = 0;
+    /** Magie de Noël maximale d'un personnage. */
     public static final int MAX_CHRISTMAS_MAGIC = 1000;
 
     private final String name;
@@ -33,6 +46,17 @@ public abstract sealed class Character permits Humanoid, Creature {
     private Building current;
     private final SimulationEventBus eventBus;
 
+    /**
+     * Crée un personnage actif, sans faim ni fatigue, et le place dans le bâtiment donné s'il l'accepte.
+     *
+     * @param name nom du personnage, non vide
+     * @param gender genre du personnage
+     * @param age âge en années, positif ou nul
+     * @param christmasMagic magie de Noël de départ
+     * @param current bâtiment de départ, ou {@code null}
+     * @param eventBus bus d'événements du journal, ou {@code null}
+     * @throws IllegalArgumentException si le nom est vide, le genre nul, l'âge négatif ou la magie hors limites
+     */
     protected Character(String name, Gender gender, int age, int christmasMagic,
                         Building current, SimulationEventBus eventBus) {
         if (name == null || name.isBlank()) {
@@ -66,70 +90,87 @@ public abstract sealed class Character permits Humanoid, Creature {
         ClockTower.addTotal(getEffectiveChristmasMagic());
     }
 
+    /** @return le nom du personnage */
     public String getName() {
         return name;
     }
 
+    /** @return le genre du personnage */
     public Gender getGender() {
         return gender;
     }
 
+    /** @return l'âge du personnage en années */
     public int getAge() {
         return age;
     }
 
+    /** Fait vieillir le personnage d'un an. */
     public void ageUp() {
         age++;
     }
 
+    /** @return la faim, entre {@link #MIN_HUNGRINESS} et {@link #MAX_HUNGRINESS} */
     public int getHungriness() {
         return hungriness;
     }
 
+    /** @return la fatigue, entre {@link #MIN_TIREDNESS} et {@link #MAX_TIREDNESS} */
     public int getTiredness() {
         return tiredness;
     }
 
+    /** @return la magie de Noël du personnage, avant multiplicateur */
     public int getChristmasMagic() {
         return christmasMagic;
     }
 
+    /** @return le multiplicateur appliqué à la magie de Noël (1 par défaut) */
     public int getMagicMultiplier() {
         return 1;
     }
 
+    /** @return la magie de Noël multipliée par le multiplicateur de magie */
     public int getEffectiveChristmasMagic() {
         return christmasMagic * getMagicMultiplier();
     }
 
+    /** @return l'état du personnage (repos ou activité) */
     public CharacterState getState() {
         return state;
     }
 
+    /** @return {@code true} si le personnage est au repos */
     public boolean isResting() {
         return state == CharacterState.REST;
     }
 
+    /** @return {@code true} si le personnage est en activité */
     public boolean isActive() {
         return state == CharacterState.ACTIVITY;
     }
 
+    /** @return {@code true} si la fatigue est au maximum */
     public boolean isExhausted() {
         return tiredness >= MAX_TIREDNESS;
     }
 
+    /** @return {@code true} si le personnage a fait du bruit depuis la dernière remise à zéro */
     public boolean isNoisy() {
         return noisy;
     }
 
+    /** Remet à zéro l'indicateur de bruit. */
     public void resetNoisy() {
         this.noisy = false;
     }
 
+    /** Note que le personnage fait du bruit. */
     protected void markNoisy() {
         this.noisy = true;
     }
 
+    /** Sort le personnage de son bâtiment actuel et arrête son travail s'il en avait un. */
     protected void leaveCurrentBuilding() {
         if (current != null) {
             current.removeCharacter(this);
@@ -140,21 +181,30 @@ public abstract sealed class Character permits Humanoid, Creature {
         }
     }
 
+    /** Retire le personnage de la simulation : il quitte son bâtiment et perd toute sa magie de Noël. */
     public void removeFromSimulation() {
         leaveCurrentBuilding();
         decreaseMagic(getChristmasMagic());
     }
 
+    /** @return le bâtiment où se trouve le personnage, ou {@code null} s'il n'est dans aucun */
     public Building getCurrentBuilding() {
         return current;
     }
 
+    /** @return le bus d'événements du journal, ou {@code null} */
     public SimulationEventBus getSimulationEventBus() {
         return eventBus;
     }
 
+    /** @return le cri propre à l'espèce du personnage */
     public abstract String getSound();
 
+    /**
+     * Fait émettre son cri au personnage, le marque comme bruyant et l'écrit dans le journal.
+     *
+     * @return le son émis
+     */
     public String emitSound() {
         String sound = getSound();
         this.noisy = true;
@@ -162,10 +212,21 @@ public abstract sealed class Character permits Humanoid, Creature {
         return sound;
     }
 
+    /**
+     * Raccourci vers {@link #emitSound()}.
+     *
+     * @return le son émis
+     */
     public String makeSound() {
         return emitSound();
     }
 
+    /**
+     * Déplace le personnage vers un autre bâtiment, si celui-ci l'accepte.
+     *
+     * @param target bâtiment de destination
+     * @return {@code true} si le déplacement a eu lieu, {@code false} si la cible est nulle, identique au bâtiment actuel ou refuse le personnage
+     */
     public boolean moveTo(Building target) {
         if (target == null || target.equals(current)) {
             return false;
@@ -187,10 +248,17 @@ public abstract sealed class Character permits Humanoid, Creature {
         return true;
     }
 
+    /**
+     * Synonyme de {@link #moveTo(Building)}.
+     *
+     * @param building bâtiment de destination
+     * @return {@code true} si le déplacement a eu lieu
+     */
     public boolean move(Building building) {
         return moveTo(building);
     }
 
+    /** Met le personnage au repos s'il ne l'est pas déjà et lui fait récupérer de la fatigue. */
     public void rest() {
         if (!isResting()) {
             setState(CharacterState.REST);
@@ -198,10 +266,16 @@ public abstract sealed class Character permits Humanoid, Creature {
         decreaseTiredness(DEFAULT_REST_RECOVERY);
     }
 
+    /** Remet le personnage en activité. */
     public void activate() {
         setState(CharacterState.ACTIVITY);
     }
 
+    /**
+     * Change l'état du personnage et le note dans le journal. Ne fait rien si l'état est nul, et avertit si l'état est inchangé. Un personnage qui s'endort arrête de travailler.
+     *
+     * @param state le nouvel état
+     */
     public void setState(CharacterState state) {
         if (state == null) {
             return;
@@ -225,6 +299,11 @@ public abstract sealed class Character permits Humanoid, Creature {
         }
     }
 
+    /**
+     * Augmente la faim, sans dépasser le maximum. Une valeur négative ou nulle est ignorée.
+     *
+     * @param amount points de faim à ajouter
+     */
     public void increaseHungriness(int amount) {
         if (amount <= 0) {
             return;
@@ -232,6 +311,11 @@ public abstract sealed class Character permits Humanoid, Creature {
         this.hungriness = Math.min(MAX_HUNGRINESS, this.hungriness + amount);
     }
 
+    /**
+     * Diminue la faim, sans descendre sous le minimum. Une valeur négative ou nulle est ignorée.
+     *
+     * @param amount points de faim à retirer
+     */
     public void decreaseHungriness(int amount) {
         if (amount <= 0) {
             return;
@@ -239,6 +323,11 @@ public abstract sealed class Character permits Humanoid, Creature {
         this.hungriness = Math.max(MIN_HUNGRINESS, this.hungriness - amount);
     }
 
+    /**
+     * Augmente la fatigue, sans dépasser le maximum. À fatigue maximale, le personnage passe en repos. Une valeur négative ou nulle est ignorée.
+     *
+     * @param amount points de fatigue à ajouter
+     */
     public void increaseTiredness(int amount) {
         if (amount <= 0) {
             return;
@@ -250,6 +339,11 @@ public abstract sealed class Character permits Humanoid, Creature {
         }
     }
 
+    /**
+     * Diminue la fatigue, sans descendre sous le minimum. Une valeur négative ou nulle est ignorée.
+     *
+     * @param amount points de fatigue à retirer
+     */
     public void decreaseTiredness(int amount) {
         if (amount <= 0) {
             return;
@@ -257,6 +351,12 @@ public abstract sealed class Character permits Humanoid, Creature {
         this.tiredness = Math.max(MIN_TIREDNESS, this.tiredness - amount);
     }
 
+    /**
+     * Fait manger un aliment au personnage, ce qui réduit sa faim.
+     *
+     * @param food l'aliment à manger
+     * @return {@code true} s'il a mangé, {@code false} si l'aliment est nul ou si le personnage dort
+     */
     public boolean eat(Food food) {
         if (food == null) {
             return false;
@@ -270,6 +370,11 @@ public abstract sealed class Character permits Humanoid, Creature {
         return true;
     }
 
+    /**
+     * Augmente la magie de Noël. Une valeur négative ou nulle est ignorée.
+     *
+     * @param amount points de magie à ajouter
+     */
     public void increaseMagic(int amount) {
         if (amount <= 0) {
             return;
@@ -277,6 +382,11 @@ public abstract sealed class Character permits Humanoid, Creature {
         addChristmasMagic(amount);
     }
 
+    /**
+     * Diminue la magie de Noël. Une valeur négative ou nulle est ignorée.
+     *
+     * @param amount points de magie à retirer
+     */
     public void decreaseMagic(int amount) {
         if (amount <= 0) {
             return;
@@ -284,6 +394,11 @@ public abstract sealed class Character permits Humanoid, Creature {
         addChristmasMagic(-amount);
     }
 
+    /**
+     * Ajoute (ou retire, si négatif) de la magie de Noël dans les limites autorisées et met à jour le total de la tour de l'horloge.
+     *
+     * @param value variation de magie, positive ou négative
+     */
     public void addChristmasMagic(int value) {
         int clamped = Math.clamp(christmasMagic + value, MIN_CHRISTMAS_MAGIC, MAX_CHRISTMAS_MAGIC);
         int delta = clamped - christmasMagic;
@@ -294,12 +409,19 @@ public abstract sealed class Character permits Humanoid, Creature {
         ClockTower.addTotal(delta * getMagicMultiplier());
     }
 
+    /**
+     * Écrit un événement dans le journal de la simulation, s'il y a un bus d'événements.
+     *
+     * @param type type de l'événement
+     * @param message texte à afficher
+     */
     protected void logEvent(EventType type, String message) {
         if (eventBus != null) {
             eventBus.log(type, message);
         }
     }
 
+    /** @return un texte avec les principales caractéristiques du personnage */
     @Override
     public String toString() {
         return "Character{" +

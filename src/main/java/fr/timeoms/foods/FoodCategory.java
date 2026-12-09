@@ -1,5 +1,6 @@
 package fr.timeoms.foods;
 
+/** Catégorie d'aliment : nourriture standard ou friandise. */
 public enum FoodCategory {
     STANDARD("Nourriture"),
     TREAT("Friandise");
@@ -10,10 +11,12 @@ public enum FoodCategory {
         this.displayName = displayName;
     }
 
+    /** @return le nom affiché dans l'interface */
     public String getDisplayName() {
         return displayName;
     }
 
+    /** @return le nom affiché de la catégorie */
     @Override
     public String toString() {
         return displayName;

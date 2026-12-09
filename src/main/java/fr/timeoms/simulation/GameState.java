@@ -14,10 +14,12 @@ public enum GameState {
         this.displayName = displayName;
     }
 
+    /** @return le message affiché pour cet état */
     public String getDisplayName() {
         return displayName;
     }
 
+    /** @return vrai si la partie est terminée (victoire ou défaite) */
     public boolean isOver() {
         return this != RUNNING;
     }

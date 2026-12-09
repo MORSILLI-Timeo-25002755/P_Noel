@@ -16,10 +16,14 @@ import fr.timeoms.events.EventType;
 import fr.timeoms.events.SimulationEventBus;
 import fr.timeoms.util.Sorting;
 
+/** Meute de lycanthropes : une hiérarchie de rangs, un couple α, une force totale et la reproduction. */
 public class Pack {
     // un adulte plus faible que 60% de la force moyenne devient omega
+    /** Part de la force moyenne en dessous de laquelle un adulte devient ω. */
     public static final double OMEGA_STRENGTH_RATIO = 0.6;
+    /** Facteur de domination en dessous duquel un membre perd peu à peu un rang. */
     public static final int DECAY_THRESHOLD = -3;
+    /** Probabilité qu'un ω ou un mâle battu par l'α quitte la meute à chaque tour. */
     public static final double DISPERSAL_PROBABILITY = 0.25;
 
     private final String name;
@@ -32,6 +36,13 @@ public class Pack {
     private Lycanthrope alphaFemale;
     private AlphaCouple alphaCouple;
 
+    /**
+     * Crée une meute vide.
+     *
+     * @param name nom de la meute, non vide
+     * @param eventBus journal de la simulation, ou {@code null}
+     * @throws IllegalArgumentException si le nom est vide
+     */
     public Pack(String name, SimulationEventBus eventBus) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Le nom de la meute ne peut pas être vide");
@@ -47,6 +58,13 @@ public class Pack {
         }
     }
 
+    /**
+     * Ajoute un solitaire à la meute avec le rang donné.
+     *
+     * @param lycan le lycanthrope à ajouter
+     * @param rank son rang de départ
+     * @return {@code false} si l'un des deux est nul ou si le lycanthrope a déjà une meute
+     */
     public boolean addLycanthrope(Lycanthrope lycan, DominationRank rank) {
         if (lycan == null || rank == null || !lycan.isSolitary()) {
             return false;
@@ -58,6 +76,12 @@ public class Pack {
         return true;
     }
 
+    /**
+     * Retire un membre de la meute, qui devient solitaire. Si c'était un α, le couple α est défait.
+     *
+     * @param lycan le membre à retirer
+     * @return {@code false} s'il n'est pas dans la meute
+     */
     public boolean removeLycanthrope(Lycanthrope lycan) {
         if (lycan == null || !members.remove(lycan)) {
             return false;
@@ -89,6 +113,11 @@ public class Pack {
         rankIndex.get(rank).merge(gender, delta, Integer::sum);
     }
 
+    /**
+     * Reconstruit toute la hiérarchie : chacun repart ω, le mâle adulte le plus fort devient α avec sa femelle, les autres sont classés par niveau et les adultes faibles redeviennent ω.
+     *
+     * @param lycanthropes lycanthropes à ajouter avant de classer, ou {@code null}
+     */
     public void createHierarchy(Collection<Lycanthrope> lycanthropes) {
         if (lycanthropes != null) {
             for (Lycanthrope lycan : lycanthropes) {
@@ -131,6 +160,12 @@ public class Pack {
         }
     }
 
+    /**
+     * Fait du mâle donné le mâle α et choisit la femelle α. L'ancien couple est rétrogradé.
+     *
+     * @param newAlphaMale un mâle adulte de la meute
+     * @return {@code false} s'il n'est pas éligible, {@code true} sinon (y compris s'il était déjà α)
+     */
     public boolean constituteAlphaCouple(Lycanthrope newAlphaMale) {
         if (newAlphaMale == null || !members.contains(newAlphaMale)
                 || newAlphaMale.getGender() != Gender.MALE || !newAlphaMale.isAdult()) {
@@ -189,6 +224,11 @@ public class Pack {
         return best;
     }
 
+    /**
+     * Déclare ω les adultes non α dont la force est sous le seuil de {@link #OMEGA_STRENGTH_RATIO} fois la force moyenne.
+     *
+     * @return les lycanthropes qui viennent de devenir ω
+     */
     public List<Lycanthrope> declareOmegas() {
         List<Lycanthrope> omegas = new ArrayList<>();
         double threshold = getAverageStrength() * OMEGA_STRENGTH_RATIO;
@@ -203,6 +243,11 @@ public class Pack {
         return omegas;
     }
 
+    /**
+     * Fait descendre d'un rang les membres dont le facteur de domination est trop bas. Les α, les ω et le dernier de son sexe à son rang sont épargnés.
+     *
+     * @return les lycanthropes rétrogradés
+     */
     public List<Lycanthrope> decreaseRanksNaturally() {
         List<Lycanthrope> demoted = new ArrayList<>();
         for (Lycanthrope lycan : List.copyOf(members)) {
@@ -222,6 +267,12 @@ public class Pack {
     }
 
     // de temps en temps les omegas et les males battus par l'alpha partent en solitaires
+    /**
+     * Fait partir en solitaires, au hasard, des ω et des mâles battus par l'α.
+     *
+     * @param random source de hasard
+     * @return les lycanthropes qui ont quitté la meute
+     */
     public List<Lycanthrope> disperseOutcasts(Random random) {
         List<Lycanthrope> dispersed = new ArrayList<>();
         if (random == null) {
@@ -237,6 +288,11 @@ public class Pack {
     }
 
     // un membre part pour de bon : on reconstruit le couple alpha pour ne jamais laisser de couple fantome
+    /**
+     * Retire un membre qui part pour de bon et refait le couple α si c'était un α. S'il n'y a plus de couple possible, la meute se dissout.
+     *
+     * @param lycan le membre qui part
+     */
     public void handleDeparture(Lycanthrope lycan) {
         boolean wasAlphaMale = lycan == alphaMale;
         boolean wasAlphaFemale = lycan == alphaFemale;
@@ -263,6 +319,11 @@ public class Pack {
         declareOmegas();
     }
 
+    /**
+     * Dissout la meute : tous ses membres deviennent solitaires.
+     *
+     * @return les anciens membres
+     */
     public List<Lycanthrope> dissolve() {
         List<Lycanthrope> solitaries = new ArrayList<>(members);
         for (Lycanthrope lycan : solitaries) {
@@ -271,10 +332,19 @@ public class Pack {
         return solitaries;
     }
 
+    /**
+     * @param lycan le lycanthrope testé
+     * @return {@code true} s'il est le mâle ou la femelle α
+     */
     public boolean isAlpha(Lycanthrope lycan) {
         return lycan != null && (lycan == alphaMale || lycan == alphaFemale);
     }
 
+    /**
+     * @param rank le rang
+     * @param gender le genre
+     * @return le nombre de membres de ce rang et de ce genre, 0 si l'un est nul
+     */
     public int countAt(DominationRank rank, Gender gender) {
         if (rank == null || gender == null) {
             return 0;
@@ -282,6 +352,10 @@ public class Pack {
         return rankIndex.get(rank).get(gender);
     }
 
+    /**
+     * @param rank le rang
+     * @return {@code true} si au moins un membre a ce rang
+     */
     public boolean hasRank(DominationRank rank) {
         for (Gender gender : Gender.values()) {
             if (countAt(rank, gender) > 0) {
@@ -291,19 +365,26 @@ public class Pack {
         return false;
     }
 
+    /**
+     * @param lycan le lycanthrope testé
+     * @return {@code true} s'il est dans la meute et seul de son genre à son rang
+     */
     public boolean isLastOfGenderAtRank(Lycanthrope lycan) {
         return members.contains(lycan) && countAt(lycan.getRank(), lycan.getGender()) == 1;
     }
 
+    /** @return la force moyenne des membres, 0 si la meute est vide */
     public double getAverageStrength() {
         return members.isEmpty() ? 0 : (double) totalStrength / members.size();
     }
 
+    /** @return la force cumulée des membres */
     public int getTotalStrength() {
         return totalStrength;
     }
 
     // membres ranges de alpha a omega, par paquets de rang (pas de tri)
+    /** @return les membres rangés de α à ω */
     public List<Lycanthrope> getMembersByRank() {
         Map<DominationRank, List<Lycanthrope>> buckets = new EnumMap<>(DominationRank.class);
         for (Lycanthrope lycan : members) {
@@ -316,43 +397,66 @@ public class Pack {
         return ordered;
     }
 
+    /** @return le nom de la meute */
     public String getName() {
         return name;
     }
 
+    /** @return les membres de la meute, en lecture seule */
     public Set<Lycanthrope> getMembers() {
         return Collections.unmodifiableSet(members);
     }
 
+    /** @return le nombre de membres */
     public int size() {
         return members.size();
     }
 
+    /** @return {@code true} si la meute n'a aucun membre */
     public boolean isEmpty() {
         return members.isEmpty();
     }
 
+    /** @return le mâle α, ou {@code null} s'il n'y en a pas */
     public Lycanthrope getAlphaMale() {
         return alphaMale;
     }
 
+    /** @return la femelle α, ou {@code null} s'il n'y en a pas */
     public Lycanthrope getAlphaFemale() {
         return alphaFemale;
     }
 
+    /** @return le couple α, ou {@code null} s'il n'y en a pas */
     public AlphaCouple getAlphaCouple() {
         return alphaCouple;
     }
 
+    /** @return {@code true} si la meute a un couple α */
     public boolean hasAlphaCouple() {
         return alphaCouple != null;
     }
 
     // seul le couple alpha a le droit de se reproduire
+    /**
+     * Fait se reproduire le couple α, seul autorisé, pendant la saison des amours.
+     *
+     * @param matingSeason {@code true} en saison des amours
+     * @param random source de hasard
+     * @return les louveteaux nés, liste vide s'il n'y a pas de couple α
+     */
     public List<Lycanthrope> reproduce(boolean matingSeason, Random random) {
         return reproduce(matingSeason, random, Integer.MAX_VALUE);
     }
 
+    /**
+     * Comme {@link #reproduce(boolean, Random)}, avec une limite sur le nombre de louveteaux.
+     *
+     * @param matingSeason {@code true} en saison des amours
+     * @param random source de hasard
+     * @param maxCubs nombre maximal de louveteaux (place restante dans le village)
+     * @return les louveteaux nés, liste vide s'il n'y a pas de couple α
+     */
     public List<Lycanthrope> reproduce(boolean matingSeason, Random random, int maxCubs) {
         if (!hasAlphaCouple()) {
             return List.of();
@@ -360,10 +464,12 @@ public class Pack {
         return alphaCouple.reproduce(this, matingSeason, random, maxCubs);
     }
 
+    /** @return le journal de la simulation, ou {@code null} */
     public SimulationEventBus getEventBus() {
         return eventBus;
     }
 
+    /** @return une ligne par membre, de α à ω */
     public String describeMembers() {
         StringBuilder sb = new StringBuilder();
         for (Lycanthrope lycan : getMembersByRank()) {
@@ -378,6 +484,7 @@ public class Pack {
         }
     }
 
+    /** @return un texte avec le nom, l'effectif, les α et la force moyenne de la meute */
     @Override
     public String toString() {
         return "Pack{" +

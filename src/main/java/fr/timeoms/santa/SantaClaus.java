@@ -14,7 +14,9 @@ import fr.timeoms.events.SimulationEventBus;
  * juste celui que le joueur dirige, avec un nombre d'actions limité par tour.
  */
 public final class SantaClaus {
+    /** Nombre d'actions par tour au départ. */
     public static final int DEFAULT_MAX_ACTIONS_PER_TURN = 4;
+    /** Message de refus quand il ne reste plus d'action. */
     public static final String NO_ACTION_LEFT_MESSAGE = "Plus aucune action disponible pour ce tour";
 
     // singleton : un seul Pere Noel dans la simulation
@@ -29,6 +31,7 @@ public final class SantaClaus {
         this.remainingActions = DEFAULT_MAX_ACTIONS_PER_TURN;
     }
 
+    /** @return l'unique Père Noël, créé au premier appel */
     public static SantaClaus getInstance() {
         if (instance == null) {
             instance = new SantaClaus();
@@ -37,18 +40,27 @@ public final class SantaClaus {
     }
 
     // utile pour reset entre deux parties ou tests
+    /** Oublie le Père Noël actuel pour repartir d'une nouvelle partie. */
     public static void resetInstance() {
         instance = null;
     }
 
+    /** @param eventBus bus d'événements où il écrit dans le journal */
     public void setEventBus(SimulationEventBus eventBus) {
         this.eventBus = eventBus;
     }
 
+    /** @return le nombre d'actions par tour */
     public int getMaxActionsPerTurn() {
         return maxActionsPerTurn;
     }
 
+    /**
+     * Change le nombre d'actions par tour ; les actions restantes ne dépassent jamais ce maximum.
+     *
+     * @param maxActionsPerTurn nouveau maximum
+     * @throws IllegalArgumentException s'il n'est pas strictement positif
+     */
     public void setMaxActionsPerTurn(int maxActionsPerTurn) {
         if (maxActionsPerTurn <= 0) {
             throw new IllegalArgumentException("Le Père Noël doit avoir au moins une action par tour");
@@ -57,20 +69,30 @@ public final class SantaClaus {
         this.remainingActions = Math.min(remainingActions, maxActionsPerTurn);
     }
 
+    /** @return le nombre d'actions restantes ce tour */
     public int getRemainingActions() {
         return remainingActions;
     }
 
+    /** @return vrai s'il reste au moins une action ce tour */
     public boolean hasActionsLeft() {
         return remainingActions > 0;
     }
 
     // appele par le moteur au debut de chaque tour du joueur
+    /** Redonne au Père Noël toutes ses actions pour le nouveau tour. */
     public void startNewTurn() {
         remainingActions = maxActionsPerTurn;
     }
 
     // consulter un batiment est gratuit, ca ne consomme pas d'action
+    /**
+     * Examine un bâtiment (gratuit).
+     *
+     * @param building le bâtiment à examiner
+     * @return sa fiche d'inspection
+     * @throws IllegalArgumentException si le bâtiment est nul
+     */
     public BuildingReport examineBuilding(Building building) {
         if (building == null) {
             throw new IllegalArgumentException("Aucun bâtiment à examiner");
@@ -79,6 +101,12 @@ public final class SantaClaus {
     }
 
     // null si l'entretien est possible, sinon la raison affichee en infobulle dans l'IHM
+    /**
+     * Dit pourquoi un bâtiment ne peut pas être entretenu maintenant.
+     *
+     * @param building le bâtiment visé
+     * @return la raison du refus, ou {@code null} si l'entretien est possible
+     */
     public String getMaintenanceRefusal(Building building) {
         if (building == null) {
             return "Aucun bâtiment sélectionné";
@@ -98,6 +126,12 @@ public final class SantaClaus {
         return null;
     }
 
+    /**
+     * Fait entretenir un bâtiment, ce qui coûte une action si ça réussit.
+     *
+     * @param building le bâtiment à nettoyer
+     * @return le résultat à afficher au joueur
+     */
     public ActionResult requestMaintenance(Building building) {
         String refusal = getMaintenanceRefusal(building);
         if (refusal != null) {
@@ -112,6 +146,14 @@ public final class SantaClaus {
     }
 
     // meme principe pour le transfert : l'IHM grise les batiments refuses avec cette raison
+    /**
+     * Dit pourquoi un personnage ne peut pas être transféré vers un bâtiment.
+     *
+     * @param character le personnage à déplacer
+     * @param source le bâtiment où il se trouve
+     * @param target le bâtiment d'arrivée
+     * @return la raison du refus, ou {@code null} si le transfert est possible
+     */
     public String getTransferRefusal(Character character, Building source, Building target) {
         if (character == null || source == null || target == null) {
             return "Transfert incomplet : personnage ou bâtiment manquant";
@@ -135,6 +177,14 @@ public final class SantaClaus {
         return null;
     }
 
+    /**
+     * Transfère un personnage d'un bâtiment à un autre, ce qui coûte une action si ça réussit.
+     *
+     * @param character le personnage à déplacer
+     * @param source le bâtiment de départ
+     * @param target le bâtiment d'arrivée
+     * @return le résultat à afficher au joueur
+     */
     public ActionResult transferCharacter(Character character, Building source, Building target) {
         String refusal = getTransferRefusal(character, source, target);
         if (refusal != null) {

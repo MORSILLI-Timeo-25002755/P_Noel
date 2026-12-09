@@ -28,6 +28,7 @@ public record PackReport(
         String alphaFemale,
         List<Lycanthrope> members
 ) {
+    /** Copie la liste des membres ({@code null} devient une liste vide). */
     public PackReport {
         members = members == null ? List.of() : List.copyOf(members);
     }

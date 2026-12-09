@@ -18,6 +18,19 @@ import fr.timeoms.characters.humanoids.VisitorChild;
 /**
  * Fiche d'un personnage pour les tableaux JavaFX : tout est déjà mis en texte ici,
  * la vue n'a plus qu'à afficher les colonnes.
+ *
+ * @param character      personnage décrit
+ * @param name           nom
+ * @param species        espèce lisible (Lutin, Renne...)
+ * @param kind           Humanoïde ou Créature
+ * @param gender         genre lisible
+ * @param age            âge
+ * @param state          Repos ou Activité
+ * @param hungriness     faim (0 à 100)
+ * @param tiredness      fatigue (0 à 100)
+ * @param christmasMagic magie de Noël (0 à 1000)
+ * @param location       bâtiment où il se trouve, ou "-"
+ * @param badges         particularités (farceur, affamé, épuisé...)
  */
 public record CharacterReport(
         Character character,
@@ -33,10 +46,17 @@ public record CharacterReport(
         String location,
         List<String> badges
 ) {
+    /** Copie défensive de la liste des badges. */
     public CharacterReport {
         badges = badges == null ? List.of() : List.copyOf(badges);
     }
 
+    /**
+     * Prépare la fiche d'un personnage pour les tableaux.
+     *
+     * @param c le personnage à décrire
+     * @return sa fiche, déjà mise en texte
+     */
     public static CharacterReport of(Character c) {
         return new CharacterReport(
                 c,
@@ -55,6 +75,10 @@ public record CharacterReport(
     }
 
     // Character est scelle : le switch est exhaustif sans default
+    /**
+     * @param c le personnage
+     * @return « Humanoïde » ou « Créature »
+     */
     public static String kindOf(Character c) {
         return switch (c) {
             case Humanoid h -> "Humanoïde";
@@ -62,6 +86,10 @@ public record CharacterReport(
         };
     }
 
+    /**
+     * @param c le personnage
+     * @return son espèce en français
+     */
     public static String speciesOf(Character c) {
         return switch (c) {
             case PostalElf p -> "Elfe postier";

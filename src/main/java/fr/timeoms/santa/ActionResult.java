@@ -8,10 +8,22 @@ package fr.timeoms.santa;
  */
 public record ActionResult(boolean success, String message) {
 
+    /**
+     * Résultat d'une action réussie.
+     *
+     * @param message explication affichée au joueur
+     * @return un résultat positif
+     */
     public static ActionResult success(String message) {
         return new ActionResult(true, message);
     }
 
+    /**
+     * Résultat d'une action refusée ou ratée.
+     *
+     * @param message raison affichée au joueur
+     * @return un résultat négatif
+     */
     public static ActionResult failure(String message) {
         return new ActionResult(false, message);
     }

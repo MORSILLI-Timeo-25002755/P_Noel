@@ -3,18 +3,28 @@ package fr.timeoms.characters.creatures;
 import fr.timeoms.characters.Gender;
 import fr.timeoms.events.EventType;
 
+/** Arbitre les tentatives de domination entre deux lycanthropes d'une même meute. */
 public class DominationResolver {
     private final HowlMediator howlMediator;
 
+    /** @param howlMediator médiateur par lequel passent les hurlements des combattants, ou {@code null} */
     public DominationResolver(HowlMediator howlMediator) {
         this.howlMediator = howlMediator;
     }
 
+    /** Crée un arbitre sans médiateur : les lycanthropes hurlent alors directement. */
     public DominationResolver() {
         this(null);
     }
 
     // toutes les conditions sont des comparaisons directes, donc O(1)
+    /**
+     * Dit si l'agresseur a le droit de défier la cible : même meute, cible différente de la femelle α, mâle α défiable seulement par un mâle adulte, et force perçue (impétuosité comprise) au moins égale à celle de la cible.
+     *
+     * @param aggressor le lycanthrope qui attaque
+     * @param target le lycanthrope visé
+     * @return {@code true} si la tentative est permise
+     */
     public boolean canAttemptDomination(Lycanthrope aggressor, Lycanthrope target) {
         if (aggressor == null || target == null || aggressor == target) {
             return false;
@@ -33,6 +43,13 @@ public class DominationResolver {
         return aggressor.getStrength() * aggressor.getImpetuosityFactor() >= target.getStrength();
     }
 
+    /**
+     * Fait s'affronter deux lycanthropes. L'agresseur gagne s'il a un meilleur niveau ou si la cible est ω ; il prend alors le rang de la cible si cela le fait monter. Sinon il est repoussé.
+     *
+     * @param aggressor le lycanthrope qui attaque
+     * @param target le lycanthrope visé
+     * @return {@link DominationOutcome#NOT_ALLOWED} si la tentative est interdite, sinon {@code SUCCESS} ou {@code FAILURE}
+     */
     public DominationOutcome attemptDomination(Lycanthrope aggressor, Lycanthrope target) {
         if (!canAttemptDomination(aggressor, target)) {
             return DominationOutcome.NOT_ALLOWED;

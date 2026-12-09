@@ -9,6 +9,11 @@ package fr.timeoms.simulation;
  */
 public record GameRules(int victoryMagicThreshold, int defeatMagicThreshold, int maxActionsPerTurn) {
 
+    /**
+     * Vérifie que le seuil de défaite est sous celui de victoire et qu'il y a au moins une action par tour.
+     *
+     * @throws IllegalArgumentException si une règle est incohérente
+     */
     public GameRules {
         if (defeatMagicThreshold >= victoryMagicThreshold) {
             throw new IllegalArgumentException("Le seuil de défaite doit être inférieur au seuil de victoire");
@@ -19,6 +24,7 @@ public record GameRules(int victoryMagicThreshold, int defeatMagicThreshold, int
     }
 
     // partie sans fin, pratique pour les tests du moteur
+    /** @return des règles sans victoire ni défaite possibles, avec 4 actions par tour */
     public static GameRules sandbox() {
         return new GameRules(Integer.MAX_VALUE, -1, 4);
     }
