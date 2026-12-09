@@ -57,6 +57,9 @@
             <Tab text="Personnages">
                 <BorderPane fx:id="charactersPane"/>
             </Tab>
+            <Tab text="Colonie">
+                <BorderPane fx:id="colonyPane"/>
+            </Tab>
             <Tab text="Journal">
                 <VBox spacing="8">
                     <padding>

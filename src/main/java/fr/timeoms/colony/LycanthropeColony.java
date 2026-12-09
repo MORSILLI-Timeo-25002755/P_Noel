@@ -143,6 +143,15 @@ public class LycanthropeColony {
         return Sorting.mergeSort(getPacks(), Comparator.comparingInt(Pack::getTotalStrength).reversed());
     }
 
+    // une fiche par meute, de la plus forte a la plus faible, avec son enclos
+    public List<PackReport> getPackReports() {
+        List<PackReport> reports = new ArrayList<>();
+        for (Enclosure enclosure : getEnclosures()) {
+            enclosure.getPack().ifPresent(pack -> reports.add(PackReport.of(pack, enclosure)));
+        }
+        return Sorting.mergeSort(reports, Comparator.comparingInt(PackReport::totalStrength).reversed());
+    }
+
     public List<Lycanthrope> getAllLycanthropes() {
         List<Lycanthrope> lycanthropes = new ArrayList<>();
         for (Enclosure enclosure : getEnclosures()) {

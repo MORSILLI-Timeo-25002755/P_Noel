@@ -69,10 +69,13 @@ public class MainController {
     private BorderPane villagePane;
     @FXML
     private BorderPane charactersPane;
+    @FXML
+    private BorderPane colonyPane;
 
     private final TilePane buildingGrid = new TilePane(12, 12);
     private final InspectionPanel inspectionPanel = new InspectionPanel();
     private final CharacterTable allCharactersTable = new CharacterTable(true);
+    private final ColonyView colonyView = new ColonyView();
     private Building selectedBuilding;
     private final ObservableList<SimulationEvent> events = FXCollections.observableArrayList();
     private final FilteredList<SimulationEvent> filteredEvents = new FilteredList<>(events);
@@ -92,6 +95,7 @@ public class MainController {
         villagePane.setCenter(scroll);
         villagePane.setRight(inspectionPanel);
         charactersPane.setCenter(allCharactersTable);
+        colonyPane.setCenter(colonyView);
         inspectionPanel.setOnMaintain(this::onMaintain);
         inspectionPanel.setOnTransfer(this::onTransfer);
         setUpJournal();
@@ -221,6 +225,7 @@ public class MainController {
                     ? "La partie est terminée" : santa().getMaintenanceRefusal(selectedBuilding));
         }
         allCharactersTable.show(engine.getVillage().getAllCharacters().stream().map(CharacterReport::of).toList());
+        colonyView.refresh(engine.getVillage().getLycanthropeColony(), engine.getClock().isMatingSeason());
     }
 
     // ecart avec le tour d'avant, lu dans l'historique du moteur
