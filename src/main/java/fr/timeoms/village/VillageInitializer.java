@@ -1,5 +1,7 @@
 package fr.timeoms.village;
 
+import java.util.List;
+
 import fr.timeoms.buildings.Building;
 import fr.timeoms.buildings.ClockTower;
 import fr.timeoms.buildings.Confectionery;
@@ -14,10 +16,10 @@ import fr.timeoms.buildings.ToyShop;
 import fr.timeoms.buildings.Workshop;
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Gender;
-import fr.timeoms.characters.creatures.DominationRank;
 import fr.timeoms.characters.creatures.LivingSnowman;
 import fr.timeoms.characters.creatures.Lycanthrope;
 import fr.timeoms.characters.creatures.NorthernSpirit;
+import fr.timeoms.characters.creatures.Pack;
 import fr.timeoms.characters.creatures.Reindeer;
 import fr.timeoms.characters.humanoids.ChristmasFairy;
 import fr.timeoms.characters.humanoids.Elf;
@@ -117,9 +119,7 @@ public final class VillageInitializer {
                 new Lycanthrope("Luna", Gender.FEMALE, 35, magic, 70, 1.0, null, eventBus), packEnclosure);
         Lycanthrope akela = place(village,
                 new Lycanthrope("Akela", Gender.MALE, 19, magic, 55, 1.6, null, eventBus), packEnclosure);
-        fenrir.joinPack(DominationRank.ALPHA);
-        luna.joinPack(DominationRank.ALPHA);
-        akela.joinPack(DominationRank.BETA);
+        new Pack("Meute de la tanière", eventBus).createHierarchy(List.of(fenrir, luna, akela));
         place(village, new Lycanthrope("Loki", Gender.MALE, 28, magic, 60, 1.8, null, eventBus), solitaryEnclosure);
         place(village, new Lycanthrope("Selene", Gender.FEMALE, 24, magic, 50, 0.7, null, eventBus), solitaryEnclosure);
 
