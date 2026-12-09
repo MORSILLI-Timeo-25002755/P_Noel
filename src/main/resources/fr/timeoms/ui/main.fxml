@@ -4,9 +4,13 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/25"
@@ -14,27 +18,53 @@
             fx:controller="fr.timeoms.controller.MainController"
             styleClass="root-pane">
     <top>
-        <VBox spacing="4" styleClass="header-box">
+        <VBox spacing="10" styleClass="header-box">
             <padding>
-                <Insets top="16" right="16" bottom="12" left="16"/>
+                <Insets top="14" right="16" bottom="12" left="16"/>
             </padding>
-            <Label text="Village du Père Noël" styleClass="title-label"/>
-            <Label text="Journal des événements de simulation" styleClass="subtitle-label"/>
             <HBox spacing="12" alignment="CENTER_LEFT">
-                <Button fx:id="nextTurnButton" text="Tour suivant" onAction="#onNextTurn"/>
-                <ToggleButton fx:id="autoPlayButton" text="Lecture auto" onAction="#onToggleAutoPlay"/>
-                <Label fx:id="clockLabel" styleClass="status-label"/>
-                <Label fx:id="magicLabel" styleClass="status-label"/>
-                <Label fx:id="actionsLabel" styleClass="status-label"/>
+                <Label text="Village du Père Noël" styleClass="title-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="clockLabel" styleClass="clock-label"/>
+                <Label fx:id="seasonBadge" text="Saison des amours" styleClass="season-badge"/>
+            </HBox>
+            <HBox spacing="18" alignment="CENTER_LEFT">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label fx:id="magicLabel" styleClass="status-label"/>
+                    <ProgressBar fx:id="magicBar" maxWidth="Infinity" styleClass="magic-bar"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label fx:id="charactersLabel" styleClass="status-label"/>
+                    <Label fx:id="areaLabel" styleClass="status-label"/>
+                </VBox>
+                <VBox spacing="6" alignment="CENTER_RIGHT">
+                    <Label fx:id="actionsLabel" styleClass="actions-label"/>
+                    <HBox spacing="8">
+                        <Button fx:id="nextTurnButton" text="Intervalle suivant" onAction="#onNextTurn"
+                                styleClass="primary-button"/>
+                        <ToggleButton fx:id="autoPlayButton" text="Lecture auto" onAction="#onToggleAutoPlay"/>
+                    </HBox>
+                </VBox>
             </HBox>
         </VBox>
     </top>
     <center>
-        <VBox spacing="8">
-            <padding>
-                <Insets top="8" right="16" bottom="16" left="16"/>
-            </padding>
-            <ListView fx:id="eventLogListView" VBox.vgrow="ALWAYS"/>
-        </VBox>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Village">
+                <BorderPane fx:id="villagePane">
+                    <center>
+                        <Label text="Carte du village" styleClass="subtitle-label"/>
+                    </center>
+                </BorderPane>
+            </Tab>
+            <Tab text="Journal">
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="8" right="16" bottom="16" left="16"/>
+                    </padding>
+                    <ListView fx:id="eventLogListView" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+        </TabPane>
     </center>
 </BorderPane>

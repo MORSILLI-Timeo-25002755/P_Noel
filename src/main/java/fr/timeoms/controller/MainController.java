@@ -6,9 +6,9 @@ import java.time.format.DateTimeFormatter;
 import fr.timeoms.events.ISimulationEvent;
 import fr.timeoms.events.SimulationEvent;
 import fr.timeoms.events.SimulationEventBus;
-import fr.timeoms.santa.SantaClaus;
 import fr.timeoms.simulation.GameSummary;
 import fr.timeoms.simulation.SimulationEngine;
+import fr.timeoms.simulation.VillageStatus;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -16,6 +16,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ToggleButton;
 
 public class MainController {
@@ -31,7 +32,15 @@ public class MainController {
     @FXML
     private Label clockLabel;
     @FXML
+    private Label seasonBadge;
+    @FXML
     private Label magicLabel;
+    @FXML
+    private ProgressBar magicBar;
+    @FXML
+    private Label charactersLabel;
+    @FXML
+    private Label areaLabel;
     @FXML
     private Label actionsLabel;
 
@@ -96,13 +105,32 @@ public class MainController {
         }
     }
 
-    private void refreshStatus() {
-        SantaClaus santa = engine.getVillage().getSantaClaus();
-        clockLabel.setText(engine.getClock().getFormattedTime());
-        magicLabel.setText("Magie : " + engine.getVillage().getTotalChristmasMagic()
-                + " (victoire " + engine.getRules().victoryMagicThreshold()
-                + " / défaite " + engine.getRules().defeatMagicThreshold() + ")");
-        actionsLabel.setText("Actions : " + santa.getRemainingActions() + "/" + santa.getMaxActionsPerTurn());
+    // aussi appele apres chaque action du Pere Noel pour garder la barre a jour
+    public void refreshStatus() {
+        VillageStatus status = engine.getStatus();
+        clockLabel.setText("Tour " + status.turn() + " · " + status.clock());
+        seasonBadge.setVisible(status.matingSeason());
+        magicLabel.setText("Magie de Noël : " + status.totalMagic()
+                + "   (défaite " + status.defeatThreshold() + " · tournée " + status.victoryThreshold() + ")");
+        magicBar.setProgress(status.magicProgress());
+        magicBar.getStyleClass().remove("critical");
+        if (status.isMagicCritical()) {
+            magicBar.getStyleClass().add("critical");
+        }
+        charactersLabel.setText("Personnages : " + status.characters() + " / " + status.maxCapacity());
+        areaLabel.setText("Superficie : " + status.usedArea() + " / " + status.maxArea() + " m²");
+        actionsLabel.setText("Actions du Père Noël : " + status.remainingActions() + " / " + status.maxActions());
+    }
+
+    public void showWelcome() {
+        Alert welcome = new Alert(Alert.AlertType.INFORMATION);
+        welcome.setTitle("Village du Père Noël");
+        welcome.setHeaderText("Bienvenue au village du Père Noël !");
+        welcome.setContentText("Faites monter la magie de Noël jusqu'au seuil de la tournée avant qu'elle ne s'éteigne."
+                + "\n\nÀ chaque intervalle, le village vit tout seul, puis le Père Noël dispose de quelques actions :"
+                + " examiner, entretenir et transférer des personnages.");
+        welcome.getButtonTypes().setAll(new ButtonType("Nouvelle partie"));
+        welcome.showAndWait();
     }
 
     private void showGameOver() {
