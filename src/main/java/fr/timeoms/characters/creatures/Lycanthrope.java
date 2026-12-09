@@ -25,6 +25,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     private int dominationFactor;
     private final double impetuosityFactor;
     private DominationRank rank;
+    private Pack pack;
 
     public Lycanthrope(String name, Gender gender, int age, int christmasMagic, int strength,
                        double impetuosityFactor, Building current, SimulationEventBus eventBus) {
@@ -43,6 +44,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         this.dominationFactor = 0;
         this.impetuosityFactor = impetuosityFactor;
         this.rank = null;
+        this.pack = null;
     }
 
     public Lycanthrope(String name, Gender gender, int age, int christmasMagic,
@@ -75,7 +77,11 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         if (strength <= 0) {
             throw new IllegalArgumentException("La force d'un lycanthrope doit être strictement positive");
         }
+        int oldStrength = this.strength;
         this.strength = strength;
+        if (pack != null) {
+            pack.onStrengthChanged(oldStrength, strength);
+        }
     }
 
     public int getDominationFactor() {
@@ -98,29 +104,42 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         return rank;
     }
 
-    public boolean isSolitary() {
-        return rank == null;
+    public Pack getPack() {
+        return pack;
     }
 
-    public void joinPack(DominationRank rank) {
-        if (rank == null) {
-            throw new IllegalArgumentException("Un membre de meute doit avoir un rang de domination");
-        }
+    public boolean isSolitary() {
+        return pack == null;
+    }
+
+    // seule la meute rattache ou detache un membre, pour garder ses index a jour
+    void attachToPack(Pack pack, DominationRank rank) {
+        this.pack = pack;
         this.rank = rank;
+    }
+
+    void detachFromPack() {
+        this.pack = null;
+        this.rank = null;
     }
 
     public void setRank(DominationRank rank) {
         if (isSolitary()) {
             throw new IllegalStateException(getName() + " est solitaire et n'a pas de rang de domination");
         }
-        joinPack(rank);
+        if (rank == null) {
+            throw new IllegalArgumentException("Un membre de meute doit avoir un rang de domination");
+        }
+        DominationRank oldRank = this.rank;
+        this.rank = rank;
+        pack.onRankChanged(this, oldRank, rank);
     }
 
     public boolean leavePack() {
         if (isSolitary()) {
             return false;
         }
-        rank = null;
+        pack.removeLycanthrope(this);
         logEvent(EventType.INFO, getName() + " quitte sa meute et devient solitaire.");
         return true;
     }

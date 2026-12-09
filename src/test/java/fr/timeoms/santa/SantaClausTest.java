@@ -16,6 +16,7 @@ import fr.timeoms.buildings.Workshop;
 import fr.timeoms.characters.Gender;
 import fr.timeoms.characters.creatures.DominationRank;
 import fr.timeoms.characters.creatures.Lycanthrope;
+import fr.timeoms.characters.creatures.Pack;
 import fr.timeoms.characters.creatures.Reindeer;
 import fr.timeoms.characters.humanoids.Elf;
 import org.junit.jupiter.api.BeforeEach;
@@ -115,7 +116,7 @@ class SantaClausTest {
         Enclosure second = new Enclosure("Enclos sud", 80, 4, true);
         Lycanthrope lycan = new Lycanthrope("Fenrir", Gender.MALE, 30, first, null);
 
-        lycan.joinPack(DominationRank.BETA);
+        new Pack("Meute", null).addLycanthrope(lycan, DominationRank.BETA);
         assertFalse(santa.transferCharacter(lycan, first, second).success());
 
         lycan.leavePack();

@@ -77,7 +77,7 @@ class LycanthropeAttributesTest {
         assertFalse(lycan.leavePack());
         assertThrows(IllegalStateException.class, () -> lycan.setRank(DominationRank.BETA));
 
-        lycan.joinPack(DominationRank.GAMMA);
+        new Pack("Meute", null).addLycanthrope(lycan, DominationRank.GAMMA);
         assertFalse(lycan.isSolitary());
         assertSame(DominationRank.GAMMA, lycan.getRank());
         lycan.setRank(DominationRank.BETA);
@@ -90,7 +90,7 @@ class LycanthropeAttributesTest {
         List<SimulationEvent> events = new ArrayList<>();
         bus.subscribe(events::add);
         Lycanthrope lycan = new Lycanthrope("Akela", Gender.MALE, 25, null, bus);
-        lycan.joinPack(DominationRank.BETA);
+        new Pack("Meute", null).addLycanthrope(lycan, DominationRank.BETA);
 
         assertTrue(lycan.leavePack());
         assertTrue(lycan.isSolitary());
@@ -121,7 +121,7 @@ class LycanthropeAttributesTest {
         assertEquals(-1, lycan.getDominationFactor());
         level = lycan.getLevel();
 
-        lycan.joinPack(DominationRank.OMEGA);
+        new Pack("Meute", null).addLycanthrope(lycan, DominationRank.OMEGA);
         assertEquals(level, lycan.getLevel());
         lycan.setRank(DominationRank.ALPHA);
         assertEquals(level + DominationRank.ALPHA.getLevelBonus(), lycan.getLevel());
@@ -145,13 +145,13 @@ class LycanthropeAttributesTest {
                 Lycanthrope.DEFAULT_INITIAL_MAGIC, 50, Lycanthrope.MIN_IMPETUOSITY - 0.1, null, null));
         assertThrows(IllegalArgumentException.class, () -> new Lycanthrope("Trop fougueux", Gender.MALE, 30,
                 Lycanthrope.DEFAULT_INITIAL_MAGIC, 50, Lycanthrope.MAX_IMPETUOSITY + 0.1, null, null));
-        assertThrows(IllegalArgumentException.class, () -> adult(10).joinPack(null));
+        assertFalse(new Pack("Meute", null).addLycanthrope(adult(10), null));
     }
 
     @Test
     void displayShowsAllCharacteristics() {
         Lycanthrope lycan = adult(60);
-        lycan.joinPack(DominationRank.ALPHA);
+        new Pack("Meute", null).addLycanthrope(lycan, DominationRank.ALPHA);
         String display = lycan.toString();
         for (String expected : List.of("Fenrir", "adulte", "strength=60", "dominationFactor=0",
                 "rank=α", "level=" + lycan.getLevel(), "impetuosity=1.0")) {
