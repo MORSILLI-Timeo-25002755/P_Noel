@@ -51,11 +51,10 @@
     <center>
         <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
             <Tab text="Village">
-                <BorderPane fx:id="villagePane">
-                    <center>
-                        <Label text="Carte du village" styleClass="subtitle-label"/>
-                    </center>
-                </BorderPane>
+                <BorderPane fx:id="villagePane"/>
+            </Tab>
+            <Tab text="Personnages">
+                <BorderPane fx:id="charactersPane"/>
             </Tab>
             <Tab text="Journal">
                 <VBox spacing="8">

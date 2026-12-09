@@ -6,6 +6,9 @@ import java.time.format.DateTimeFormatter;
 import fr.timeoms.events.ISimulationEvent;
 import fr.timeoms.events.SimulationEvent;
 import fr.timeoms.events.SimulationEventBus;
+import fr.timeoms.buildings.Building;
+import fr.timeoms.santa.BuildingReport;
+import fr.timeoms.santa.CharacterReport;
 import fr.timeoms.simulation.GameSummary;
 import fr.timeoms.simulation.SimulationEngine;
 import fr.timeoms.simulation.VillageStatus;
@@ -17,7 +20,10 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.TilePane;
 
 public class MainController {
     private static final DateTimeFormatter TIME_FORMATTER =
@@ -43,12 +49,32 @@ public class MainController {
     private Label areaLabel;
     @FXML
     private Label actionsLabel;
+    @FXML
+    private BorderPane villagePane;
+    @FXML
+    private BorderPane charactersPane;
+
+    private final TilePane buildingGrid = new TilePane(12, 12);
+    private final InspectionPanel inspectionPanel = new InspectionPanel();
+    private final CharacterTable allCharactersTable = new CharacterTable(true);
+    private Building selectedBuilding;
 
     private SimulationEventBus eventBus;
     private ISimulationEvent listener;
     private SimulationEngine engine;
     private SimulationTimeline timeline;
     private Runnable onNewGame;
+
+    @FXML
+    private void initialize() {
+        buildingGrid.setPadding(new javafx.geometry.Insets(12));
+        buildingGrid.getStyleClass().add("building-grid");
+        ScrollPane scroll = new ScrollPane(buildingGrid);
+        scroll.setFitToWidth(true);
+        villagePane.setCenter(scroll);
+        villagePane.setRight(inspectionPanel);
+        charactersPane.setCenter(allCharactersTable);
+    }
 
     public void bindEventBus(SimulationEventBus eventBus) {
         if (this.eventBus != null && this.listener != null) {
@@ -73,6 +99,7 @@ public class MainController {
         engine.addTurnListener(e -> onTurnEnded());
 
         eventLogListView.getItems().clear();
+        selectedBuilding = null;
         nextTurnButton.setDisable(false);
         autoPlayButton.setDisable(false);
         autoPlayButton.setSelected(false);
@@ -120,6 +147,27 @@ public class MainController {
         charactersLabel.setText("Personnages : " + status.characters() + " / " + status.maxCapacity());
         areaLabel.setText("Superficie : " + status.usedArea() + " / " + status.maxArea() + " m²");
         actionsLabel.setText("Actions du Père Noël : " + status.remainingActions() + " / " + status.maxActions());
+        refreshVillage();
+    }
+
+    // reconstruit la carte a chaque tour : une vingtaine de cartes, c'est instantane
+    private void refreshVillage() {
+        buildingGrid.getChildren().clear();
+        for (Building building : engine.getVillage().getBuildings()) {
+            BuildingReport report = engine.getVillage().getSantaClaus().examineBuilding(building);
+            BuildingCard card = new BuildingCard(report, () -> selectBuilding(building));
+            card.setSelected(building == selectedBuilding);
+            buildingGrid.getChildren().add(card);
+        }
+        if (selectedBuilding != null) {
+            inspectionPanel.show(engine.getVillage().getSantaClaus().examineBuilding(selectedBuilding));
+        }
+        allCharactersTable.show(engine.getVillage().getAllCharacters().stream().map(CharacterReport::of).toList());
+    }
+
+    private void selectBuilding(Building building) {
+        selectedBuilding = building;
+        refreshVillage();
     }
 
     public void showWelcome() {
