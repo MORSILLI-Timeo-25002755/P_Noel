@@ -9,21 +9,45 @@ import fr.timeoms.events.SimulationEventBus;
 
 public class Lycanthrope extends Creature implements FantasticBeing {
     public static final int DEFAULT_INITIAL_MAGIC = 100;
-    public static final int ADULT_AGE = 18;
+    public static final int ADULT_AGE = AgeCategory.ADULT_MIN_AGE;
     public static final String SPECIES_SOUND = "Aouuuuuuh !";
+
+    public static final int DEFAULT_STRENGTH = 50;
+    public static final double DEFAULT_IMPETUOSITY = 1.0;
+    public static final double MIN_IMPETUOSITY = 0.5;
+    public static final double MAX_IMPETUOSITY = 2.0;
+    public static final int DOMINATION_LEVEL_WEIGHT = 5;
 
     private boolean alive;
     private boolean humanForm;
     private boolean intrusionAuthorized;
-    private boolean solitary;
+    private int strength;
+    private int dominationFactor;
+    private final double impetuosityFactor;
+    private DominationRank rank;
 
-    public Lycanthrope(String name, Gender gender, int age, int christmasMagic,
-                       Building current, SimulationEventBus eventBus) {
+    public Lycanthrope(String name, Gender gender, int age, int christmasMagic, int strength,
+                       double impetuosityFactor, Building current, SimulationEventBus eventBus) {
         super(name, gender, age, christmasMagic, current, eventBus);
+        if (strength <= 0) {
+            throw new IllegalArgumentException("La force d'un lycanthrope doit être strictement positive");
+        }
+        if (impetuosityFactor < MIN_IMPETUOSITY || impetuosityFactor > MAX_IMPETUOSITY) {
+            throw new IllegalArgumentException("Le facteur d'impétuosité doit être compris entre "
+                    + MIN_IMPETUOSITY + " et " + MAX_IMPETUOSITY);
+        }
         this.alive = true;
         this.humanForm = false;
         this.intrusionAuthorized = false;
-        this.solitary = true;
+        this.strength = strength;
+        this.dominationFactor = 0;
+        this.impetuosityFactor = impetuosityFactor;
+        this.rank = null;
+    }
+
+    public Lycanthrope(String name, Gender gender, int age, int christmasMagic,
+                       Building current, SimulationEventBus eventBus) {
+        this(name, gender, age, christmasMagic, DEFAULT_STRENGTH, DEFAULT_IMPETUOSITY, current, eventBus);
     }
 
     public Lycanthrope(String name, Gender gender, int age, Building current, SimulationEventBus eventBus) {
@@ -35,6 +59,79 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         return SPECIES_SOUND;
     }
 
+    public AgeCategory getAgeCategory() {
+        return AgeCategory.fromAge(getAge());
+    }
+
+    public boolean isAdult() {
+        return getAgeCategory() == AgeCategory.ADULT;
+    }
+
+    public int getStrength() {
+        return strength;
+    }
+
+    public void setStrength(int strength) {
+        if (strength <= 0) {
+            throw new IllegalArgumentException("La force d'un lycanthrope doit être strictement positive");
+        }
+        this.strength = strength;
+    }
+
+    public int getDominationFactor() {
+        return dominationFactor;
+    }
+
+    public void increaseDominationFactor() {
+        dominationFactor++;
+    }
+
+    public void decreaseDominationFactor() {
+        dominationFactor--;
+    }
+
+    public double getImpetuosityFactor() {
+        return impetuosityFactor;
+    }
+
+    public DominationRank getRank() {
+        return rank;
+    }
+
+    public boolean isSolitary() {
+        return rank == null;
+    }
+
+    public void joinPack(DominationRank rank) {
+        if (rank == null) {
+            throw new IllegalArgumentException("Un membre de meute doit avoir un rang de domination");
+        }
+        this.rank = rank;
+    }
+
+    public void setRank(DominationRank rank) {
+        if (isSolitary()) {
+            throw new IllegalStateException(getName() + " est solitaire et n'a pas de rang de domination");
+        }
+        joinPack(rank);
+    }
+
+    public boolean leavePack() {
+        if (isSolitary()) {
+            return false;
+        }
+        rank = null;
+        logEvent(EventType.INFO, getName() + " quitte sa meute et devient solitaire.");
+        return true;
+    }
+
+    public int getLevel() {
+        int rankBonus = isSolitary() ? 0 : rank.getLevelBonus();
+        int level = getAgeCategory().getLevelBonus() + strength
+                + dominationFactor * DOMINATION_LEVEL_WEIGHT + rankBonus;
+        return Math.max(0, level);
+    }
+
     public boolean isAlive() {
         return alive;
     }
@@ -44,18 +141,6 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         if (!alive) {
             leaveCurrentBuilding();
         }
-    }
-
-    public boolean isAdult() {
-        return getAge() >= ADULT_AGE;
-    }
-
-    public boolean isSolitary() {
-        return solitary;
-    }
-
-    public void setSolitary(boolean solitary) {
-        this.solitary = solitary;
     }
 
     public boolean isHumanForm() {
@@ -120,5 +205,23 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         logEvent(EventType.INFO,
                 getName() + " entend le hurlement de " + sender.getName() + " : « " + message + " »");
         return true;
+    }
+
+    @Override
+    public String toString() {
+        return "Lycanthrope{" +
+                "name='" + getName() + '\'' +
+                ", gender=" + getGender() +
+                ", age=" + getAge() +
+                ", ageCategory=" + getAgeCategory().getDisplayName() +
+                ", strength=" + strength +
+                ", dominationFactor=" + dominationFactor +
+                ", rank=" + (isSolitary() ? "solitaire" : rank) +
+                ", level=" + getLevel() +
+                ", impetuosity=" + impetuosityFactor +
+                ", christmasMagic=" + getChristmasMagic() +
+                ", alive=" + alive +
+                ", humanForm=" + humanForm +
+                '}';
     }
 }
