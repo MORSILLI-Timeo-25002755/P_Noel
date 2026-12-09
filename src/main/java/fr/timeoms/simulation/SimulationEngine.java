@@ -113,6 +113,13 @@ public class SimulationEngine {
         return gameState;
     }
 
+    // une action du Pere Noel peut suffire a lancer la tournee (ou a tout perdre)
+    public void afterPlayerAction() {
+        if (phase == SimulationPhase.PLAYER_TURN && checkGameState().isOver()) {
+            endGame();
+        }
+    }
+
     private void endGame() {
         phase = SimulationPhase.GAME_OVER;
         EventType type = gameState == GameState.VICTORY_SANTA_TOUR ? EventType.VICTORY : EventType.DEFEAT;
