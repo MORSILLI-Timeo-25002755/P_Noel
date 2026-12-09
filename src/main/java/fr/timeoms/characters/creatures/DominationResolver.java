@@ -4,9 +4,15 @@ import fr.timeoms.characters.Gender;
 import fr.timeoms.events.EventType;
 
 public class DominationResolver {
-    public static final String DOMINATION_HOWL = "Grrraouh ! (domination)";
-    public static final String SUBMISSION_HOWL = "Ouuuh... (soumission)";
-    public static final String AGGRESSION_HOWL = "GRRRR ! (agressivité)";
+    private final HowlMediator howlMediator;
+
+    public DominationResolver(HowlMediator howlMediator) {
+        this.howlMediator = howlMediator;
+    }
+
+    public DominationResolver() {
+        this(null);
+    }
 
     // toutes les conditions sont des comparaisons directes, donc O(1)
     public boolean canAttemptDomination(Lycanthrope aggressor, Lycanthrope target) {
@@ -33,12 +39,12 @@ public class DominationResolver {
         }
         Pack pack = aggressor.getPack();
         boolean targetWasAlphaMale = target == pack.getAlphaMale();
-        aggressor.howl(DOMINATION_HOWL);
+        howl(aggressor, HowlType.DOMINATION, target);
 
         if (aggressor.getLevel() > target.getLevel() || target.getRank() == DominationRank.OMEGA) {
             aggressor.increaseDominationFactor();
             target.decreaseDominationFactor();
-            target.howl(SUBMISSION_HOWL);
+            howl(target, HowlType.SUBMISSION, aggressor);
             // on n'echange que si ca fait monter le vainqueur : un beta qui domine un omega reste beta
             if (target.getRank().dominates(aggressor.getRank())) {
                 DominationRank aggressorRank = aggressor.getRank();
@@ -52,13 +58,22 @@ public class DominationResolver {
             return DominationOutcome.SUCCESS;
         }
 
-        target.howl(AGGRESSION_HOWL);
+        howl(target, HowlType.AGGRESSION, aggressor);
         aggressor.decreaseDominationFactor();
         if (targetWasAlphaMale) {
             aggressor.setDispersalCandidate(true);
         }
         log(aggressor, target.getName() + " repousse " + aggressor.getName() + ".");
         return DominationOutcome.FAILURE;
+    }
+
+    // sans mediateur (tests unitaires) on garde le simple hurlement du lycanthrope
+    private void howl(Lycanthrope sender, HowlType type, Lycanthrope target) {
+        if (howlMediator != null) {
+            howlMediator.broadcast(new Howl(sender, type, target, false));
+        } else {
+            sender.howl(type.getSound());
+        }
     }
 
     private void log(Lycanthrope source, String message) {
