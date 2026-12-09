@@ -203,6 +203,15 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     }
 
     // Passerelle hurlement : makeSound()/emitSound() s'articulent avec le système de hurlements
+    // le mediateur tient le journal, ici on note seulement que le lycanthrope fait du bruit
+    public boolean startHowling() {
+        if (!alive) {
+            return false;
+        }
+        markNoisy();
+        return true;
+    }
+
     public String howl() {
         return howl(SPECIES_SOUND);
     }
