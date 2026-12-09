@@ -162,3 +162,44 @@
     -fx-font-size: 16px;
     -fx-font-weight: bold;
 }
+
+.feedback-ok { -fx-text-fill: #58d68d; }
+.feedback-ko { -fx-text-fill: #f1948a; }
+
+.list-cell.event-warning { -fx-text-fill: #f5b041; }
+.list-cell.event-error { -fx-text-fill: #ec7063; }
+.list-cell.event-grim_encounter { -fx-text-fill: #ff6b6b; -fx-font-weight: bold; }
+.list-cell.event-howl { -fx-text-fill: #bb8fce; }
+.list-cell.event-new_turn { -fx-text-fill: #ffd166; -fx-font-weight: bold; }
+.list-cell.event-victory { -fx-text-fill: #58d68d; -fx-font-weight: bold; }
+.list-cell.event-defeat { -fx-text-fill: #ec7063; -fx-font-weight: bold; }
+.list-cell.event-simulation_started { -fx-text-fill: #5dade2; }
+
+.table-view {
+    -fx-background-color: #222c40;
+    -fx-control-inner-background: #26324b;
+    -fx-control-inner-background-alt: #2b3854;
+    -fx-table-cell-border-color: #34456a;
+    -fx-selection-bar: #3d5078;
+    -fx-selection-bar-non-focused: #34456a;
+}
+
+.table-view .column-header, .table-view .column-header-background .filler {
+    -fx-background-color: #2c3a55;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #e6ecf5;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #9fb0cf;
+}
+
+.table-cell {
+    -fx-text-fill: #e6ecf5;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #1b2333;
+}
