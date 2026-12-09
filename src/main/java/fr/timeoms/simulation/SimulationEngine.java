@@ -90,8 +90,7 @@ public class SimulationEngine {
         restockStorages();
         emitRandomSounds();
         resolveGrimEncounters();
-        // TODO evenements de la colonie quand LycanthropeColony (#27) sera faite
-        // village.getLycanthropeColony().advanceColonyTurn(getClock());
+        village.getLycanthropeColony().advanceColonyTurn(getClock().isMatingSeason(), random);
 
         if (checkGameState().isOver()) {
             endGame();

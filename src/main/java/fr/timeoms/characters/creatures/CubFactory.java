@@ -8,6 +8,8 @@ import fr.timeoms.characters.Gender;
 public final class CubFactory {
     public static final int MIN_CUB_STRENGTH = 10;
     public static final int MAX_CUB_STRENGTH = 30;
+    // un nouveau-ne n'a presque pas de magie, sinon chaque portee ferait gagner la partie
+    public static final int CUB_INITIAL_MAGIC = 10;
 
     private CubFactory() {
     }
@@ -19,7 +21,7 @@ public final class CubFactory {
                 + random.nextDouble() * (Lycanthrope.MAX_IMPETUOSITY - Lycanthrope.MIN_IMPETUOSITY);
         // le petit nait dans la taniere de sa mere
         return new Lycanthrope("Petit de " + mother.getName() + " " + number, gender, 0,
-                Lycanthrope.DEFAULT_INITIAL_MAGIC, strength, impetuosity,
+                CUB_INITIAL_MAGIC, strength, impetuosity,
                 mother.getCurrentBuilding(), mother.getSimulationEventBus());
     }
 }
