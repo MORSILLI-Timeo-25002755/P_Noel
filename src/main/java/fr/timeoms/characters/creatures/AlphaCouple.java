@@ -42,6 +42,11 @@ public class AlphaCouple {
 
     // portee de 1 a 7 jeunes, uniquement pendant la saison des amours
     public List<Lycanthrope> reproduce(Pack pack, boolean matingSeason, Random random) {
+        return reproduce(pack, matingSeason, random, Integer.MAX_VALUE);
+    }
+
+    // maxCubs : place restante dans le village, les petits ne passent pas par welcomeCharacter
+    public List<Lycanthrope> reproduce(Pack pack, boolean matingSeason, Random random, int maxCubs) {
         List<Lycanthrope> litter = new ArrayList<>();
         if (pack == null || random == null || !matingSeason) {
             return litter;
@@ -51,7 +56,7 @@ public class AlphaCouple {
         DominationRank cubRank = pack.hasRank(DominationRank.BETA) ? DominationRank.GAMMA : DominationRank.BETA;
         Building den = female.getCurrentBuilding();
 
-        for (int i = 1; i <= size; i++) {
+        for (int i = 1; i <= size && litter.size() < maxCubs; i++) {
             if (den != null && den.numberOfCharacters() >= den.getCapacity()) {
                 logEvent(den.getName() + " est plein, la portée s'arrête à " + litter.size() + " petit(s).");
                 break;

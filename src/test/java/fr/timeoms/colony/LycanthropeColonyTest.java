@@ -89,6 +89,21 @@ class LycanthropeColonyTest {
     }
 
     @Test
+    void cubsNeverExceedTheVillageCapacity() {
+        SantaVillage smallVillage = new SantaVillage(1000, 3, new SimulationEventBus());
+        Enclosure den = new Enclosure("Tanière", 80, 6, true);
+        smallVillage.addBuilding(den);
+        new Lycanthrope("Akela", Gender.MALE, 28, 100, 60, 1.0, den, null);
+        new Lycanthrope("Raksha", Gender.FEMALE, 24, 100, 50, 1.0, den, null);
+        LycanthropeColony smallColony = smallVillage.getLycanthropeColony();
+
+        smallColony.advanceColonyTurn(false, new FixedRandom(0.99));
+        smallColony.advanceColonyTurn(true, new FixedRandom(0.99));
+
+        assertEquals(3, smallVillage.getTotalCharacterCount());
+    }
+
+    @Test
     void humanFormOnlyLastsOneTurn() {
         loki.transformToHuman();
         assertTrue(loki.isHumanForm());
