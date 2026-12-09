@@ -1,15 +1,21 @@
 package fr.timeoms.buildings;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
 
 import fr.timeoms.characters.Character;
 import fr.timeoms.characters.Creature;
+import fr.timeoms.characters.Gender;
+import fr.timeoms.characters.creatures.Lycanthrope;
+import fr.timeoms.characters.creatures.Pack;
+import fr.timeoms.events.SimulationEventBus;
 
 public class Enclosure extends Building implements IMaintenable {
 
-    // TODO a decommenter quand Pack (#22) et Lycanthrope (#7 / #20) seront implementes
     // une seule meute max par enclos, les solitaires peuvent quand meme cohabiter
-    // private Pack pack;
+    private Pack pack;
 
     public Enclosure(String name, int area, int capacity, DegreeCleanliness indicator, boolean open) {
         // certains enclos sont ouverts, d'autres fermes
@@ -41,39 +47,60 @@ public class Enclosure extends Building implements IMaintenable {
         restOccupants();
     }
 
-    // TODO passerelle meute de lycanthropes a decommenter quand Pack (#22) et Lycanthrope (#7 / #20) seront faits
-    // public Optional<Pack> getPack() {
-    //     return Optional.ofNullable(pack);
-    // }
-    //
-    // public boolean hasPack() {
-    //     return pack != null;
-    // }
-    //
-    // public void setPack(Pack pack) {
-    //     if (this.pack != null && pack != null && !this.pack.equals(pack)) {
-    //         throw new IllegalStateException("Une seule meute autorisée par enclos");
-    //     }
-    //     this.pack = pack;
-    // }
-    //
-    // public void removePack() {
-    //     this.pack = null;
-    // }
-    //
-    // // verifie si un male adulte solitaire et une femelle adulte solitaire peuvent fonder une meute ici
-    // public boolean canFoundNewPack() {
-    //     if (hasPack()) return false;
-    //     boolean hasMaleSolitary = false;
-    //     boolean hasFemaleSolitary = false;
-    //     for (Character c : getCharacters()) {
-    //         if (c instanceof Lycanthrope lycan && lycan.isSolitary() && lycan.isAdult()) {
-    //             if (lycan.getGender() == Gender.MALE) hasMaleSolitary = true;
-    //             if (lycan.getGender() == Gender.FEMALE) hasFemaleSolitary = true;
-    //         }
-    //     }
-    //     return hasMaleSolitary && hasFemaleSolitary;
-    // }
+    public Optional<Pack> getPack() {
+        return hasPack() ? Optional.of(pack) : Optional.empty();
+    }
+
+    // une meute dont tous les membres sont partis ne compte plus
+    public boolean hasPack() {
+        return pack != null && !pack.isEmpty();
+    }
+
+    public void setPack(Pack pack) {
+        if (hasPack() && pack != null && this.pack != pack) {
+            throw new IllegalStateException("Une seule meute autorisée par enclos");
+        }
+        this.pack = pack;
+    }
+
+    public void removePack() {
+        this.pack = null;
+    }
+
+    public List<Lycanthrope> getSolitaryLycanthropes() {
+        List<Lycanthrope> solitaries = new ArrayList<>();
+        for (Character c : getCharacters()) {
+            if (c instanceof Lycanthrope lycan && lycan.isSolitary()) {
+                solitaries.add(lycan);
+            }
+        }
+        return solitaries;
+    }
+
+    // verifie si un male adulte solitaire et une femelle adulte solitaire peuvent fonder une meute ici
+    public boolean canFoundNewPack() {
+        if (hasPack()) return false;
+        boolean hasMaleSolitary = false;
+        boolean hasFemaleSolitary = false;
+        for (Lycanthrope lycan : getSolitaryLycanthropes()) {
+            if (lycan.isAdult()) {
+                if (lycan.getGender() == Gender.MALE) hasMaleSolitary = true;
+                if (lycan.getGender() == Gender.FEMALE) hasFemaleSolitary = true;
+            }
+        }
+        return hasMaleSolitary && hasFemaleSolitary;
+    }
+
+    // tous les solitaires de l'enclos forment la nouvelle meute, avec sa hierarchie
+    public Optional<Pack> foundNewPack(String packName, SimulationEventBus eventBus) {
+        if (!canFoundNewPack()) {
+            return Optional.empty();
+        }
+        Pack newPack = new Pack(packName, eventBus);
+        newPack.createHierarchy(getSolitaryLycanthropes());
+        this.pack = newPack;
+        return Optional.of(newPack);
+    }
 
     @Override
     protected String getRestrictionReason(Character c) {
@@ -87,12 +114,9 @@ public class Enclosure extends Building implements IMaintenable {
             return "Cet enclos accueille déjà une autre espèce";
         }
 
-        // TODO a decommenter quand Lycanthrope (#7 / #20) et Pack (#22) seront implementes
-        // if (c instanceof Lycanthrope lycan && !lycan.isSolitary()) {
-        //     if (this.pack != null && !this.pack.equals(lycan.getPack())) {
-        //         return "Cet enclos abrite déjà une autre meute";
-        //     }
-        // }
+        if (c instanceof Lycanthrope lycan && !lycan.isSolitary() && hasPack() && pack != lycan.getPack()) {
+            return "Cet enclos abrite déjà une autre meute";
+        }
 
         return null;
     }

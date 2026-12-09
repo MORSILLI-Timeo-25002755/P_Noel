@@ -119,7 +119,9 @@ public final class VillageInitializer {
                 new Lycanthrope("Luna", Gender.FEMALE, 35, magic, 70, 1.0, null, eventBus), packEnclosure);
         Lycanthrope akela = place(village,
                 new Lycanthrope("Akela", Gender.MALE, 19, magic, 55, 1.6, null, eventBus), packEnclosure);
-        new Pack("Meute de la tanière", eventBus).createHierarchy(List.of(fenrir, luna, akela));
+        Pack pack = new Pack("Meute de la tanière", eventBus);
+        pack.createHierarchy(List.of(fenrir, luna, akela));
+        packEnclosure.setPack(pack);
         place(village, new Lycanthrope("Loki", Gender.MALE, 28, magic, 60, 1.8, null, eventBus), solitaryEnclosure);
         place(village, new Lycanthrope("Selene", Gender.FEMALE, 24, magic, 50, 0.7, null, eventBus), solitaryEnclosure);
 
