@@ -110,7 +110,7 @@ public final class VillageInitializer {
         place(village, new ChristmasFairy("Clochette", Gender.FEMALE, 300, null, eventBus), workshop);
         place(village, new ChristmasFairy("Aurore", Gender.FEMALE, 250, null, eventBus), magicSchool);
         place(village, new ChristmasFairy("Perle", Gender.FEMALE, 180, null, eventBus), femaleChalet);
-        place(village, new PostalElf("Paco", Gender.MALE, 60, null, eventBus), postOffice);
+        place(village, new PostalElf("Shaco", Gender.MALE, 60, null, eventBus), postOffice);
         place(village, new PostalElf("Pia", Gender.FEMALE, 45, null, eventBus), postOffice);
         place(village, new VisitorChild("Lou", Gender.FEMALE, 8, null, eventBus), toyShop);
         place(village, new VisitorChild("Tom", Gender.MALE, 7, null, eventBus), playground);
